@@ -18,6 +18,8 @@
 <meta property="og:image:alt" content="MvLO 1対1対戦 攻略ガイド グラスランド編。図解でわかる、858試合のデータ集つき">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://ymtmyst.github.io/mvlo-guide/">
+<link rel="alternate" hreflang="ja" href="https://ymtmyst.github.io/mvlo-guide/">
+<link rel="alternate" hreflang="en" href="https://ymtmyst.github.io/mvlo-guide/en/">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0c4428">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230c4428'/%3E%3Cpath d='M12 3.6l2.5 5.3 5.8.8-4.2 4 1 5.8L12 16.7l-5.1 2.8 1-5.8-4.2-4 5.8-.8z' fill='%23ffc91a'/%3E%3C/svg%3E">
@@ -93,6 +95,10 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .dict{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:6px;font-weight:700;font-size:15px;white-space:nowrap}
 .dict:hover{background:#17603a}
 .dicts{display:flex}
+.dict.lang{color:#fff;text-decoration:none}
+.lang-m{display:none;margin-top:16px;padding:0 16px;border-radius:6px;background:#0c4428;color:#fff;text-decoration:none;font-weight:900;font-size:15px;line-height:44px}
+footer a{color:#fff}
+footer p + p{margin-top:8px}
 
 /* ========== ヒーロー ========== */
 .hero{position:relative;background:linear-gradient(var(--sky-a),var(--sky-m) 46%,var(--sky-b) 66%,var(--sky-c) 86%);overflow:hidden;color:#fff}
@@ -501,6 +507,7 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
   .mode button{padding:0 16px}
   .hero-copy{padding:34px 18px 0}
   .hero p{font-size:16px}
+  .dict.lang{display:none}.lang-m{display:inline-block}
   .vista{width:176%;margin-left:-76%;margin-top:-13vw}
   .rules dl{grid-template-columns:repeat(3,1fr);gap:14px;padding:14px 18px 18px}
   .rules dd{font-size:19px}.rules dt{font-size:13px}.rules p{padding:0 18px 16px;font-size:13px}
@@ -594,7 +601,7 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
       <button id="tab-detail" role="tab" aria-selected="false" aria-controls="view-detail" data-mode="detail">詳細版</button>
     </div>
     <div class="dicts"><button class="dict" data-open="dl-data" aria-label="データ集を開く"><svg class="ic"><use href="#i-chart"/></svg><span>データ集</span></button>
-    <button class="dict" data-open="dl-glossary" aria-label="用語集を開く"><svg class="ic"><use href="#i-book"/></svg><span>用語集</span></button></div>
+    <button class="dict" data-open="dl-glossary" aria-label="用語集を開く"><svg class="ic"><use href="#i-book"/></svg><span>用語集</span></button><a class="dict lang" href="https://ymtmyst.github.io/mvlo-guide/en/" hreflang="en" lang="en" data-lang>English</a></div>
   </div>
 </header>
 
@@ -603,6 +610,7 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
     <h1><span>Mario vs Luigi Online（MvLO）1対1対戦 攻略</span>グラスランド編</h1>
     <p>最もベーシックなマップ「グラスランド」で勝つための実践ガイド。まず簡易版で最重要ポイントを数分で押さえ、深掘りしたい方は詳細版で全テクニックを確認できます。</p>
     <div class="go"><button class="btn" data-mode="simple" data-jump>簡易版を読む</button><button class="btn alt" data-mode="detail" data-jump>詳細版を読む</button></div>
+    <a class="lang-m" href="https://ymtmyst.github.io/mvlo-guide/en/" hreflang="en" lang="en" data-lang>English version</a>
   </div>
   <div class="vista" id="vista" role="img" aria-label="グラスランドの全景。右側にレンガブロック8つの高台と、穴をはさんだ2つの階段があり、9か所にビッグスターが浮かんでいる"></div>
 </div>
@@ -1212,6 +1220,7 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
   <b>Mario vs Luigi Online（MvLO）1対1対戦 攻略：グラスランド編</b>
   <p>対象：ver 2.2.1.0（2026年12月24日時点の情報）<br>作成：Miyama</p>
   <p>個人が作成した非公式の攻略ガイドです。任天堂および各権利者とは関係ありません。</p>
+  <p><a href="https://ymtmyst.github.io/mvlo-guide/en/" hreflang="en" lang="en" data-lang>English version</a></p>
 </div></footer>
 
 <button class="fab" data-open="dl-toc"><svg class="ic"><use href="#i-list"/></svg>目次</button>
@@ -1716,6 +1725,8 @@ document.addEventListener("click",e=>{
   else if(b.dataset.open){ const d=$("#"+b.dataset.open); d.showModal(); const i=$("input",d); if(i&&matchMedia("(hover:hover)").matches) i.focus() }
   else closeAll();
 });
+/* 言語の切り替え。読んでいた章のまま、もう一方の言語へ移る */
+$$("[data-lang]").forEach(a=>a.addEventListener("click",()=>{a.hash=$("nav.toc a[aria-current=true]")?.getAttribute("href")||"#"+mode}));
 /* 本文の「データを見る」から、データ集の該当する項目を開く */
 function openData(id){
   const d=$("#dl-data"); $$("details",d).forEach(x=>x.open=x.dataset.tp===id); d.showModal();
