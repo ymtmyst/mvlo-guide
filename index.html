@@ -165,6 +165,7 @@ h3{font-size:22px;font-weight:900;line-height:1.5;margin:44px 0 14px}
 section > h3{display:flex;align-items:center;gap:14px;margin-top:52px}
 [data-h=a] section > h3{background:var(--w);padding-right:18px;min-height:58px;gap:18px;border-bottom:3px solid var(--c)}
 [data-h=a] section > h3::before{align-self:stretch;width:58px;height:auto;font-size:27px}
+[data-h=a] section > h3:not([data-r]){padding-left:18px}
 /* B＝下線 */
 [data-h=b] section > h3{font-size:25px;border-bottom:5px solid var(--c);padding-bottom:10px;margin-top:64px}
 [data-h=b] section > h3::before{width:42px;height:42px;border-radius:50%;font-size:21px}
@@ -273,6 +274,7 @@ details[open] > summary::after{background:linear-gradient(currentColor,currentCo
 .strip{display:flex;gap:26px;align-items:flex-start}
 .strip figure{flex:0 1 196px;position:relative}
 .strip figure + figure::before{content:"";position:absolute;left:-19px;top:36%;border:9px solid transparent;border-left:12px solid var(--ink);border-right:0}
+.strip.wide{align-items:stretch}.strip.wide figure{flex:1 1 0}.strip.wide figcaption{color:inherit}
 .strip svg{width:100%;height:auto}
 .strip figcaption{font-weight:900;font-size:14.5px;line-height:1.45;margin-top:6px}
 .combo > div > p{font-size:15.5px;margin-top:12px}
@@ -321,8 +323,8 @@ details[open] > summary::after{background:linear-gradient(currentColor,currentCo
 
 /* スターマン・アイテム無敵・手順 */
 .sman{display:grid;grid-template-columns:190px minmax(0,1fr);background:var(--w-star)}
-.sman > div:first-child{background:var(--s-deep);display:grid;place-items:center;padding:8px}
-.sman svg{width:168px}
+.sman > div:first-child{background:var(--s-star);color:#2b1d00;display:grid;place-items:center;padding:14px 8px}
+.sman .ic{width:104px;height:104px}
 .sman > div:last-child{padding:24px 28px;align-self:center}
 .sman h4{font:400 24px/1.4 var(--display);color:var(--t-star);margin-bottom:6px}
 .mu{display:grid;grid-template-columns:200px minmax(0,1fr);background:var(--paper);border:1px solid var(--line)}
@@ -333,15 +335,21 @@ details[open] > summary::after{background:linear-gradient(currentColor,currentCo
 .pass li{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--line);font-weight:700}
 .pass li:last-child{border:0}
 .pass b{font-weight:900}.pass .ok{color:var(--t-grass)}.pass .ng{color:var(--t-danger)}
-.seq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;counter-reset:q;margin-top:12px}
+.seq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr) minmax(0,1fr);gap:26px;counter-reset:q;margin:22px 0 24px}
+.seq ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}
+.seq .any{counter-increment:none;margin:-14px 0;padding:12px 12px 8px;border:2px dashed var(--ink)}
+.seq .any > p{margin-top:8px;padding-top:6px;border-top:2px dashed var(--ink);text-align:center;font-weight:900}
 .seq li{position:relative;counter-increment:q;font-weight:700;font-size:15px;line-height:1.6}
 .seq li::before{content:counter(q);position:absolute;left:0;top:0;width:28px;height:28px;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:400 15px/1 var(--display)}
+.seq li.any::before{content:none}
 .seq li + li::after{content:"";position:absolute;left:-19px;top:36px;border:9px solid transparent;border-left:12px solid var(--ink);border-right:0}
-.seq i{display:grid;place-items:center;height:90px;background:var(--w-star);color:#7a5200;margin-bottom:8px}
+.seq li.any::after{left:-21px;top:48px}
+.seq .any li + li::after{left:-30px;top:35px;width:26px;height:20px;border:0;background:var(--ink);clip-path:polygon(0 50%,36% 0,36% 32%,64% 32%,64% 0,100% 50%,64% 100%,64% 68%,36% 68%,36% 100%)}
+.seq i{display:grid;place-items:center;height:90px;background:var(--w-star);color:var(--t-star);margin-bottom:8px}
 .seq .ic{width:48px;height:48px}
 
 /* フローチャート */
-.flow{text-align:center;line-height:1.55;--w:3px}
+.flow{text-align:center;line-height:1.55;--w:3px;--g:18px}
 .flow p{position:relative;margin:0 auto;font-size:15px}
 .flow .q{width:fit-content;max-width:100%;background:var(--s-star);color:#2b1d00;font-weight:900;font-size:16.5px;padding:11px 26px;border-radius:26px}
 .flow .n{background:var(--paper);border:2px solid var(--ink);padding:13px 14px;height:100%}
@@ -360,6 +368,13 @@ details[open] > summary::after{background:linear-gradient(currentColor,currentCo
 .way::after{content:"";position:absolute;top:0;left:calc(50% - 1.5px);width:var(--w);height:16px;background:var(--ink)}
 .way > .n{flex:1;width:100%;margin-top:8px}
 .way > .q{margin-top:8px}
+/* 3つの行動から、次の質問へ合流する線 */
+.flow .out{display:flex;flex-direction:column;justify-content:center}
+.flow .out::after{content:"";position:absolute;top:calc(100% + 2px);left:calc(50% - 1.5px);width:var(--w);height:18px;background:var(--ink)}
+.flow .out::before{content:"";position:absolute;top:calc(100% + 18px);height:var(--w);background:var(--ink);left:-2px;right:calc(-2px - var(--g))}
+.flow .o1::before{left:calc(50% - 1.5px)}.flow .o3::before{right:calc(50% - 1.5px)}
+.flow > .join{margin-top:57px}
+.flow > .join::after{content:"";position:absolute;left:calc(50% - 1.5px);top:-38px;width:var(--w);height:16px;background:var(--ink)}
 .tag{align-self:center;background:var(--ink);color:var(--bg);font-weight:900;font-size:14.5px;line-height:1.5;padding:3px 14px}
 
 /* 逆転の例 */
@@ -413,11 +428,18 @@ input[type=checkbox]:checked::after{content:"";width:12px;height:6px;border:soli
 .tier > p{padding-top:14px}
 .tier > p i{display:block;margin-bottom:6px}
 .tier > p b{display:block;font:400 21px/1.3 var(--display);color:var(--t)}
-.tier li{display:grid;grid-template-columns:24px minmax(0,1fr) 62px;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.tier li{display:grid;grid-template-columns:24px minmax(0,1fr) 136px;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
 .tier li:last-child{border:0}
 .tier label{font-weight:900;font-size:16.5px;line-height:1.55;cursor:pointer}
 .tier li small{display:block;font-size:14.5px;font-weight:500;line-height:1.65;color:var(--sub)}
-.tier li .lv{justify-self:end;align-self:start}
+.ms{display:grid;gap:8px;align-content:start;margin:2px 0 0}
+.ms > div{display:grid;grid-template-columns:3.4em 1fr;gap:8px;align-items:center}
+.ms dt{font-size:14px;font-weight:700;color:var(--sub);white-space:nowrap}
+.ms dd{margin:0;justify-self:start}
+.ef{display:flex;align-items:flex-end;gap:4px;font-weight:900;font-size:16px;line-height:1.3}
+.ef i{width:9px;height:9px;background:var(--line)}.ef i:first-child{margin-left:6px}.ef i:nth-child(2){height:14px}.ef i:nth-child(3){height:19px}
+.e1 i:first-child,.e2 i:nth-child(-n+2),.e3 i{background:var(--s-fire)}
+@media (max-width:700px){.tier li{grid-template-columns:24px minmax(0,1fr)}.ms{grid-column:2;display:flex;flex-wrap:wrap;gap:4px 24px}.ms > div{grid-template-columns:auto auto}}
 .tier li:has(:checked) label{color:var(--sub);text-decoration:line-through;text-decoration-thickness:1px}
 
 /* 検証中のしるし */
@@ -518,9 +540,10 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
   .ch h2{padding:14px 0 14px 14px}
   h3{font-size:20px;margin-top:36px}
   [data-h=a] section > h3{font-size:18.5px;gap:14px;padding:8px 12px 8px 0;min-height:52px;position:relative;padding-left:60px}[data-h=a] section > h3::before{position:absolute;left:0;top:0;bottom:0;width:46px;font-size:22px}
+  [data-h=a] section > h3:not([data-r]){padding-left:14px}
   [data-h=b] section > h3{font-size:21px;margin-top:48px}
-  .sman{grid-template-columns:104px minmax(0,1fr)}.sman > div:last-child{padding:16px 16px 18px}.sman h4{font-size:19px}.mu{grid-template-columns:minmax(0,1fr)}.mu-n{display:flex;align-items:baseline;justify-content:center;gap:8px;padding:10px}.mu-n b{font-size:52px}.mu > div:last-child{padding:16px 16px 10px}
-  .seq{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 26px}.seq li:nth-child(3)::after{display:none}
+  .sman{grid-template-columns:104px minmax(0,1fr)}.sman .ic{width:62px;height:62px}.sman > div:last-child{padding:16px 16px 18px}.sman h4{font-size:19px}.mu{grid-template-columns:minmax(0,1fr)}.mu-n{display:flex;align-items:baseline;justify-content:center;gap:8px;padding:10px}.mu-n b{font-size:52px}.mu > div:last-child{padding:16px 16px 10px}
+  .seq{grid-template-columns:minmax(0,1fr);gap:28px;margin-bottom:18px}.seq > li:not(.any){display:grid;grid-template-columns:calc(50% - 30px) minmax(0,1fr);gap:14px;align-items:center;padding:0 12px}.seq > li:not(.any)::before{left:12px}.seq > li:not(.any) i{margin:0}.seq .any{margin:0}.seq > li + li::after,.seq li.any::after{left:calc(50% - 10px);top:-21px;border:10px solid transparent;border-top:13px solid var(--ink);border-bottom:0}.seq li.any::after{top:-22px}
   .ways > div:first-child b{font-size:78px}
   .g2,.g3,.big3,.sub3,.sub3.two,.gl,.ways,.warn{grid-template-columns:minmax(0,1fr)}
   .big3 a{display:grid;grid-template-columns:112px 1fr}.big3 i{font-size:14px;padding:12px 4px}.big3 .ic{width:52px;height:52px}.big3 div{padding:14px 16px 16px}.big3 h3{font-size:18px}.sub3{gap:8px}
@@ -533,7 +556,7 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
   .combo .when{margin:0;width:100%}
   .strip{gap:22px}.strip figure{flex:1 1 0}.strip figure + figure::before{left:-16px;top:30%;border-width:7px;border-left-width:10px}
   .strip figcaption{font-size:13.5px}
-  .br{gap:0 8px}.way::before{right:-4px}.way:last-child::before{left:-4px}.flow p{font-size:13.5px}.flow .n{padding:9px 7px}.flow .n strong{font-size:14px}.flow .q{font-size:14.5px;padding:9px 14px}.tag{font-size:13px;padding:2px 8px}.b12{grid-template-columns:minmax(0,1fr) minmax(0,2.3fr)}
+  .flow{--g:8px}.br{gap:0 8px}.way::before{right:-4px}.way:last-child::before{left:-4px}.flow p{font-size:13.5px}.flow .n{padding:9px 7px}.flow .n strong{font-size:14px}.flow .q{font-size:14.5px;padding:9px 14px}.tag{font-size:13px;padding:2px 8px}.b12{grid-template-columns:minmax(0,1fr) minmax(0,2.3fr)}
   .flip{grid-template-columns:minmax(0,1fr)}.flip > div + div::before{left:calc(50% - 11px);top:-23px;border:11px solid transparent;border-top:15px solid var(--ink);border-bottom:0}.score span{padding:10px 6px}.score b{font-size:46px}
   .bars li{grid-template-columns:minmax(0,1fr) 44px;gap:2px 10px}.bars li em{grid-column:1/-1}
   .items > div{grid-template-columns:56px minmax(0,1fr);gap:4px 16px}
@@ -692,6 +715,7 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
       <div class="sheet fig"><h4>被弾時はスターを相手と反対側へ</h4><div data-fig="dropA"></div><p class="gap">ビッグスターは<strong>自分の背中側</strong>から落ちる（GP＝ヒップドロップを除く）。当たる瞬間の向きを調整し、相手と反対側に出して安全に回収するのが基本。</p></div>
       <div class="sheet fig"><h4>追われたら左右へ直線逃げ</h4><div data-fig="chase"></div><p class="gap">ファイアを失って執拗に追われたら、引っかからずに直線逃げ。逃げる側が通った場所ではスター出現が見送られるため、<strong>逃げる側が有利</strong>。</p></div>
     </div>
+    <div class="fill c-danger gap"><h4><svg class="ic"><use href="#i-warn"/></svg>はてなブロックの上は危険</h4><p>下からブロックを叩かれ続けると、スターを落としながら穴まで落とされる。相手が下に来たら、すぐに離れる。</p></div>
     <p class="more-link"><a href="#d-defense">弾の避け方、立て直し、スターマン対策は詳細版4章へ</a></p>
   </section>
 
@@ -702,7 +726,7 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
       <p>軸は汎用性最強のファイア。裏はアイスかプロペラが最も強力。通常マリオ・チビマリオは、戦闘ではほぼ勝てないほどの差がつく。裏のアイテムと交換すると、約0.6秒（37フレーム）だけ無敵になれる。</p>
       <div class="kit-row" data-kit></div>
     </div>
-    <div class="sman gap"><div data-fig="bigstar"></div><div><h4>スターマンはこのゲーム最強</h4><p>ファイアと両立可能。必須テクは<strong>加速→ニュートラル→ジャンプ→しゃがみジャンプの繰り返し</strong>。接地を減らすほど最高速を保てる。そのまま追いかけ、ファイア→突進で圧倒する。</p></div></div>
+    <div class="sman gap"><div><svg class="ic"><use href="#i-star"/></svg></div><div><h4>スターマンはこのゲーム最強</h4><p>ファイアと両立可能。必須テクは<strong>加速→ニュートラル→ジャンプ→しゃがみジャンプの繰り返し</strong>。接地を減らすほど最高速を保てる。そのまま追いかけ、ファイア→突進で圧倒する。</p></div></div>
     <p class="more-link"><a href="#d-items">アイテムごとの使い方は詳細版5章へ</a></p>
   </section>
 
@@ -743,7 +767,7 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
   <section id="d-intro" class="c-grass" data-toc="前提：ルールとゲーム性">
     <header class="ch"><b>1</b><h2><span class="k">前提：</span>ルールとゲーム性</h2></header>
     <p class="lead">戦い方のコツはマップごとに異なります。ここでは最もベーシックなマップである<strong>グラスランド</strong>を扱います。</p>
-    <h3 data-r="A">前提ルール</h3>
+    <h3>前提ルール</h3>
     <dl class="spec">
       <div><dt>形式</dt><dd>1対1</dd></div>
       <div><dt>勝利に必要なスター</dt><dd>15枚</dd></div>
@@ -752,7 +776,7 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
       <div><dt>制限時間</dt><dd>10分</dd></div>
       <div><dt>マップ</dt><dd>グラスランド</dd></div>
     </dl>
-    <h3 data-r="A">戦闘と陣地争いの複合ゲーム</h3>
+    <h3>戦闘と陣地争いの複合ゲーム</h3>
     <div class="g2">
       <div class="fill c-fire"><h4><svg class="ic"><use href="#i-fire"/></svg>近距離</h4><p><strong>格闘ゲームのような戦闘</strong>が中心です。</p></div>
       <div class="fill c-grass"><h4><svg class="ic"><use href="#i-hill"/></svg>遠距離</h4><p><strong>陣地を争うポジショニングの調整</strong>が中心です。</p></div>
@@ -837,7 +861,7 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
       </div>
     </details>
     <details>
-      <summary data-r="B">落とすスターの数を比べる</summary>
+      <summary data-r="C">落とすスターの数を比べる</summary>
       <div class="in" data-bars></div>
     </details>
 
@@ -850,7 +874,7 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
     </div>
     <p class="gap">例外もあるので、最終的には慣れと経験で身につけます。<a href="#d-data" data-tl="attack">攻撃ごとの得をデータで見る</a></p>
 
-    <h3 data-r="A">体当たりの使い分け</h3>
+    <h3 data-r="B">体当たりの使い分け</h3>
     <div class="g2" data-bumps="detail"></div>
     <ul class="dots gap">
       <li>コンボの後やミスをしたときに、いかに相手から距離を取るかも重要です。</li>
@@ -861,7 +885,7 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
 
   <section id="d-defense" class="c-ice" data-toc="守り：弾の避け方と立て直し">
     <header class="ch"><b>4</b><h2><span class="k">守り：</span>弾の避け方と立て直し</h2></header>
-    <h3 class="first" data-r="S">弾はできるだけ全て避け、デスファイアは絶対に避ける</h3>
+    <h3 class="first" data-r="A">弾はできるだけ全て避け、デスファイアは絶対に避ける</h3>
     <div class="g2">
       <div class="fig"><div data-fig="death"></div></div>
       <div><p>避けられる弾は、デスファイアでなくても全て避けた方がよいです。当たるとスタンし、移動を阻害されます。</p>
@@ -882,24 +906,32 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
       <div class="fill c-danger"><h4><svg class="ic"><use href="#i-warn"/></svg>穴の近くを警戒する</h4><p>穴の周りでは死亡率が一気に跳ね上がります。穴の真上で当たると48%、2ブロック以内でも28%が落下死です。<a href="#d-data" data-tl="pit">距離ごとの割合を見る</a></p></div>
     </div>
 
+    <h3 data-r="A">はてなブロックの上は危険：下から叩かれ続けるコンボ</h3>
+    <p>はてなブロックや隣のレンガの上にいると、<strong>下からブロックをタイミングよく叩かれ続け、穴まで落とされるコンボ</strong>があります。叩かれるたびにスターを1個落とし、最後は落下死でも失うため、被害は非常に大きくなります。最大級の注意が必要です。</p>
+    <figure class="fig gap"><div class="strip wide" data-bump></div><figcaption>イメージ図です。実際の動画は、後日追加します。</figcaption></figure>
+    <ul class="dots gap">
+      <li><strong>無敵で防げない</strong><br>ふつうの攻撃は、被弾直後の無敵で途切れます。下からブロックを叩く攻撃は、この無敵も、アイテム無敵も無視して当たります。</li>
+      <li><strong>対策</strong><br>ブロックの上に長居せず、相手が下に来たらすぐに離れます。逆に、相手がブロックの上にいるときは、自分が狙えるチャンスです。</li>
+    </ul>
+
     <h3 data-r="S">ファイアを失ったときの立て直し方</h3>
     <p>理想は、ストックのアイテムに切り替えて、少しでも良い状態になることです。相手との距離を見て、<strong>なるべく妨害されない行動</strong>を選びます。</p>
     <div class="flow gap">
       <p class="n st">ファイアを失った</p>
       <p class="q">ストックにアイテムはある？</p>
       <div class="br b12">
-        <div class="way"><b class="tag">ある</b><p class="n"><strong>相手から離れてストックを出す</strong>ファイアなら、すぐ出して復帰するのも有力</p></div>
+        <div class="way"><b class="tag">ある</b><p class="n out o1"><strong>相手から離れてストックを出す</strong>ファイアなら、すぐ出して復帰するのも有力</p></div>
         <div class="way"><b class="tag">ない</b><p class="q">今の大きさは？</p>
           <div class="br">
-            <div class="way"><b class="tag">スーパーマリオ</b><p class="n"><strong>はてなブロックのファイアを取りに行く</strong>逃げながら向かう。諸説あり</p></div>
-            <div class="way"><b class="tag">チビマリオ</b><p class="n"><strong>コインを回収する</strong>アイテムを出して大きくなる</p></div>
+            <div class="way"><b class="tag">スーパーマリオ</b><p class="n out o2"><strong>はてなブロックのファイアを取りに行く</strong>逃げながら向かう</p></div>
+            <div class="way"><b class="tag">チビマリオ</b><p class="n out o3"><strong>コインを回収する</strong>アイテムを出して大きくなる</p></div>
           </div>
         </div>
       </div>
-      <p class="q">相手に妨害されずにできた？</p>
+      <p class="q join">相手は追いかけてくる？</p>
       <div class="br">
-        <div class="way"><b class="tag">できた</b><p class="n ok"><strong>表をファイア、裏を強いアイテムにする</strong>ここまで戻せば立て直し完了</p></div>
-        <div class="way"><b class="tag">できない</b><p class="n run"><strong>左右どちらかへ逃げ回る</strong>相手が離れたら、最初に戻る</p></div>
+        <div class="way"><b class="tag">しつこく追いかけてくる</b><p class="n run"><strong>左右どちらかへ逃げ回る</strong>相手が離れたら、最初に戻る</p></div>
+        <div class="way"><b class="tag">追いかけてこない</b><p class="n ok"><strong>表をファイア、裏を強いアイテムにする</strong>ここまで戻せば立て直し完了</p></div>
       </div>
     </div>
 
@@ -968,27 +1000,28 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
 
     <h3 data-r="A">主要アイテムの使い方</h3>
     <div class="items">
-      <div class="c-star"><i><svg class="ic"><use href="#i-star"/></svg></i><div><h4>スターマン</h4>
-        <p>他のアイテムと両立でき、ファイアとの組み合わせが最も強いです。</p>
-        <ul class="dots"><li><strong>必須テクニック</strong>：<strong>加速→ニュートラル→ジャンプ</strong>とつなぎ、そのまま<strong>しゃがみジャンプを繰り返して</strong>追いかけます。<br>ニュートラルなら、空中では減速せず、接地している間だけ減速します。そのため、着地したらすぐ跳び、接地時間をできるだけ短くします。空中で方向キーを入れると減速します。<br>しゃがむのは、3段ジャンプを防ぐためでもあります。ニュートラルのまま3段ジャンプで着地すると、その場で止まってしまいます。</li><li>この速度で近づき、ファイアでスタンさせて突進すると、ビッグスターを2つ落とさせつつ、相手を1段階パワーダウンさせられます。</li></ul></div></div>
+      <div class="c-grass"><i><svg class="ic"><use href="#i-prop"/></svg></i><div><h4>プロペラ</h4>
+        <ul class="dots"><li><strong>攻め</strong>：高台に近づき、到着するあたりでファイアに切り替え、アイテム無敵の状態で急接近します。上級者が多用します。</li><li><strong>空からの奇襲</strong>：他にも、地上から急上昇し、空中でファイアに切り替え、空中から相手を襲うような攻撃方法もあります。</li><li><strong>守り</strong>：スターマン中の相手は基本的にファイアなので、空中に逃げれば攻撃が届きにくくなります。マップを縦に使って逃げられる唯一の性能で、スター有利側が持つと強力です。</li></ul></div></div>
       <div class="c-ice"><i><svg class="ic"><use href="#i-ice"/></svg></i><div><h4>アイスフラワー</h4>
         <p>敵を凍らせて持つ動きが極めて強力です。持っている間はファイアなどが非常に通りにくく、投げて攻撃もできるため、攻守一体です。強い人ほど使いこなしてくる、上級者向けのアイテムです。</p>
         <ol class="nums"><li>敵を凍らせて、持つ</li><li>ストックのファイアに切り替える（アイスは裏へ）
           <details class="mini"><summary>コツ：ファイアフラワーは自分から取りに行く</summary><p>タイミングによっては、凍らせた敵の上にファイアフラワーが乗ってしまいます。ストックが落ちてくるのを待つのではなく、<strong>自分からジャンプして、上の方で取る</strong>のがコツです。</p></details></li><li>凍った敵を持ったまま有利な位置へ動き、前のめりに立ち回る</li></ol>
         <p><strong>氷に乗る移動</strong>：凍らせた敵を投げつけ、その上に乗ると、高速で移動できます。高台を攻めるときの使い方は、<a href="#d-highground">6章の「高台を奪う」</a>にあります。</p></div></div>
-      <div class="c-grass"><i><svg class="ic"><use href="#i-prop"/></svg></i><div><h4>プロペラ</h4>
-        <ul class="dots"><li><strong>攻め</strong>：高台に近づき、到着するあたりでファイアに切り替え、アイテム無敵の状態で急接近します。上級者が多用します。</li><li><strong>空からの奇襲</strong>：他にも、地上から急上昇し、空中でファイアに切り替え、空中から相手を襲うような攻撃方法もあります。</li><li><strong>守り</strong>：スターマン中の相手は基本的にファイアなので、空中に逃げれば攻撃が届きにくくなります。マップを縦に使って逃げられる唯一の性能で、スター有利側が持つと強力です。</li></ul></div></div>
       <div class="c-soil"><i><svg class="ic"><use href="#i-hammer"/></svg></i><div><h4>ハンマースーツ</h4>
         <ul class="dots"><li><strong>上への攻撃</strong>：上方も攻撃できるため、高台にいる相手も狙えます。ファイアにはできない攻撃を実現できるのが強みです。</li><li><strong>切り替え</strong>：高台に近づく際にファイアから切り替えて攻撃を通し、再びファイアに切り替えて攻めます。ハンマーからファイアへ切り替える逆のパターンもあります。</li></ul></div></div>
       <div class="c-shell"><i><svg class="ic"><use href="#i-shell"/></svg></i><div><h4>青コウラ</h4>
-        <ul class="dots"><li><strong>位置取り</strong>：ファイアボールを防ぎながら高台付近に陣取り、位置の有利を取らせず互角に持ち込みます。</li><li><strong>近距離戦</strong>：使いこなせば十分な戦闘力になります。ただし、ファイア、アイス、プロペラ、ハンマーの4つよりは少し下です。</li></ul></div></div>
+        <ul class="dots"><li><strong>殻にこもって跳び続ける</strong>：しゃがんで殻に入ったまま跳び続けると、同じ高さの相手からは、ほとんど攻撃を通されません。非常に強力な守り方です。</li><li><strong>相手が青コウラのとき</strong>：同じ高さから、無理に踏みに行かないようにします。</li><li><strong>位置取り</strong>：ファイアボールを防ぎながら高台付近に陣取り、位置の有利を取らせず互角に持ち込みます。</li><li><strong>近距離戦</strong>：使いこなせば十分な戦闘力になります。ただし、ファイア、アイス、プロペラ、ハンマーの4つよりは少し下です。</li></ul></div></div>
+      <div class="c-star"><i><svg class="ic"><use href="#i-star"/></svg></i><div><h4>スターマン</h4>
+        <p>他のアイテムと両立でき、ファイアとの組み合わせが最も強いです。</p>
+        <ul class="dots"><li><strong>必須テクニック</strong>：<strong>加速→ニュートラル→ジャンプ</strong>とつなぎ、そのまま<strong>しゃがみジャンプを繰り返して</strong>追いかけます。<br>ニュートラルなら、空中では減速せず、接地している間だけ減速します。そのため、着地したらすぐ跳び、接地時間をできるだけ短くします。空中で方向キーを入れると減速します。<br>しゃがむのは、3段ジャンプを防ぐためでもあります。ニュートラルのまま3段ジャンプで着地すると、その場で止まってしまいます。</li><li>この速度で近づき、ファイアでスタンさせて突進すると、ビッグスターを2つ落とさせつつ、相手を1段階パワーダウンさせられます。</li></ul></div></div>
+      <div class="c-danger"><i><svg class="ic"><use href="#i-mush"/></svg></i><div><h4>メガキノコ</h4>
+        <p>逆転用のアイテムの中では、スターマンの次に強いアイテムです。足は速くならないため、正確に逃げる相手には追いつけません。通常マリオ扱いで、ファイアなどの攻撃もできません。主に、マップ上のスターを回収しやすくする目的で使います。</p>
+        <ul class="dots"><li><strong>障害物を残して崩す</strong>：パイプや、階段の片側などをあえて残し、相手が避けづらい地形にします。1周してきた相手が引っかかれば、ダメージを与えられるかもしれません。</li><li><strong>追っても当たらなそうなとき</strong>：スターカウントで、次にスターが出やすい場所の近くに移動します。メガキノコのときは、よい立ち位置がふだんと変わることがあります。<br><b class="tbd">要検証</b>定番は、階段の少し右側です。カバー範囲が広いとされていますが、まだ仮説です。</li></ul></div></div>
     </div>
 
     <details>
-      <summary data-r="C">補足：メガキノコ、キノコ、マメキノコ</summary>
+      <summary data-r="C">補足：キノコ、マメキノコ</summary>
       <div class="in">
-        <h4>メガキノコ</h4>
-        <p>逆転用のアイテムの中では、スターマンの次に強いアイテムです。ただし、足が速くならないため、正確に逃げる相手には追いつけません。通常マリオ扱いで、ファイアなどの攻撃もできません。主にマップ上のスターを回収しやすくする目的で使います。</p>
         <h4>キノコ</h4>
         <p>ファイアになるまでのつなぎです。積極的に狙うものではありません。</p>
         <h4>マメキノコ</h4>
@@ -1166,11 +1199,13 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
     <div class="sheet gap"><h4>ビッグスターに近い側のテクニック：先にキノコを出しておく</h4>
       <ol class="seq">
         <li><i><svg class="ic"><use href="#i-block"/></svg></i>はてなブロックを叩き、キノコを出す</li>
-        <li><i><svg class="ic"><use href="#i-star"/></svg></i>キノコは後にして、ビッグスターを取る</li>
-        <li><i><svg class="ic"><use href="#i-mush"/></svg></i>キノコを取り、スーパーマリオになる</li>
+        <li class="any"><ol>
+          <li><i><svg class="ic"><use href="#i-star"/></svg></i>ビッグスターを取る</li>
+          <li><i><svg class="ic"><use href="#i-mush"/></svg></i>キノコを取り、スーパーマリオになる</li>
+        </ol><p>2と3は順不同（どちらが先でもよい）</p></li>
         <li><i><svg class="ic"><use href="#i-fire"/></svg></i>もう一度叩き、ファイアフラワーを出す</li>
       </ol>
-      <p class="gap">ビッグスターを取るとブロックが元に戻るので、同じはてなブロックをもう一度叩けます。すぐにスターを取るより、この順番の方がよい場合があります。<strong>自分と相手が、どんな順番でスーパーマリオになり、ファイアフラワーになるか</strong>を考えながら動きましょう。</p></div>
+      <p class="gap">ビッグスターを取るとブロックが元に戻るので、同じはてなブロックをもう一度叩けます。すぐにスターを取るより、先にキノコを出しておく方がよい場合があります。<strong>自分と相手が、どんな順番でスーパーマリオになり、ファイアフラワーになるか</strong>を考えながら動きましょう。</p></div>
 
     <h3 data-r="B">手が空いたときにやること</h3>
     <p>暇な時間にも、なるべく何かをすることが重要です。</p>
@@ -1202,6 +1237,7 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
   <section id="d-priority" class="c-grass" data-toc="優先度ロードマップ">
     <header class="ch"><b>10</b><h2>勝つための優先度ロードマップ</h2></header>
     <p class="lead">全22項目を、優先度の高い順（仮置き）に並べました。S〜Cは、各章の見出しに付けた重要度と同じ基準です。今のレベルに合わせて絞り込み、できるようになったものにチェックを付けられます。</p>
+    <p class="gap"><strong>「効果」は、できるようになると、どれだけ勝ちやすくなるかの目安です（仮置き）。</strong>優先度が低めでも効果が「大」のものは、身につくと大きな武器になります。</p>
     <div class="flt" id="flt" role="group" aria-label="優先度で絞り込み"></div>
     <div class="prog"><span><i id="prog-bar"></i></span><b id="prog-num">0 / 22</b></div>
     <div id="tiers" class="gap"></div>
@@ -1273,30 +1309,30 @@ const GLOSSARY = [
   ["逆TOD","不利側がスターを放置し、その時間でコイン回しをして逆転を狙うこと"],
 ];
 
-/* [優先度, 要素, 難易度, 補足, 関連する章] */
+/* [優先度, 要素, 難易度, 効果, 補足, 関連する章]。効果＝できるようになると、どれだけ勝ちやすくなるか */
 const PRIORITY = [
-  ["最重要","ファイア状態を維持する","中","失ったら早めに立て直す","d-defense"],
-  ["最重要","コンボを習得する（まずは2連）","易","最初は2連ができれば十分","d-combat"],
-  ["最重要","高台を取ることを意識する","中","グラスランドの基本。経験上は重要だが、データでは未確認","d-highground"],
-  ["最重要","落ちたスターを拾う・奪う","中","相手が落とした分は奪い、自分が落とした分は拾い直す","d-win"],
-  ["最重要","マップを引っかからずに一周する","易","追われたときの逃げにも直結する","d-defense"],
-  ["最重要","コイン回しをする","易","勝っていても負けていても、アイテムをそろえる基本","d-flow"],
-  ["重要","デスファイアを避ける","中","相対距離と速度の組み合わせで見分ける","d-defense"],
-  ["重要","被弾時、スターを相手と反対側に出す","中","まずはこの向きが基本","d-defense"],
-  ["重要","確定GPを決める","中","できる人が多い","d-combat"],
-  ["重要","アイテム無敵を使う","中","攻めにも守りにも使える","d-items"],
-  ["重要","空中体当たりと接地体当たりを使い分ける","中","接地しているかどうかで変わる","d-combat"],
-  ["重要","スターマンのニュートラル加速を使う","中","加速→ニュートラル→ジャンプ→しゃがみジャンプの繰り返し","d-items"],
-  ["次の段階","スターカウントを意識する","易〜難","まずは意識するだけでよい。精度はレベルに応じて上げる","d-starcount"],
-  ["次の段階","降りずにレンガを壊して高台に残る","易","真下のスターを取るときに使う","d-highground"],
-  ["次の段階","体当たり3連","中","通常の3連より簡単。ただし、できる条件が揃う場面は少なめ","d-combat"],
-  ["次の段階","3連を決める","難","2連を完璧にしてから","d-combat"],
-  ["次の段階","アイテム無敵で高台を奪う","難","プロペラで飛び、高台の上空でファイアに切り替える","d-highground"],
-  ["次の段階","凍らせた敵を持って立ち回る","難","攻守一体で、上級者が多用する","d-items"],
-  ["次の段階","壁キックファイアを使う","難","高台の下にいる相手への対策","d-highground"],
-  ["次の段階","階段に立ち、高台の価値を下げる","難","穴に近く高リスク","d-highground"],
-  ["次の段階","被弾直後の無敵を利用して攻める","難","あえて相手側にスターを出す","d-defense"],
-  ["発展","マメキノコを活用する","難","使い道は限定的で、釣り合いが取れているかは不明","d-items"],
+  ["最重要","ファイア状態を維持する","中","大","失ったら早めに立て直す","d-defense"],
+  ["最重要","2連を完璧にする","易","大","コンボはまずこれだけで十分","d-combat"],
+  ["最重要","高台を取ることを意識する","中","大","グラスランドの基本。経験上は重要だが、データでは未確認","d-highground"],
+  ["最重要","落ちたスターを拾う・奪う","中","大","相手が落とした分は奪い、自分が落とした分は拾い直す","d-win"],
+  ["最重要","マップを引っかからずに一周する","易","中","追われたときの逃げにも直結する","d-defense"],
+  ["最重要","コイン回しをする","易","中","勝っていても負けていても、アイテムをそろえる基本","d-flow"],
+  ["重要","デスファイアを避ける","中","大","相対距離と速度の組み合わせで見分ける","d-defense"],
+  ["重要","被弾時、スターを相手と反対側に出す","中","中","まずはこの向きが基本","d-defense"],
+  ["重要","確定GPを決める","中","大","できる人が多い","d-combat"],
+  ["重要","アイテム無敵を使う","中","大","攻めにも守りにも使える","d-items"],
+  ["重要","スターマンのニュートラル加速を使う","中","中","加速→ニュートラル→ジャンプ→しゃがみジャンプの繰り返し","d-items"],
+  ["次の段階","スターカウントを意識する","易〜難","大","まずは意識するだけでよい。精度はレベルに応じて上げる","d-starcount"],
+  ["次の段階","空中体当たりと接地体当たりを使い分ける","中","中","接地しているかどうかで変わる","d-combat"],
+  ["次の段階","降りずにレンガを壊して高台に残る","易","中","真下のスターを取るときに使う","d-highground"],
+  ["次の段階","体当たり3連","中","小","通常の3連より簡単。ただし、できる条件が揃う場面は少なめ","d-combat"],
+  ["次の段階","3連を決める","難","大","2連を完璧にしてから","d-combat"],
+  ["次の段階","アイテム無敵で高台を奪う","難","大","プロペラで飛び、高台の上空でファイアに切り替える","d-highground"],
+  ["次の段階","凍らせた敵を持って立ち回る","難","大","攻守一体で、上級者が多用する","d-items"],
+  ["次の段階","壁キックファイアを使う","難","中","高台の下にいる相手への対策","d-highground"],
+  ["次の段階","階段に立ち、高台の価値を下げる","難","中","穴に近く高リスク","d-highground"],
+  ["次の段階","被弾直後の無敵を利用して攻める","難","中","あえて相手側にスターを出す","d-defense"],
+  ["発展","マメキノコを活用する","難","小","使い道は限定的で、釣り合いが取れているかは不明","d-items"],
 ];
 
 /* ビッグスターの出現地点。x, y はブロック単位（左下が 0,0）。
@@ -1414,6 +1450,13 @@ function stage(w,h,g,inner,label){
   return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}" ${SKY}><path d="M0 ${g-16}C${w*.2} ${g-46} ${w*.42} ${g-38} ${w*.6} ${g-14}S${w*.88} ${g-34} ${w} ${g-20}V${g}H0z" fill="var(--hill-1)"/><rect y="${g}" width="${w}" height="${h-g}" fill="var(--dirt)"/><path d="${e}z" fill="var(--turf)"/><path d="M0 ${g+1.5}H${w}" stroke="var(--turf-hi)" stroke-width="3"/>${inner}</svg>`;
 }
 
+/* 横に並んだブロック。0＝レンガ 1＝はてなブロック 2＝叩いたあと 3＝壊れたレンガ */
+function blocks(x,y,a,s=22){
+  return a.map((k,i)=>{const p=x+i*s;
+    if(k===3) return `<rect x="${p+1.5}" y="${y+1.5}" width="${s-3}" height="${s-3}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 3.5"/>`;
+    if(k) return `<rect x="${p}" y="${y}" width="${s}" height="${s}" rx="2" fill="${k===1?"#8a5a00":"#5c3b22"}"/><rect x="${p+1.6}" y="${y+1.6}" width="${s-3.2}" height="${s-3.2}" fill="${k===1?"#ffd03a":"#a9825a"}"/>${k===1?`<text x="${p+s/2}" y="${y+17}" font-size="16" text-anchor="middle" font-weight="900" font-family="var(--body)" fill="#6b4100">?</text>`:""}`;
+    return `<rect x="${p}" y="${y}" width="${s}" height="${s}" fill="var(--brick-d)"/><path d="M${p+1} ${y+1.5}h${s-2}v8h-${s-2}zM${p+1} ${y+11.5}h9v9h-9zM${p+12} ${y+11.5}h9v9h-9z" fill="var(--brick)"/>`}).join("");
+}
 /* ---------- 技のコマ割り ---------- */
 const PANEL={
   fire:()=>stage(180,124,100,shade(36,100)+shade(140,100)+koma(36,80,"自",1)+flame(90,80,36)+koma(140,80,"相",-1)+star(163,36,11),"自分がファイアを当て、相手の背中側にスターが1個落ちる"),
@@ -1422,6 +1465,9 @@ const PANEL={
   back:()=>stage(180,124,100,shade(62,100)+shade(130,100,14)+koma(62,80,"相",-1)+koma(130,62,"自",-1)+burst(93,72,15)+arrow("M168 34C160 28 150 26 142 30",134,35,150)+star(92,28,11),"相手の背中側に回り込み、空中から体当たりする"),
   air:()=>stage(320,130,104,shade(110,104,14)+shade(196,104)+koma(196,84,"相",-1)+koma(110,58,"自",1)+burst(154,72,19)+arrow("M42 66C52 48 62 42 74 44",82,47,18)+star(262,54,13)+text(262,30,"相手だけ落とす",13),"空中体当たり。スターを落とすのは相手だけ"),
   ground:()=>stage(320,130,104,shade(116,104)+shade(204,104)+koma(116,84,"自",1)+koma(204,84,"相",-1)+burst(160,80,19)+star(256,42,13)+star(64,42,13)+text(160,30,"両方が落とす",13),"接地体当たり。自分も相手もスターを落とす"),
+  bump1:()=>stage(180,150,122,blocks(66,52,[0,1,0])+shade(110,122)+koma(110,103,"相",-1,15)+burst(103,78,9)+arrow("M146 108V88",146,78,-90)+koma(90,30,"自",1,15)+star(140,26,11),"はてなブロックの上にいる自分が、真下からブロックを叩かれて、スターを1個落とす"),
+  bump2:()=>stage(180,150,122,blocks(66,52,[0,2,0])+shade(86,122)+koma(86,103,"相",-1,15)+burst(79,78,9)+arrow("M122 108V88",122,78,-90)+koma(66,30,"自",1,15)+star(124,34,11)+star(148,20,11),"よろけが終わったところで、隣のレンガも叩かれて、またスターを落とす"),
+  bump3:()=>stage(180,150,122,`<rect x="22" y="121" width="52" height="30" fill="#1f1109"/><rect x="22" y="121" width="52" height="9" fill="#3a2212"/>`+blocks(112,52,[3,2,0])+shade(132,122)+koma(132,103,"相",-1,15)+arrow("M104 46C76 42 52 52 48 74",48,84,92)+koma(48,118,"自",1,14)+star(88,22,11)+star(112,30,11)+star(62,30,11),"ノックバックで運ばれ、穴に落とされる"),
   death:()=>{
     const lane=(y,head,Z,fast)=>{
       const w=(x,t,s)=>text(x,y+56,t,s,{f:"#fff"});
@@ -1510,7 +1556,6 @@ const mini=(d,hx,hy,ang)=>`<path d="${d}" fill="none" stroke="#fff" stroke-width
 const ice=(x,y,s)=>`<rect x="${x-s/2}" y="${y-s/2}" width="${s}" height="${s}" rx="2" fill="#c9eefc" stroke="#0a719f" stroke-width="1.8"/><use href="#i-ice" x="${x-s*.34}" y="${y-s*.34}" width="${s*.68}" height="${s*.68}" fill="#0a719f"/>`;
 Object.assign(FIG,{
   mapHoldS:()=>tactic(34,64,"高台に立つ自分。真下と右隣のスターは降りずに取れ、それより右の3つは降りる必要がある",{fs:11.5,men:[[40.5,12.95,"自",1,9.5]],stars:{5:{r:13,t:"真下",dy:26},6:{r:13},7:{op:.45},8:{op:.45},9:{op:.45}},notes:[[49.2,13.8,"右隣"]]}),
-  bigstar:()=>`<svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="78" r="66" fill="#ffc91a" opacity=".16"/><circle cx="75" cy="78" r="48" fill="#ffc91a" opacity=".22"/>${star(75,80,50)}</svg>`,
   tas:()=>stage(360,206,178,shade(46,178)+koma(46,157,"自",1,18)+arrow("M74 157H128",140,157,0)+`<use href="#i-shell" x="152" y="140" width="42" height="42" fill="#34489c"/>`+koma(173,122,"自",1,18)+arrow("M200 112C218 96 230 74 236 54",240,42,-72)+koma(268,34,"自",1,18)+text(98,140,"1 投げる",15)+text(104,102,"2 踏みつける",15)+text(290,80,"3 高く跳ぶ",15),"甲羅を投げ、その甲羅を踏みつけて、普通より高く跳ぶ"),
   mapIce:()=>tactic(18,50,"左パイプから凍らせた敵を高台へ向けて投げ、その上に乗ってジャンプし、高台の相手を攻める",{fs:11,men:[[30.4,11.2,"自",1,9.5],[45,12.95,"相",-1,9.5]],stars:{},notes:[[24.8,1.6,"1 左パイプから投げる"],[31.2,7.5,"2 上に乗る"],[42,9.4,"3 ジャンプで高台へ"]]}).replace("</svg>",mini("M204 72C226 48 254 46 284 54",292,56,14)+ice(304,56,17)+mini("M318 30C336 16 356 10 376 12",386,14,12)+"</svg>"),
 });
@@ -1578,6 +1623,8 @@ $$("[data-bumps]").forEach(e=>e.innerHTML=[
   ["ground","接地体当たり<small>接地している</small>","弱ノックバックを受け、自分も<strong>スターを落とす</strong>。その代わり、自分もダメージを受けるので<strong>無敵時間を獲得できる</strong>。"],
 ].map(([k,h,t])=>`<div class="sheet fig"><h4>${h}</h4>${PANEL[k]()}<p class="gap">${t}</p></div>`).join(""));
 
+$("[data-bump]").innerHTML=[["bump1","真下から叩かれる"],["bump2","よろけが終わると、また叩かれる"],["bump3","穴に落とされる"]].map(([k,t])=>`<figure>${PANEL[k]()}<figcaption>${t}</figcaption></figure>`).join("");
+
 $("[data-bars]").innerHTML=`<ul class="bars">${[["ファイア単発","f"],["2連","fs"],["3連","fsk"],["確定GP","fggg"],["確定GP→体当たり","fgggk"],["さらに穴へ落下","fgggkd"]].map(([n,p])=>`<li><em>${n}</em><span>${[...p].map(c=>`<i class="${c}"></i>`).join("")}</span><b>${p.length}個</b></li>`).join("")}</ul>
 <p class="keys"><span><i style="background:var(--s-fire)"></i>ファイア 1</span><span><i style="background:var(--s-star)"></i>踏みつけ 1</span><span><i style="background:var(--s-ice)"></i>体当たり 1</span><span><i style="background:var(--s-grass)"></i>GP 3</span><span><i style="background:var(--ink)"></i>穴に落下 1</span></p>
 <p class="note">相手が落とす数の合計です。実際に回収できる数は状況によって変わります。</p>`;
@@ -1632,11 +1679,11 @@ $$("[data-find]").forEach(i=>{drawGlossary(i.dataset.find);i.addEventListener("i
 
 /* ---------- 優先度ロードマップ ---------- */
 {
-  const RANK={"最重要":"S","重要":"A","次の段階":"B","発展":"C"}, TIER={"最重要":"c-star","重要":"c-fire","次の段階":"c-ice","発展":"c-plain"}, LV={"易":"c-grass","中":"c-star","難":"c-danger"};
+  const RANK={"最重要":"S","重要":"A","次の段階":"B","発展":"C"}, TIER={"最重要":"c-star","重要":"c-fire","次の段階":"c-ice","発展":"c-plain"}, LV={"易":"c-grass","中":"c-star","難":"c-danger"}, EF={"大":3,"中":2,"小":1};
   const KEY="mvlo-gl-roadmap"; let done=new Set(), cur="すべて";
-  try{done=new Set(JSON.parse(localStorage.getItem(KEY)||"[]").map(k=>k.replace("（仮称）","").replace("通常体当たり","接地体当たり")))}catch{}
+  try{done=new Set(JSON.parse(localStorage.getItem(KEY)||"[]").map(k=>k.replace("（仮称）","").replace("通常体当たり","接地体当たり").replace("コンボを習得する（まずは2連）","2連を完璧にする")))}catch{}
   const count=t=>PRIORITY.filter(p=>p[0]===t).length;
-  $("#tiers").innerHTML=Object.keys(TIER).map(t=>`<div class="tier ${TIER[t]}" data-tier="${t}"><p><i data-r="${RANK[t]}"></i><b>${t}</b>${count(t)}項目</p><ul>${PRIORITY.map((p,i)=>p[0]!==t?"":`<li><input type="checkbox" id="pr-${i}" data-i="${i}"${done.has(p[1])?" checked":""}><div><label for="pr-${i}">${p[1]}</label><small>${p[3]}（<a href="#${p[4]}">${[...$$("#view-detail section")].findIndex(s=>s.id===p[4])+1}章</a>）</small></div><span class="lv ${LV[p[2]]||"c-plain"}">${p[2]}</span></li>`).join("")}</ul></div>`).join("");
+  $("#tiers").innerHTML=Object.keys(TIER).map(t=>`<div class="tier ${TIER[t]}" data-tier="${t}"><p><i data-r="${RANK[t]}"></i><b>${t}</b>${count(t)}項目</p><ul>${PRIORITY.map((p,i)=>p[0]!==t?"":`<li><input type="checkbox" id="pr-${i}" data-i="${i}"${done.has(p[1])?" checked":""}><div><label for="pr-${i}">${p[1]}</label><small>${p[4]}（<a href="#${p[5]}">${[...$$("#view-detail section")].findIndex(s=>s.id===p[5])+1}章</a>）</small></div><dl class="ms"><div><dt>効果</dt><dd class="ef e${EF[p[3]]}">${p[3]}<i></i><i></i><i></i></dd></div><div><dt>難易度</dt><dd class="lv ${LV[p[2]]||"c-plain"}">${p[2]}</dd></div></dl></li>`).join("")}</ul></div>`).join("");
   const flt=$("#flt"); flt.innerHTML=[["すべて","c-plain",PRIORITY.length],...Object.keys(TIER).map(t=>[t,TIER[t],count(t)])].map(([t,c,n])=>`<button type="button" class="${c}" data-f="${t}">${t}（${n}）</button>`).join("");
   const draw=()=>{
     $$("button",flt).forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===cur));

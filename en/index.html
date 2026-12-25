@@ -165,6 +165,7 @@ h3{font-size:22px;font-weight:900;line-height:1.5;margin:44px 0 14px}
 section > h3{display:flex;align-items:center;gap:14px;margin-top:52px}
 [data-h=a] section > h3{background:var(--w);padding-right:18px;min-height:58px;gap:18px;border-bottom:3px solid var(--c)}
 [data-h=a] section > h3::before{align-self:stretch;width:58px;height:auto;font-size:27px}
+[data-h=a] section > h3:not([data-r]){padding-left:18px}
 /* B＝下線 */
 [data-h=b] section > h3{font-size:25px;border-bottom:5px solid var(--c);padding-bottom:10px;margin-top:64px}
 [data-h=b] section > h3::before{width:42px;height:42px;border-radius:50%;font-size:21px}
@@ -273,6 +274,7 @@ details[open] > summary::after{background:linear-gradient(currentColor,currentCo
 .strip{display:flex;gap:26px;align-items:flex-start}
 .strip figure{flex:0 1 196px;position:relative}
 .strip figure + figure::before{content:"";position:absolute;left:-19px;top:36%;border:9px solid transparent;border-left:12px solid var(--ink);border-right:0}
+.strip.wide{align-items:stretch}.strip.wide figure{flex:1 1 0}.strip.wide figcaption{color:inherit}
 .strip svg{width:100%;height:auto}
 .strip figcaption{font-weight:900;font-size:14.5px;line-height:1.45;margin-top:6px}
 .combo > div > p{font-size:15.5px;margin-top:12px}
@@ -321,8 +323,8 @@ details[open] > summary::after{background:linear-gradient(currentColor,currentCo
 
 /* スターマン・アイテム無敵・手順 */
 .sman{display:grid;grid-template-columns:190px minmax(0,1fr);background:var(--w-star)}
-.sman > div:first-child{background:var(--s-deep);display:grid;place-items:center;padding:8px}
-.sman svg{width:168px}
+.sman > div:first-child{background:var(--s-star);color:#2b1d00;display:grid;place-items:center;padding:14px 8px}
+.sman .ic{width:104px;height:104px}
 .sman > div:last-child{padding:24px 28px;align-self:center}
 .sman h4{font:400 24px/1.4 var(--display);color:var(--t-star);margin-bottom:6px}
 .mu{display:grid;grid-template-columns:200px minmax(0,1fr);background:var(--paper);border:1px solid var(--line)}
@@ -333,15 +335,21 @@ details[open] > summary::after{background:linear-gradient(currentColor,currentCo
 .pass li{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--line);font-weight:700}
 .pass li:last-child{border:0}
 .pass b{font-weight:900}.pass .ok{color:var(--t-grass)}.pass .ng{color:var(--t-danger)}
-.seq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;counter-reset:q;margin-top:12px}
+.seq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr) minmax(0,1fr);gap:26px;counter-reset:q;margin:22px 0 24px}
+.seq ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}
+.seq .any{counter-increment:none;margin:-14px 0;padding:12px 12px 8px;border:2px dashed var(--ink)}
+.seq .any > p{margin-top:8px;padding-top:6px;border-top:2px dashed var(--ink);text-align:center;font-weight:900}
 .seq li{position:relative;counter-increment:q;font-weight:700;font-size:15px;line-height:1.6}
 .seq li::before{content:counter(q);position:absolute;left:0;top:0;width:28px;height:28px;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:400 15px/1 var(--display)}
+.seq li.any::before{content:none}
 .seq li + li::after{content:"";position:absolute;left:-19px;top:36px;border:9px solid transparent;border-left:12px solid var(--ink);border-right:0}
-.seq i{display:grid;place-items:center;height:90px;background:var(--w-star);color:#7a5200;margin-bottom:8px}
+.seq li.any::after{left:-21px;top:48px}
+.seq .any li + li::after{left:-30px;top:35px;width:26px;height:20px;border:0;background:var(--ink);clip-path:polygon(0 50%,36% 0,36% 32%,64% 32%,64% 0,100% 50%,64% 100%,64% 68%,36% 68%,36% 100%)}
+.seq i{display:grid;place-items:center;height:90px;background:var(--w-star);color:var(--t-star);margin-bottom:8px}
 .seq .ic{width:48px;height:48px}
 
 /* フローチャート */
-.flow{text-align:center;line-height:1.55;--w:3px}
+.flow{text-align:center;line-height:1.55;--w:3px;--g:18px}
 .flow p{position:relative;margin:0 auto;font-size:15px}
 .flow .q{width:fit-content;max-width:100%;background:var(--s-star);color:#2b1d00;font-weight:900;font-size:16.5px;padding:11px 26px;border-radius:26px}
 .flow .n{background:var(--paper);border:2px solid var(--ink);padding:13px 14px;height:100%}
@@ -360,6 +368,13 @@ details[open] > summary::after{background:linear-gradient(currentColor,currentCo
 .way::after{content:"";position:absolute;top:0;left:calc(50% - 1.5px);width:var(--w);height:16px;background:var(--ink)}
 .way > .n{flex:1;width:100%;margin-top:8px}
 .way > .q{margin-top:8px}
+/* 3つの行動から、次の質問へ合流する線 */
+.flow .out{display:flex;flex-direction:column;justify-content:center}
+.flow .out::after{content:"";position:absolute;top:calc(100% + 2px);left:calc(50% - 1.5px);width:var(--w);height:18px;background:var(--ink)}
+.flow .out::before{content:"";position:absolute;top:calc(100% + 18px);height:var(--w);background:var(--ink);left:-2px;right:calc(-2px - var(--g))}
+.flow .o1::before{left:calc(50% - 1.5px)}.flow .o3::before{right:calc(50% - 1.5px)}
+.flow > .join{margin-top:57px}
+.flow > .join::after{content:"";position:absolute;left:calc(50% - 1.5px);top:-38px;width:var(--w);height:16px;background:var(--ink)}
 .tag{align-self:center;background:var(--ink);color:var(--bg);font-weight:900;font-size:14.5px;line-height:1.5;padding:3px 14px}
 
 /* 逆転の例 */
@@ -413,11 +428,18 @@ input[type=checkbox]:checked::after{content:"";width:12px;height:6px;border:soli
 .tier > p{padding-top:14px}
 .tier > p i{display:block;margin-bottom:6px}
 .tier > p b{display:block;font:400 21px/1.3 var(--display);color:var(--t)}
-.tier li{display:grid;grid-template-columns:24px minmax(0,1fr) 62px;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.tier li{display:grid;grid-template-columns:24px minmax(0,1fr) 136px;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
 .tier li:last-child{border:0}
 .tier label{font-weight:900;font-size:16.5px;line-height:1.55;cursor:pointer}
 .tier li small{display:block;font-size:14.5px;font-weight:500;line-height:1.65;color:var(--sub)}
-.tier li .lv{justify-self:end;align-self:start}
+.ms{display:grid;gap:8px;align-content:start;margin:2px 0 0}
+.ms > div{display:grid;grid-template-columns:3.4em 1fr;gap:8px;align-items:center}
+.ms dt{font-size:14px;font-weight:700;color:var(--sub);white-space:nowrap}
+.ms dd{margin:0;justify-self:start}
+.ef{display:flex;align-items:flex-end;gap:4px;font-weight:900;font-size:16px;line-height:1.3}
+.ef i{width:9px;height:9px;background:var(--line)}.ef i:first-child{margin-left:6px}.ef i:nth-child(2){height:14px}.ef i:nth-child(3){height:19px}
+.e1 i:first-child,.e2 i:nth-child(-n+2),.e3 i{background:var(--s-fire)}
+@media (max-width:700px){.tier li{grid-template-columns:24px minmax(0,1fr)}.ms{grid-column:2;display:flex;flex-wrap:wrap;gap:4px 24px}.ms > div{grid-template-columns:auto auto}}
 .tier li:has(:checked) label{color:var(--sub);text-decoration:line-through;text-decoration-thickness:1px}
 
 /* 検証中のしるし */
@@ -518,9 +540,10 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
   .ch h2{padding:14px 0 14px 14px}
   h3{font-size:20px;margin-top:36px}
   [data-h=a] section > h3{font-size:18.5px;gap:14px;padding:8px 12px 8px 0;min-height:52px;position:relative;padding-left:60px}[data-h=a] section > h3::before{position:absolute;left:0;top:0;bottom:0;width:46px;font-size:22px}
+  [data-h=a] section > h3:not([data-r]){padding-left:14px}
   [data-h=b] section > h3{font-size:21px;margin-top:48px}
-  .sman{grid-template-columns:104px minmax(0,1fr)}.sman > div:last-child{padding:16px 16px 18px}.sman h4{font-size:19px}.mu{grid-template-columns:minmax(0,1fr)}.mu-n{display:flex;align-items:baseline;justify-content:center;gap:8px;padding:10px}.mu-n b{font-size:52px}.mu > div:last-child{padding:16px 16px 10px}
-  .seq{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 26px}.seq li:nth-child(3)::after{display:none}
+  .sman{grid-template-columns:104px minmax(0,1fr)}.sman .ic{width:62px;height:62px}.sman > div:last-child{padding:16px 16px 18px}.sman h4{font-size:19px}.mu{grid-template-columns:minmax(0,1fr)}.mu-n{display:flex;align-items:baseline;justify-content:center;gap:8px;padding:10px}.mu-n b{font-size:52px}.mu > div:last-child{padding:16px 16px 10px}
+  .seq{grid-template-columns:minmax(0,1fr);gap:28px;margin-bottom:18px}.seq > li:not(.any){display:grid;grid-template-columns:calc(50% - 30px) minmax(0,1fr);gap:14px;align-items:center;padding:0 12px}.seq > li:not(.any)::before{left:12px}.seq > li:not(.any) i{margin:0}.seq .any{margin:0}.seq > li + li::after,.seq li.any::after{left:calc(50% - 10px);top:-21px;border:10px solid transparent;border-top:13px solid var(--ink);border-bottom:0}.seq li.any::after{top:-22px}
   .ways > div:first-child b{font-size:78px}
   .g2,.g3,.big3,.sub3,.sub3.two,.gl,.ways,.warn{grid-template-columns:minmax(0,1fr)}
   .big3 a{display:grid;grid-template-columns:112px 1fr}.big3 i{font-size:14px;padding:12px 4px}.big3 .ic{width:52px;height:52px}.big3 div{padding:14px 16px 16px}.big3 h3{font-size:18px}.sub3{gap:8px}
@@ -533,7 +556,7 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
   .combo .when{margin:0;width:100%}
   .strip{gap:22px}.strip figure{flex:1 1 0}.strip figure + figure::before{left:-16px;top:30%;border-width:7px;border-left-width:10px}
   .strip figcaption{font-size:13.5px}
-  .br{gap:0 8px}.way::before{right:-4px}.way:last-child::before{left:-4px}.flow p{font-size:13.5px}.flow .n{padding:9px 7px}.flow .n strong{font-size:14px}.flow .q{font-size:14.5px;padding:9px 14px}.tag{font-size:13px;padding:2px 8px}.b12{grid-template-columns:minmax(0,1fr) minmax(0,2.3fr)}
+  .flow{--g:8px}.br{gap:0 8px}.way::before{right:-4px}.way:last-child::before{left:-4px}.flow p{font-size:13.5px}.flow .n{padding:9px 7px}.flow .n strong{font-size:14px}.flow .q{font-size:14.5px;padding:9px 14px}.tag{font-size:13px;padding:2px 8px}.b12{grid-template-columns:minmax(0,1fr) minmax(0,2.3fr)}
   .flip{grid-template-columns:minmax(0,1fr)}.flip > div + div::before{left:calc(50% - 11px);top:-23px;border:11px solid transparent;border-top:15px solid var(--ink);border-bottom:0}.score span{padding:10px 6px}.score b{font-size:46px}
   .bars li{grid-template-columns:minmax(0,1fr) 44px;gap:2px 10px}.bars li em{grid-column:1/-1}
   .items > div{grid-template-columns:56px minmax(0,1fr);gap:4px 16px}
@@ -572,7 +595,7 @@ h1,h2,h3,h4,p,li,td,th,dd,dt,summary,figcaption{overflow-wrap:break-word}
 .hero h1{letter-spacing:0}
 .tk-row{grid-template-columns:182px 112px minmax(0,1fr) 58px}
 .tier{grid-template-columns:128px minmax(0,1fr)}
-.tier li{grid-template-columns:24px minmax(0,1fr) 112px}
+.tier li{grid-template-columns:24px minmax(0,1fr) 186px}.ms > div{grid-template-columns:4.6em 1fr}
 .bars li{grid-template-columns:210px minmax(0,1fr) 44px}
 .combo h4{font-size:23px;line-height:1.3}.tier > p b{font-size:18px}.combo h4:has(+ .lv){margin-bottom:4px}
 .ways b{white-space:nowrap}.ways > div:first-child b{font-size:66px}.ways > div:nth-child(2) b{font-size:46px}
@@ -581,7 +604,7 @@ h1,h2,h3,h4,p,li,td,th,dd,dt,summary,figcaption{overflow-wrap:break-word}
   .top-in{gap:4px}.dict{padding:0 5px}.mode button{padding:0 13px}
   .ways > div:first-child b{font-size:54px}
   .tk-row{grid-template-columns:minmax(0,1fr) auto 52px}
-  .tier{grid-template-columns:minmax(0,1fr)}.tier li{grid-template-columns:24px minmax(0,1fr) auto}
+  .tier{grid-template-columns:minmax(0,1fr)}.tier li{grid-template-columns:24px minmax(0,1fr)}.ms > div{grid-template-columns:auto auto}
   .bars li{grid-template-columns:minmax(0,1fr) 44px}
 }
 </style>
@@ -712,6 +735,7 @@ h1,h2,h3,h4,p,li,td,th,dd,dt,summary,figcaption{overflow-wrap:break-word}
       <div class="sheet fig"><h4>When you get hit, drop stars away from your opponent</h4><div data-fig="dropA"></div><p class="gap">Big Stars drop <strong>behind you</strong> (except from a GP, or ground pound). Adjust which way you face at the moment you’re hit, so the stars land away from your opponent and you can collect them safely.</p></div>
       <div class="sheet fig"><h4>When chased, run straight left or right</h4><div data-fig="chase"></div><p class="gap">If you lose fire and your opponent keeps chasing you, run straight without getting stuck. Stars are skipped at the spots you’ve just passed, so <strong>the runner has the advantage</strong>.</p></div>
     </div>
+    <div class="fill c-danger gap"><h4><svg class="ic"><use href="#i-warn"/></svg>Standing on a ? Block is dangerous</h4><p>If your opponent keeps hitting the blocks from below, you drop stars all the way into a pit. Leave as soon as they get underneath you.</p></div>
     <p class="more-link"><a href="#d-defense">Dodging fire, recovering and handling Starman: full guide, Ch. 4</a></p>
   </section>
 
@@ -722,7 +746,7 @@ h1,h2,h3,h4,p,li,td,th,dd,dt,summary,figcaption{overflow-wrap:break-word}
       <p>Build around fire, the most versatile item. Ice or propeller is the strongest reserve. Super Mario and Small Mario are at such a disadvantage that they almost never win a fight. Swapping to your reserve item makes you invincible for about 0.6 seconds (37 frames).</p>
       <div class="kit-row" data-kit></div>
     </div>
-    <div class="sman gap"><div data-fig="bigstar"></div><div><h4>Starman is the strongest item in the game</h4><p>It works together with fire. The must-know technique: <strong>build up speed → go neutral → jump → keep crouch-jumping</strong>. The less you touch the ground, the better you keep your top speed. Chase like this, then overwhelm your opponent with fire → charge.</p></div></div>
+    <div class="sman gap"><div><svg class="ic"><use href="#i-star"/></svg></div><div><h4>Starman is the strongest item in the game</h4><p>It works together with fire. The must-know technique: <strong>build up speed → go neutral → jump → keep crouch-jumping</strong>. The less you touch the ground, the better you keep your top speed. Chase like this, then overwhelm your opponent with fire → charge.</p></div></div>
     <p class="more-link"><a href="#d-items">How to use each item: full guide, Ch. 5</a></p>
   </section>
 
@@ -763,7 +787,7 @@ h1,h2,h3,h4,p,li,td,th,dd,dt,summary,figcaption{overflow-wrap:break-word}
   <section id="d-intro" class="c-grass" data-toc="Basics: rules and game type">
     <header class="ch"><b>1</b><h2><span class="k">Basics:</span> rules and game type</h2></header>
     <p class="lead">The tricks to winning differ from map to map. This guide covers <strong>Grassland</strong>, the most basic map.</p>
-    <h3 data-r="A">Rules used here</h3>
+    <h3>Rules used here</h3>
     <dl class="spec">
       <div><dt>Format</dt><dd>1v1</dd></div>
       <div><dt>Stars to win</dt><dd>15</dd></div>
@@ -772,7 +796,7 @@ h1,h2,h3,h4,p,li,td,th,dd,dt,summary,figcaption{overflow-wrap:break-word}
       <div><dt>Time limit</dt><dd>10 minutes</dd></div>
       <div><dt>Map</dt><dd>Grassland</dd></div>
     </dl>
-    <h3 data-r="A">Combat and positioning in one game</h3>
+    <h3>Combat and positioning in one game</h3>
     <div class="g2">
       <div class="fill c-fire"><h4><svg class="ic"><use href="#i-fire"/></svg>Close range</h4><p>It’s mostly <strong>combat, like a fighting game</strong>.</p></div>
       <div class="fill c-grass"><h4><svg class="ic"><use href="#i-hill"/></svg>Long range</h4><p>It’s mostly <strong>positioning, a contest over territory</strong>.</p></div>
@@ -857,7 +881,7 @@ h1,h2,h3,h4,p,li,td,th,dd,dt,summary,figcaption{overflow-wrap:break-word}
       </div>
     </details>
     <details>
-      <summary data-r="B">Compare how many stars each move knocks out</summary>
+      <summary data-r="C">Compare how many stars each move knocks out</summary>
       <div class="in" data-bars></div>
     </details>
 
@@ -870,7 +894,7 @@ h1,h2,h3,h4,p,li,td,th,dd,dt,summary,figcaption{overflow-wrap:break-word}
     </div>
     <p class="gap">There are exceptions, so in the end you learn it through practice and experience. <a href="#d-data" data-tl="attack">See the data on each attack</a></p>
 
-    <h3 data-r="A">Which bump to use</h3>
+    <h3 data-r="B">Which bump to use</h3>
     <div class="g2" data-bumps="detail"></div>
     <ul class="dots gap">
       <li>How well you get away from your opponent after a combo or a mistake also matters.</li>
@@ -881,7 +905,7 @@ h1,h2,h3,h4,p,li,td,th,dd,dt,summary,figcaption{overflow-wrap:break-word}
 
   <section id="d-defense" class="c-ice" data-toc="Defense: dodging fire and recovering">
     <header class="ch"><b>4</b><h2><span class="k">Defense:</span> dodging fire and recovering</h2></header>
-    <h3 class="first" data-r="S">Dodge every shot you can, and never get hit by a death fire</h3>
+    <h3 class="first" data-r="A">Dodge every shot you can, and never get hit by a death fire</h3>
     <div class="g2">
       <div class="fig"><div data-fig="death"></div></div>
       <div><p>If you can dodge a shot, dodge it, even if it’s not a death fire. Getting hit stuns you and disrupts your movement.</p>
@@ -902,24 +926,32 @@ h1,h2,h3,h4,p,li,td,th,dd,dt,summary,figcaption{overflow-wrap:break-word}
       <div class="fill c-danger"><h4><svg class="ic"><use href="#i-warn"/></svg>Watch out near pits</h4><p>Your chance of dying jumps near a pit. Getting hit right above one is a pit death 48% of the time, and even within 2 tiles it’s 28%. <a href="#d-data" data-tl="pit">See the rates by distance</a></p></div>
     </div>
 
+    <h3 data-r="A">Standing on a ? Block is dangerous: the hit-from-below combo</h3>
+    <p>If you stand on a ? Block or the bricks next to it, there’s a combo where your opponent <strong>keeps hitting the blocks from below with good timing and knocks you all the way into a pit</strong>. You drop 1 star per hit, then lose more from the pit death, so the damage is huge. Be extremely careful here.</p>
+    <figure class="fig gap"><div class="strip wide" data-bump></div><figcaption>This is an illustration. A real clip will be added later.</figcaption></figure>
+    <ul class="dots gap">
+      <li><strong>Invincibility doesn’t stop it</strong><br>Normal attacks get cut off by the invincibility you have right after being hit. Hitting a block from below ignores that, and swap invincibility too.</li>
+      <li><strong>What to do</strong><br>Don’t stay on the blocks for long, and leave as soon as your opponent gets underneath you. When your opponent is the one standing on a block, it’s your chance to try it.</li>
+    </ul>
+
     <h3 data-r="S">How to recover after losing fire</h3>
     <p>Ideally, you swap to your reserve item and get into a better state right away. Check the distance to your opponent and choose <strong>the action they’re least able to interrupt</strong>.</p>
     <div class="flow gap">
       <p class="n st">You lost fire</p>
       <p class="q">Do you have a reserve item?</p>
       <div class="br b12">
-        <div class="way"><b class="tag">Yes</b><p class="n"><strong>Get away, then use your reserve</strong>If it’s fire, using it immediately is also strong</p></div>
+        <div class="way"><b class="tag">Yes</b><p class="n out o1"><strong>Get away, then use your reserve</strong>If it’s fire, using it immediately is also strong</p></div>
         <div class="way"><b class="tag">No</b><p class="q">How big are you?</p>
           <div class="br">
-            <div class="way"><b class="tag">Super Mario</b><p class="n"><strong>Go for the fire in a ? Block</strong>Run toward it as you escape. Opinions vary</p></div>
-            <div class="way"><b class="tag">Small Mario</b><p class="n"><strong>Collect coins</strong>Get an item and grow</p></div>
+            <div class="way"><b class="tag">Super Mario</b><p class="n out o2"><strong>Go for the fire from a ? Block</strong>Run away as you head there</p></div>
+            <div class="way"><b class="tag">Small Mario</b><p class="n out o3"><strong>Collect coins</strong>Get an item and grow</p></div>
           </div>
         </div>
       </div>
-      <p class="q">Did you do it without being interrupted?</p>
+      <p class="q join">Is your opponent chasing you?</p>
       <div class="br">
-        <div class="way"><b class="tag">Yes</b><p class="n ok"><strong>Active: fire. Reserve: a strong item</strong>Once you’re back here, you’ve recovered</p></div>
-        <div class="way"><b class="tag">No</b><p class="n run"><strong>Keep running left or right</strong>When they back off, start over from the top</p></div>
+        <div class="way"><b class="tag">Yes, relentlessly</b><p class="n run"><strong>Keep running left or right</strong>When they back off, start over from the top</p></div>
+        <div class="way"><b class="tag">No</b><p class="n ok"><strong>Active: fire. Reserve: a strong item</strong>Once you’re back here, you’ve recovered</p></div>
       </div>
     </div>
 
@@ -988,27 +1020,28 @@ h1,h2,h3,h4,p,li,td,th,dd,dt,summary,figcaption{overflow-wrap:break-word}
 
     <h3 data-r="A">How to use the main items</h3>
     <div class="items">
-      <div class="c-star"><i><svg class="ic"><use href="#i-star"/></svg></i><div><h4>Starman</h4>
-        <p>It works alongside other items, and the combination with fire is the strongest.</p>
-        <ul class="dots"><li><strong>Must-know technique</strong>: <strong>build up speed → go neutral (release left and right) → jump</strong>, then chase by <strong>crouch-jumping again and again</strong>.<br>In neutral, you keep your speed in the air and only slow down on the ground, so jump again as soon as you land and keep ground time as short as possible. If you hold a direction in the air, you slow down.<br>Crouching also stops you from doing a triple jump. If you land a triple jump in neutral, you stop dead.</li><li>Close in at that speed, stun your opponent with fire and charge through them. That knocks out 2 Big Stars and powers them down one level.</li></ul></div></div>
+      <div class="c-grass"><i><svg class="ic"><use href="#i-prop"/></svg></i><div><h4>Propeller</h4>
+        <ul class="dots"><li><strong>Offense</strong>: approach the high ground, swap to fire just as you arrive, and rush in with swap invincibility. Advanced players do this a lot.</li><li><strong>Attack from the sky</strong>: you can also shoot up from the ground, swap to fire in midair and strike your opponent from above.</li><li><strong>Defense</strong>: a player with Starman usually has fire, so escaping into the air makes you hard to reach. It’s the only item that lets you escape vertically, which makes it powerful for the side that’s ahead on stars.</li></ul></div></div>
       <div class="c-ice"><i><svg class="ic"><use href="#i-ice"/></svg></i><div><h4>Ice Flower</h4>
         <p>Freezing an enemy and carrying it is extremely strong. While you’re holding it, fire and other attacks have a hard time reaching you, and you can throw it to attack, so it’s offense and defense in one. It’s an item for advanced players, and the better the player, the better they use it.</p>
         <ol class="nums"><li>Freeze an enemy and pick it up</li><li>Swap to the fire in your reserve (ice goes into reserve)
           <details class="mini"><summary>Tip: go up and grab the Fire Flower yourself</summary><p>With bad timing, the Fire Flower lands on top of the frozen enemy. Don’t wait for your reserve item to fall to you. The trick is to <strong>jump and grab it higher up</strong>.</p></details></li><li>Move to a good position while carrying the frozen enemy, and play aggressively</li></ol>
         <p><strong>Riding the ice</strong>: throw a frozen enemy and stand on it to travel fast. To see how to use it when attacking the high ground, go to <a href="#d-highground">“Take the high ground” in Ch. 6</a>.</p></div></div>
-      <div class="c-grass"><i><svg class="ic"><use href="#i-prop"/></svg></i><div><h4>Propeller</h4>
-        <ul class="dots"><li><strong>Offense</strong>: approach the high ground, swap to fire just as you arrive, and rush in with swap invincibility. Advanced players do this a lot.</li><li><strong>Attack from the sky</strong>: you can also shoot up from the ground, swap to fire in midair and strike your opponent from above.</li><li><strong>Defense</strong>: a player with Starman usually has fire, so escaping into the air makes you hard to reach. It’s the only item that lets you escape vertically, which makes it powerful for the side that’s ahead on stars.</li></ul></div></div>
       <div class="c-soil"><i><svg class="ic"><use href="#i-hammer"/></svg></i><div><h4>Hammer Suit</h4>
         <ul class="dots"><li><strong>Attacking upward</strong>: hammers also hit above you, so you can target an opponent on the high ground. Fire can’t do that, and that’s its strength.</li><li><strong>Swapping</strong>: as you approach the high ground, swap from fire to hammer and land a hit, then swap back to fire and attack. The reverse, from hammer to fire, also works.</li></ul></div></div>
       <div class="c-shell"><i><svg class="ic"><use href="#i-shell"/></svg></i><div><h4>Blue Shell</h4>
-        <ul class="dots"><li><strong>Positioning</strong>: hold a spot near the high ground while blocking fireballs. This denies your opponent the positional advantage and keeps things even.</li><li><strong>Close combat</strong>: strong enough if you master it, but a little below fire, ice, propeller and hammer.</li></ul></div></div>
+        <ul class="dots"><li><strong>Keep jumping inside the shell</strong>: crouch into the shell and keep jumping, and an opponent at the same height can hardly land an attack on you. It’s a very strong way to defend.</li><li><strong>When your opponent has the Blue Shell</strong>: don’t force a stomp from the same height.</li><li><strong>Positioning</strong>: hold a spot near the high ground while blocking fireballs. This denies your opponent the positional advantage and keeps things even.</li><li><strong>Close combat</strong>: strong enough if you master it, but a little below fire, ice, propeller and hammer.</li></ul></div></div>
+      <div class="c-star"><i><svg class="ic"><use href="#i-star"/></svg></i><div><h4>Starman</h4>
+        <p>It works alongside other items, and the combination with fire is the strongest.</p>
+        <ul class="dots"><li><strong>Must-know technique</strong>: <strong>build up speed → go neutral (release left and right) → jump</strong>, then chase by <strong>crouch-jumping again and again</strong>.<br>In neutral, you keep your speed in the air and only slow down on the ground, so jump again as soon as you land and keep ground time as short as possible. If you hold a direction in the air, you slow down.<br>Crouching also stops you from doing a triple jump. If you land a triple jump in neutral, you stop dead.</li><li>Close in at that speed, stun your opponent with fire and charge through them. That knocks out 2 Big Stars and powers them down one level.</li></ul></div></div>
+      <div class="c-danger"><i><svg class="ic"><use href="#i-mush"/></svg></i><div><h4>Mega Mushroom</h4>
+        <p>Among comeback items, it’s the strongest after Starman. It doesn’t make you faster, so you can’t catch an opponent who runs away cleanly. It counts as Super Mario, so you can’t use fire or other attacks either. It’s mainly used to make collecting the stars on the map easier.</p>
+        <ul class="dots"><li><strong>Leave some obstacles standing</strong>: leave things like a pipe or one side of the stairs on purpose, so the terrain is hard to get past. If your opponent runs a lap and gets stuck there, you may be able to hit them.</li><li><strong>When chasing won’t work</strong>: use star counting and move near where the next star is likely to spawn. With a Mega Mushroom, the best place to stand can differ from usual.<br><b class="tbd">Unverified</b>The standard spot is a little to the right of the stairs. It’s thought to give wide coverage, but that’s still a hypothesis.</li></ul></div></div>
     </div>
 
     <details>
-      <summary data-r="C">Extra: Mega Mushroom, Mushroom, Mini Mushroom</summary>
+      <summary data-r="C">Extra: Mushroom, Mini Mushroom</summary>
       <div class="in">
-        <h4>Mega Mushroom</h4>
-        <p>Among comeback items, it’s the strongest after Starman. But it doesn’t make you faster, so you can’t catch an opponent who runs away cleanly. It counts as Super Mario, so you can’t use fire or other attacks either. It’s mainly used to make collecting the stars on the map easier.</p>
         <h4>Mushroom</h4>
         <p>A bridge until you get fire. It’s not something to go out of your way for.</p>
         <h4>Mini Mushroom</h4>
@@ -1186,11 +1219,13 @@ h1,h2,h3,h4,p,li,td,th,dd,dt,summary,figcaption{overflow-wrap:break-word}
     <div class="sheet gap"><h4>A technique for the side closer to the Big Star: pop out the Mushroom first</h4>
       <ol class="seq">
         <li><i><svg class="ic"><use href="#i-block"/></svg></i>Hit the ? Block to pop out a Mushroom</li>
-        <li><i><svg class="ic"><use href="#i-star"/></svg></i>Leave the Mushroom for later and take the Big Star</li>
-        <li><i><svg class="ic"><use href="#i-mush"/></svg></i>Take the Mushroom and become Super Mario</li>
+        <li class="any"><ol>
+          <li><i><svg class="ic"><use href="#i-star"/></svg></i>Take the Big Star</li>
+          <li><i><svg class="ic"><use href="#i-mush"/></svg></i>Take the Mushroom and become Super Mario</li>
+        </ol><p>2 and 3 can go in either order</p></li>
         <li><i><svg class="ic"><use href="#i-fire"/></svg></i>Hit the block again to pop out a Fire Flower</li>
       </ol>
-      <p class="gap">Taking a Big Star restores the blocks, so you can hit the same ? Block again. This order can be better than going for the star right away. As you move, think about <strong>the order in which you and your opponent will become Super Mario and then get a Fire Flower</strong>.</p></div>
+      <p class="gap">Taking a Big Star restores the blocks, so you can hit the same ? Block again. Getting the Mushroom out first can be better than going for the star right away. As you move, think about <strong>the order in which you and your opponent will become Super Mario and then get a Fire Flower</strong>.</p></div>
 
     <h3 data-r="B">What to do when you have a free moment</h3>
     <p>It’s important to use even idle time for something.</p>
@@ -1222,6 +1257,7 @@ h1,h2,h3,h4,p,li,td,th,dd,dt,summary,figcaption{overflow-wrap:break-word}
   <section id="d-priority" class="c-grass" data-toc="Priority roadmap">
     <header class="ch"><b>10</b><h2>Priority roadmap to winning</h2></header>
     <p class="lead">All 22 steps in order of priority (a tentative order). S to C use the same scale as the letters on the chapter headings. Filter by your current level, and check off what you can already do.</p>
+    <p class="gap"><strong>“Impact” is a rough guide to how much more you’ll win once you can do it (provisional).</strong> Even lower-priority items marked “High” become big weapons once you learn them.</p>
     <div class="flt" id="flt" role="group" aria-label="Filter by priority"></div>
     <div class="prog"><span><i id="prog-bar"></i></span><b id="prog-num">0 / 22</b></div>
     <div id="tiers" class="gap"></div>
@@ -1293,30 +1329,30 @@ const GLOSSARY = [
   ["Reverse TOD","When the trailing side leaves a star alone and uses the time to farm coins for a comeback"],
 ];
 
-/* [優先度, 要素, 難易度, 補足, 関連する章] */
+/* [優先度, 要素, 難易度, 効果, 補足, 関連する章]。効果＝できるようになると、どれだけ勝ちやすくなるか */
 const PRIORITY = [
-  ["Top priority","Stay in fire form","Medium","If you lose it, recover quickly","d-defense"],
-  ["Top priority","Learn combos (start with the 2-hit)","Easy","The 2-hit is enough at first","d-combat"],
-  ["Top priority","Fight for the high ground","Medium","The basis of Grassland. Experience says it matters, but the data hasn’t confirmed it","d-highground"],
-  ["Top priority","Pick up and steal dropped stars","Medium","Steal what your opponent drops, and pick up what you drop","d-win"],
-  ["Top priority","Run a full lap without getting stuck","Easy","Also what lets you escape when chased","d-defense"],
-  ["Top priority","Farm coins","Easy","The basic way to build your item set, ahead or behind","d-flow"],
-  ["Important","Avoid death fires","Medium","Judge by the combination of distance and speed","d-defense"],
-  ["Important","When hit, drop stars away from your opponent","Medium","This direction is the basic one to start with","d-defense"],
-  ["Important","Land the guaranteed GP","Medium","Many players can do it","d-combat"],
-  ["Important","Use swap invincibility","Medium","Works on both offense and defense","d-items"],
-  ["Important","Choose between air bumps and ground bumps","Medium","It depends on whether you’re touching the ground","d-combat"],
-  ["Important","Use neutral with Starman to keep your speed","Medium","Build up speed → neutral → jump → keep crouch-jumping","d-items"],
-  ["Next step","Start star counting","Easy to hard","Just being aware of it is enough at first. Get more precise as you improve","d-starcount"],
-  ["Next step","Break a brick and stay on the high ground","Easy","For taking the star right below","d-highground"],
-  ["Next step","Bump 3-hit","Medium","Easier than the normal 3-hit, but the right conditions don’t come up often","d-combat"],
-  ["Next step","Land the 3-hit","Hard","After you’ve perfected the 2-hit","d-combat"],
-  ["Next step","Take the high ground with swap invincibility","Hard","Fly with the propeller and swap to fire above the high ground","d-highground"],
-  ["Next step","Fight while carrying a frozen enemy","Hard","Offense and defense in one, used a lot by advanced players","d-items"],
-  ["Next step","Use wall-jump fire","Hard","An answer to opponents under the high ground","d-highground"],
-  ["Next step","Stand on the stairs to lower the value of the high ground","Hard","High risk, close to the pit","d-highground"],
-  ["Next step","Attack using the invincibility right after a hit","Hard","Drop stars toward your opponent on purpose","d-defense"],
-  ["Advanced","Make use of the Mini Mushroom","Hard","Its uses are limited, and it’s unclear whether they’re worth it","d-items"],
+  ["Top priority","Stay in fire form","Medium","High","If you lose it, recover quickly","d-defense"],
+  ["Top priority","Perfect the 2-hit","Easy","High","This is all you need for combos at first","d-combat"],
+  ["Top priority","Fight for the high ground","Medium","High","The basis of Grassland. Experience says it matters, but the data hasn’t confirmed it","d-highground"],
+  ["Top priority","Pick up and steal dropped stars","Medium","High","Steal what your opponent drops, and pick up what you drop","d-win"],
+  ["Top priority","Run a full lap without getting stuck","Easy","Medium","Also what lets you escape when chased","d-defense"],
+  ["Top priority","Farm coins","Easy","Medium","The basic way to build your item set, ahead or behind","d-flow"],
+  ["Important","Avoid death fires","Medium","High","Judge by the combination of distance and speed","d-defense"],
+  ["Important","When hit, drop stars away from your opponent","Medium","Medium","This direction is the basic one to start with","d-defense"],
+  ["Important","Land the guaranteed GP","Medium","High","Many players can do it","d-combat"],
+  ["Important","Use swap invincibility","Medium","High","Works on both offense and defense","d-items"],
+  ["Important","Use neutral with Starman to keep your speed","Medium","Medium","Build up speed → neutral → jump → keep crouch-jumping","d-items"],
+  ["Next step","Start star counting","Easy to hard","High","Just being aware of it is enough at first. Get more precise as you improve","d-starcount"],
+  ["Next step","Choose between air bumps and ground bumps","Medium","Medium","It depends on whether you’re touching the ground","d-combat"],
+  ["Next step","Break a brick and stay on the high ground","Easy","Medium","For taking the star right below","d-highground"],
+  ["Next step","Bump 3-hit","Medium","Low","Easier than the normal 3-hit, but the right conditions don’t come up often","d-combat"],
+  ["Next step","Land the 3-hit","Hard","High","After you’ve perfected the 2-hit","d-combat"],
+  ["Next step","Take the high ground with swap invincibility","Hard","High","Fly with the propeller and swap to fire above the high ground","d-highground"],
+  ["Next step","Fight while carrying a frozen enemy","Hard","High","Offense and defense in one, used a lot by advanced players","d-items"],
+  ["Next step","Use wall-jump fire","Hard","Medium","An answer to opponents under the high ground","d-highground"],
+  ["Next step","Stand on the stairs to lower the value of the high ground","Hard","Medium","High risk, close to the pit","d-highground"],
+  ["Next step","Attack using the invincibility right after a hit","Hard","Medium","Drop stars toward your opponent on purpose","d-defense"],
+  ["Advanced","Make use of the Mini Mushroom","Hard","Low","Its uses are limited, and it’s unclear whether they’re worth it","d-items"],
 ];
 
 /* ビッグスターの出現地点。x, y はブロック単位（左下が 0,0）。
@@ -1434,6 +1470,13 @@ function stage(w,h,g,inner,label){
   return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}" ${SKY}><path d="M0 ${g-16}C${w*.2} ${g-46} ${w*.42} ${g-38} ${w*.6} ${g-14}S${w*.88} ${g-34} ${w} ${g-20}V${g}H0z" fill="var(--hill-1)"/><rect y="${g}" width="${w}" height="${h-g}" fill="var(--dirt)"/><path d="${e}z" fill="var(--turf)"/><path d="M0 ${g+1.5}H${w}" stroke="var(--turf-hi)" stroke-width="3"/>${inner}</svg>`;
 }
 
+/* 横に並んだブロック。0＝レンガ 1＝はてなブロック 2＝叩いたあと 3＝壊れたレンガ */
+function blocks(x,y,a,s=22){
+  return a.map((k,i)=>{const p=x+i*s;
+    if(k===3) return `<rect x="${p+1.5}" y="${y+1.5}" width="${s-3}" height="${s-3}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 3.5"/>`;
+    if(k) return `<rect x="${p}" y="${y}" width="${s}" height="${s}" rx="2" fill="${k===1?"#8a5a00":"#5c3b22"}"/><rect x="${p+1.6}" y="${y+1.6}" width="${s-3.2}" height="${s-3.2}" fill="${k===1?"#ffd03a":"#a9825a"}"/>${k===1?`<text x="${p+s/2}" y="${y+17}" font-size="16" text-anchor="middle" font-weight="900" font-family="var(--body)" fill="#6b4100">?</text>`:""}`;
+    return `<rect x="${p}" y="${y}" width="${s}" height="${s}" fill="var(--brick-d)"/><path d="M${p+1} ${y+1.5}h${s-2}v8h-${s-2}zM${p+1} ${y+11.5}h9v9h-9zM${p+12} ${y+11.5}h9v9h-9z" fill="var(--brick)"/>`}).join("");
+}
 /* ---------- 技のコマ割り ---------- */
 const PANEL={
   fire:()=>stage(180,124,100,shade(36,100)+shade(140,100)+koma(36,80,"P1",1)+flame(90,80,36)+koma(140,80,"P2",-1)+star(163,36,11),"You hit with fire, and 1 star drops behind your opponent"),
@@ -1442,6 +1485,9 @@ const PANEL={
   back:()=>stage(180,124,100,shade(62,100)+shade(130,100,14)+koma(62,80,"P2",-1)+koma(130,62,"P1",-1)+burst(93,72,15)+arrow("M168 34C160 28 150 26 142 30",134,35,150)+star(92,28,11),"Get behind your opponent and bump them from the air"),
   air:()=>stage(320,130,104,shade(110,104,14)+shade(196,104)+koma(196,84,"P2",-1)+koma(110,58,"P1",1)+burst(154,72,19)+arrow("M42 66C52 48 62 42 74 44",82,47,18)+star(262,54,13)+text(262,30,"Only P2 drops one",13),"Air bump. Only your opponent drops a star"),
   ground:()=>stage(320,130,104,shade(116,104)+shade(204,104)+koma(116,84,"P1",1)+koma(204,84,"P2",-1)+burst(160,80,19)+star(256,42,13)+star(64,42,13)+text(160,30,"Both drop one",13),"Ground bump. Both you and your opponent drop a star"),
+  bump1:()=>stage(180,150,122,blocks(66,52,[0,1,0])+shade(110,122)+koma(110,103,"P2",-1,15)+burst(103,78,9)+arrow("M146 108V88",146,78,-90)+koma(90,30,"P1",1,15)+star(140,26,11),"P1 is standing on a ? Block, gets hit from right below, and drops 1 star"),
+  bump2:()=>stage(180,150,122,blocks(66,52,[0,2,0])+shade(86,122)+koma(86,103,"P2",-1,15)+burst(79,78,9)+arrow("M122 108V88",122,78,-90)+koma(66,30,"P1",1,15)+star(124,34,11)+star(148,20,11),"As the stagger ends, the next brick is hit too, and P1 drops another star"),
+  bump3:()=>stage(180,150,122,`<rect x="22" y="121" width="52" height="30" fill="#1f1109"/><rect x="22" y="121" width="52" height="9" fill="#3a2212"/>`+blocks(112,52,[3,2,0])+shade(132,122)+koma(132,103,"P2",-1,15)+arrow("M104 46C76 42 52 52 48 74",48,84,92)+koma(48,118,"P1",1,14)+star(88,22,11)+star(112,30,11)+star(62,30,11),"P1 is carried by the knockback and falls into a pit"),
   death:()=>{
     const lane=(y,head,Z,fast)=>{
       const w=(x,t,s)=>text(x,y+56,t,s,{f:"#fff"});
@@ -1530,7 +1576,6 @@ const mini=(d,hx,hy,ang)=>`<path d="${d}" fill="none" stroke="#fff" stroke-width
 const ice=(x,y,s)=>`<rect x="${x-s/2}" y="${y-s/2}" width="${s}" height="${s}" rx="2" fill="#c9eefc" stroke="#0a719f" stroke-width="1.8"/><use href="#i-ice" x="${x-s*.34}" y="${y-s*.34}" width="${s*.68}" height="${s*.68}" fill="#0a719f"/>`;
 Object.assign(FIG,{
   mapHoldS:()=>tactic(34,64,"You on the high ground. You can take the stars right below and to the right without dropping down, but have to drop down for the 3 further right",{fs:11.5,men:[[40.5,12.95,"P1",1,9.5]],stars:{5:{r:13,t:"Below",dy:26},6:{r:13},7:{op:.45},8:{op:.45},9:{op:.45}},notes:[[49.2,13.8,"Right"]]}),
-  bigstar:()=>`<svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="78" r="66" fill="#ffc91a" opacity=".16"/><circle cx="75" cy="78" r="48" fill="#ffc91a" opacity=".22"/>${star(75,80,50)}</svg>`,
   tas:()=>stage(360,206,178,shade(46,178)+koma(46,157,"P1",1,18)+arrow("M74 157H128",140,157,0)+`<use href="#i-shell" x="152" y="140" width="42" height="42" fill="#34489c"/>`+koma(173,122,"P1",1,18)+arrow("M200 112C218 96 230 74 236 54",240,42,-72)+koma(268,34,"P1",1,18)+text(98,140,"1 Throw",15)+text(104,102,"2 Stomp",15)+text(290,80,"3 Jump high",15),"Throw a shell and stomp on it to jump higher than usual"),
   mapIce:()=>tactic(18,50,"Throw a frozen enemy from the left pipe toward the high ground, ride it, jump, and attack the opponent on the high ground",{fs:11,men:[[30.4,11.2,"P1",1,9.5],[45,12.95,"P2",-1,9.5]],stars:{},notes:[[24.8,1.6,"1 Throw from pipe"],[31.2,7.5,"2 Ride it"],[42,9.4,"3 Jump to high ground"]]}).replace("</svg>",mini("M204 72C226 48 254 46 284 54",292,56,14)+ice(304,56,17)+mini("M318 30C336 16 356 10 376 12",386,14,12)+"</svg>"),
 });
@@ -1598,6 +1643,8 @@ $$("[data-bumps]").forEach(e=>e.innerHTML=[
   ["ground","Ground bump<small>on the ground</small>","You take a small knockback and <strong>drop a star too</strong>. In return, you also take damage, so you <strong>gain invincibility</strong>."],
 ].map(([k,h,t])=>`<div class="sheet fig"><h4>${h}</h4>${PANEL[k]()}<p class="gap">${t}</p></div>`).join(""));
 
+$("[data-bump]").innerHTML=[["bump1","Hit from right below"],["bump2","Hit again as the stagger ends"],["bump3","Knocked into a pit"]].map(([k,t])=>`<figure>${PANEL[k]()}<figcaption>${t}</figcaption></figure>`).join("");
+
 $("[data-bars]").innerHTML=`<ul class="bars">${[["Single fire","f"],["2-hit","fs"],["3-hit","fsk"],["Guaranteed GP","fggg"],["Guaranteed GP → bump","fgggk"],["Plus a fall into a pit","fgggkd"]].map(([n,p])=>`<li><em>${n}</em><span>${[...p].map(c=>`<i class="${c}"></i>`).join("")}</span><b>${p.length}</b></li>`).join("")}</ul>
 <p class="keys"><span><i style="background:var(--s-fire)"></i>Fire 1</span><span><i style="background:var(--s-star)"></i>Stomp 1</span><span><i style="background:var(--s-ice)"></i>Bump 1</span><span><i style="background:var(--s-grass)"></i>GP 3</span><span><i style="background:var(--ink)"></i>Pit fall 1</span></p>
 <p class="note">The total number of stars your opponent drops. How many you actually collect depends on the situation.</p>`;
@@ -1654,11 +1701,11 @@ $$("[data-find]").forEach(i=>{drawGlossary(i.dataset.find);i.addEventListener("i
 
 /* ---------- 優先度ロードマップ ---------- */
 {
-  const RANK={"Top priority":"S","Important":"A","Next step":"B","Advanced":"C"}, TIER={"Top priority":"c-star","Important":"c-fire","Next step":"c-ice","Advanced":"c-plain"}, LV={"Easy":"c-grass","Medium":"c-star","Hard":"c-danger"};
+  const RANK={"Top priority":"S","Important":"A","Next step":"B","Advanced":"C"}, TIER={"Top priority":"c-star","Important":"c-fire","Next step":"c-ice","Advanced":"c-plain"}, LV={"Easy":"c-grass","Medium":"c-star","Hard":"c-danger"}, EF={"High":3,"Medium":2,"Low":1};
   const KEY="mvlo-gl-roadmap-en"; let done=new Set(), cur="All";
-  try{done=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"))}catch{}
+  try{done=new Set(JSON.parse(localStorage.getItem(KEY)||"[]").map(k=>k.replace("Learn combos (start with the 2-hit)","Perfect the 2-hit")))}catch{}
   const count=t=>PRIORITY.filter(p=>p[0]===t).length;
-  $("#tiers").innerHTML=Object.keys(TIER).map(t=>`<div class="tier ${TIER[t]}" data-tier="${t}"><p><i data-r="${RANK[t]}"></i><b>${t}</b>${count(t)} item${count(t)>1?"s":""}</p><ul>${PRIORITY.map((p,i)=>p[0]!==t?"":`<li><input type="checkbox" id="pr-${i}" data-i="${i}"${done.has(p[1])?" checked":""}><div><label for="pr-${i}">${p[1]}</label><small>${p[3]} (<a href="#${p[4]}">Ch. ${[...$$("#view-detail section")].findIndex(s=>s.id===p[4])+1}</a>)</small></div><span class="lv ${LV[p[2]]||"c-plain"}">${p[2]}</span></li>`).join("")}</ul></div>`).join("");
+  $("#tiers").innerHTML=Object.keys(TIER).map(t=>`<div class="tier ${TIER[t]}" data-tier="${t}"><p><i data-r="${RANK[t]}"></i><b>${t}</b>${count(t)} item${count(t)>1?"s":""}</p><ul>${PRIORITY.map((p,i)=>p[0]!==t?"":`<li><input type="checkbox" id="pr-${i}" data-i="${i}"${done.has(p[1])?" checked":""}><div><label for="pr-${i}">${p[1]}</label><small>${p[4]} (<a href="#${p[5]}">Ch. ${[...$$("#view-detail section")].findIndex(s=>s.id===p[5])+1}</a>)</small></div><dl class="ms"><div><dt>Impact</dt><dd class="ef e${EF[p[3]]}">${p[3]}<i></i><i></i><i></i></dd></div><div><dt>Difficulty</dt><dd class="lv ${LV[p[2]]||"c-plain"}">${p[2]}</dd></div></dl></li>`).join("")}</ul></div>`).join("");
   const flt=$("#flt"); flt.innerHTML=[["All","c-plain",PRIORITY.length],...Object.keys(TIER).map(t=>[t,TIER[t],count(t)])].map(([t,c,n])=>`<button type="button" class="${c}" data-f="${t}">${t} (${n})</button>`).join("");
   const draw=()=>{
     $$("button",flt).forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===cur));
