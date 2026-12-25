@@ -27,6 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
+
 /* ========== 色と文字 ========== */
 :root{
   color-scheme:light;
@@ -35,7 +36,7 @@
   /* 地と文字 */
   --bg:#edf4e8; --paper:#ffffff; --ink:#14261c; --sub:#47594e; --line:#c6d5c4;
   --t-grass:#146a39; --t-fire:#b8330c; --t-ice:#08648d; --t-danger:#a51235; --t-star:#7a5200;
-  --w-grass:#d9edd6; --w-fire:#ffe3d6; --w-ice:#d8eef8; --w-danger:#fbdde3; --w-star:#fff0b3; --w-plain:#e3ebdf;
+  --w-grass:#d9edd6; --w-fire:#ffe3d6; --w-ice:#d8eef8; --w-danger:#fbdde3; --w-star:#fff0b3; --w-plain:#e3ebdf; --rule:#9db0a2;
   /* 風景 */
   --sky-a:#0a5f86; --sky-m:#147c98; --sky-b:#74cdc4; --sky-c:#ffe9a6; --hill-1:#a9d9b4; --hill-2:#5fb479; --hill-3:#2f8e55; --cloud:#ffffff; --sun:#fff6cf;
   --turf:#57b947; --turf-hi:#a5df66; --dirt:#8a5a34; --dirt-d:#6d4526; --stone:#ead6a4; --stone-d:#b99a61; --brick:#c96b38; --brick-d:#8f4520;
@@ -47,7 +48,7 @@
   color-scheme:dark;
   --bg:#0b1d16; --paper:#122a20; --ink:#e8f2e8; --sub:#a9c1b0; --line:#2b4a3a;
   --t-grass:#6fd394; --t-fire:#ff9068; --t-ice:#6cc8ef; --t-danger:#ff8aa0; --t-star:#ffd65a;
-  --w-grass:#143a26; --w-fire:#40200f; --w-ice:#0d3346; --w-danger:#421421; --w-star:#3b3010; --w-plain:#183126;
+  --w-grass:#143a26; --w-fire:#40200f; --w-ice:#0d3346; --w-danger:#421421; --w-star:#3b3010; --w-plain:#183126; --rule:#4c6b5a;
   --sky-a:#0a1f4d; --sky-m:#12386a; --sky-b:#1f5a80; --sky-c:#6fa7a0; --hill-1:#2f6d72; --hill-2:#1c5548; --hill-3:#123f30; --cloud:#5f8fa6; --sun:#e9f2d8;
   --turf:#2f8a45; --turf-hi:#64b860; --dirt:#57371f; --dirt-d:#412714; --stone:#b7a67c; --stone-d:#7f6c46; --brick:#a4532a; --brick-d:#6c3216;
   --dd:#7f97f0; --dg:#3fae6c; --di:#4a9fe0; --dl:#e8663a;
@@ -56,7 +57,7 @@
   color-scheme:dark;
   --bg:#0b1d16; --paper:#122a20; --ink:#e8f2e8; --sub:#a9c1b0; --line:#2b4a3a;
   --t-grass:#6fd394; --t-fire:#ff9068; --t-ice:#6cc8ef; --t-danger:#ff8aa0; --t-star:#ffd65a;
-  --w-grass:#143a26; --w-fire:#40200f; --w-ice:#0d3346; --w-danger:#421421; --w-star:#3b3010; --w-plain:#183126;
+  --w-grass:#143a26; --w-fire:#40200f; --w-ice:#0d3346; --w-danger:#421421; --w-star:#3b3010; --w-plain:#183126; --rule:#4c6b5a;
   --sky-a:#0a1f4d; --sky-m:#12386a; --sky-b:#1f5a80; --sky-c:#6fa7a0; --hill-1:#2f6d72; --hill-2:#1c5548; --hill-3:#123f30; --cloud:#5f8fa6; --sun:#e9f2d8;
   --turf:#2f8a45; --turf-hi:#64b860; --dirt:#57371f; --dirt-d:#412714; --stone:#b7a67c; --stone-d:#7f6c46; --brick:#a4532a; --brick-d:#6c3216;
   --dd:#7f97f0; --dg:#3fae6c; --di:#4a9fe0; --dl:#e8663a;
@@ -86,7 +87,9 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .top{position:sticky;top:0;z-index:40;background:var(--s-deep);color:#fff}
 .top-in{max-width:1240px;margin:auto;padding:0 20px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:400 17px/1.2 var(--display);white-space:nowrap}
-.brand .ic{width:30px;height:30px;color:var(--s-star)}
+.totop{display:grid;justify-items:center;gap:2px;min-width:44px;font:700 12px/1.3 var(--body)}
+.totop .ic{width:24px;height:24px;color:var(--s-star)}
+.brand:hover .totop{color:var(--s-star)}
 .brand small{display:block;font:500 13px/1.3 var(--body);color:#c4e3c9}
 .mode{display:flex;background:#062b18;border-radius:6px;padding:4px}
 .mode button{min-height:40px;padding:0 18px;border-radius:4px;font-weight:900;font-size:15px;color:#c4e3c9;white-space:nowrap}
@@ -123,6 +126,48 @@ footer p + p{margin-top:8px}
 .rules p{max-width:1240px;margin:auto;padding:0 20px 18px;font-size:13.5px;line-height:1.6;color:#f3dcc0}
 
 /* ========== レイアウト ========== */
+.reco{max-width:620px;margin-top:18px;font-weight:700;font-size:15.5px;line-height:1.5}
+.reco > p{font-weight:900;margin-bottom:6px}
+.reco div{display:grid;grid-template-columns:11em minmax(0,1fr) 5.4em;gap:14px;align-items:center;padding:4px 0}
+.reco i{height:26px;background:var(--w-plain)}
+.reco i b{display:block;height:100%;background:#8a988f}
+.reco em{font:400 21px/1 var(--display);white-space:nowrap}
+.reco .hi i b{background:var(--s-fire)}.reco .hi em{color:var(--t-fire);font-size:25px}
+.dg{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed}
+.dg caption{text-align:left;font-weight:900;font-size:15px;line-height:1.5;margin:0 4px 4px}
+.dg th,.dg td{border:0;padding:0;text-align:center}
+.dg thead th{font-size:14px;line-height:1.35;font-weight:700;vertical-align:bottom;padding-bottom:4px;color:var(--ink)}
+.dg thead svg{height:14px;margin:0 auto 3px;color:var(--t-danger)}
+.dg th:first-child{width:104px;text-align:left;font-size:14px;line-height:1.35;vertical-align:middle;white-space:nowrap;color:var(--ink)}
+.dg thead th:first-child{vertical-align:bottom}
+.dg td{height:58px;vertical-align:middle;font:400 24px/1 var(--display);background:color-mix(in srgb,var(--s-danger) var(--a),var(--w-danger));color:var(--ink)}
+.dg td small{font-size:14px;margin-left:1px}
+.dg td.mid{color:var(--ink)}
+.dg td.hi{color:#fff;box-shadow:inset 0 0 0 3px var(--s-danger),inset 0 0 0 5px #fff}
+.dg-k{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.5;margin:4px 4px 0;color:var(--sub)}
+.dg-k i{flex:none;width:20px;height:20px;background:var(--s-danger);box-shadow:inset 0 0 0 2px var(--s-danger),inset 0 0 0 4px #fff}
+.its{display:grid;gap:10px}
+.its > details{margin:0;border-color:var(--c)}
+.its > details > summary{padding:0 18px 0 0;gap:16px;min-height:68px;font-size:18.5px}
+.its summary > i{align-self:stretch;width:68px;display:grid;place-items:center;background:var(--c);color:var(--oc,#fff)}
+.its summary .ic{width:40px;height:40px}
+.its summary > span{padding:9px 0}
+.its summary small{display:block;font-size:15px;font-weight:500;line-height:1.5;color:var(--sub)}
+.its details[open] > summary small{color:inherit}
+.mini .dots{padding:2px 14px 14px;margin:0}
+.dots + .mini{margin-top:14px}
+[name=opening] .seq{margin-top:12px}
+.fill .mini{margin-top:14px;border-color:var(--t)}
+.vid{aspect-ratio:16/9;max-width:680px;display:grid;place-content:center;justify-items:center;gap:10px;background:var(--s-deep);color:#fff;font-weight:900;outline:2px dashed rgb(255 255 255/.5);outline-offset:-12px}
+.vid .ic{width:58px;height:58px;color:var(--s-star)}
+.flts{display:grid;gap:12px;margin:20px 0 14px;padding:18px 20px;background:var(--paper);border:1px solid var(--line)}
+.flts > div{display:grid;grid-template-columns:4em minmax(0,1fr);gap:14px;align-items:center}
+.flts > div > b{font-size:15px}
+.flts .flt{margin:0}
+.hits{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;min-height:44px;font-weight:700;font-size:15px;border-top:1px solid var(--line);padding-top:10px}
+.hits button{min-height:40px;font-weight:900;text-decoration:underline;text-underline-offset:4px}
+section > .cta{margin-top:60px}
+section > :not(details:has(> summary[data-r])) + details:has(> summary[data-r]){margin-top:52px}
 .wrap{max-width:1240px;margin:auto;padding:40px 20px 96px;display:grid;grid-template-columns:236px minmax(0,1fr);gap:52px;align-items:start}
 .side{position:sticky;top:88px;max-height:calc(100vh - 108px);overflow:auto}
 .side p{font-weight:900;font-size:15px;margin-bottom:8px}
@@ -163,7 +208,7 @@ h3{font-size:22px;font-weight:900;line-height:1.5;margin:44px 0 14px}
 .ranks li{display:flex;align-items:center;gap:9px}
 /* 小見出し。A＝帯 */
 section > h3{display:flex;align-items:center;gap:14px;margin-top:52px}
-[data-h=a] section > h3{background:var(--w);padding-right:18px;min-height:58px;gap:18px;border-bottom:3px solid var(--c)}
+[data-h=a] section > h3{background:var(--w-plain);padding-right:18px;min-height:58px;gap:18px;border-bottom:3px solid var(--rule)}
 [data-h=a] section > h3::before{align-self:stretch;width:58px;height:auto;font-size:27px}
 [data-h=a] section > h3:not([data-r]){padding-left:18px}
 /* B＝下線 */
@@ -330,11 +375,11 @@ details[open] > summary::after{background:linear-gradient(currentColor,currentCo
 .mu{display:grid;grid-template-columns:200px minmax(0,1fr);background:var(--paper);border:1px solid var(--line)}
 .mu > div:last-child{padding:20px 24px 14px}
 .mu-n{background:var(--s-star);color:#2b1d00;display:grid;align-content:center;justify-items:center;font-weight:900;font-size:16px;padding:16px 8px}
-.mu-n b{font:400 88px/1 var(--display)}
+.mu-n b{font:400 66px/1 var(--display);white-space:nowrap}.mu-n b small{font-size:22px;margin:0 2px}.mu-n span{font-size:15px;font-weight:700;margin-top:8px}
 .pass{margin-top:12px;border-top:2px solid var(--ink)}
 .pass li{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--line);font-weight:700}
 .pass li:last-child{border:0}
-.pass b{font-weight:900}.pass .ok{color:var(--t-grass)}.pass .ng{color:var(--t-danger)}
+.pass b{font-weight:900;white-space:nowrap;flex:none}.pass .ok{color:var(--t-grass)}.pass .ng{color:var(--t-danger)}
 .seq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr) minmax(0,1fr);gap:26px;counter-reset:q;margin:22px 0 24px}
 .seq ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}
 .seq .any{counter-increment:none;margin:-14px 0;padding:12px 12px 8px;border:2px dashed var(--ink)}
@@ -378,17 +423,6 @@ details[open] > summary::after{background:linear-gradient(currentColor,currentCo
 .tag{align-self:center;background:var(--ink);color:var(--bg);font-weight:900;font-size:14.5px;line-height:1.5;padding:3px 14px}
 
 /* 逆転の例 */
-.flip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:30px;margin-top:14px}
-.flip > div{position:relative;display:flex;flex-direction:column}
-.flip > div + div::before{content:"";position:absolute;left:-23px;top:50%;border:11px solid transparent;border-left:15px solid var(--ink);border-right:0}
-.flip p{font-weight:900;font-size:16px;line-height:1.5;margin-bottom:8px}
-.score{flex:1;display:grid;grid-template-columns:1fr 1fr;color:#fff;text-align:center;font-weight:900;font-size:15px}
-.score span{background:var(--s-ice);padding:18px 6px;display:grid;align-content:center}
-.score span + span{background:var(--s-danger)}
-.score b{font:400 58px/1.15 var(--display)}
-.loss{flex:1;background:var(--s-deep);color:#fff;padding:12px 18px}
-.loss li{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:15.5px;padding:4px 0}
-.loss .ic{color:var(--s-star);width:20px;height:20px}
 
 /* スターカウント */
 .tracker{background:var(--paper);border:1px solid var(--line)}
@@ -526,7 +560,7 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
   .top-in{padding:0 12px;height:58px;gap:8px}
   .brand div{display:none}
   .dict{flex-direction:column;justify-content:center;gap:1px;padding:0 7px;font-size:12px;line-height:1.3}.dict .ic{width:22px;height:22px}
-  .mode button{padding:0 16px}
+  .mode button{padding:0 10px}.mode .long{display:none}
   .hero-copy{padding:34px 18px 0}
   .hero p{font-size:16px}
   .dict.lang{display:none}.lang-m{display:inline-block}
@@ -542,13 +576,16 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
   [data-h=a] section > h3{font-size:18.5px;gap:14px;padding:8px 12px 8px 0;min-height:52px;position:relative;padding-left:60px}[data-h=a] section > h3::before{position:absolute;left:0;top:0;bottom:0;width:46px;font-size:22px}
   [data-h=a] section > h3:not([data-r]){padding-left:14px}
   [data-h=b] section > h3{font-size:21px;margin-top:48px}
-  .sman{grid-template-columns:104px minmax(0,1fr)}.sman .ic{width:62px;height:62px}.sman > div:last-child{padding:16px 16px 18px}.sman h4{font-size:19px}.mu{grid-template-columns:minmax(0,1fr)}.mu-n{display:flex;align-items:baseline;justify-content:center;gap:8px;padding:10px}.mu-n b{font-size:52px}.mu > div:last-child{padding:16px 16px 10px}
+  .sman{grid-template-columns:104px minmax(0,1fr)}.sman .ic{width:62px;height:62px}.sman > div:last-child{padding:16px 16px 18px}.sman h4{font-size:19px}.mu{grid-template-columns:minmax(0,1fr)}.mu-n{display:flex;align-items:baseline;justify-content:center;gap:8px;padding:10px}.mu-n b{font-size:46px}.mu-n span{margin:0}.mu > div:last-child{padding:16px 16px 10px}
   .seq{grid-template-columns:minmax(0,1fr);gap:28px;margin-bottom:18px}.seq > li:not(.any){display:grid;grid-template-columns:calc(50% - 30px) minmax(0,1fr);gap:14px;align-items:center;padding:0 12px}.seq > li:not(.any)::before{left:12px}.seq > li:not(.any) i{margin:0}.seq .any{margin:0}.seq > li + li::after,.seq li.any::after{left:calc(50% - 10px);top:-21px;border:10px solid transparent;border-top:13px solid var(--ink);border-bottom:0}.seq li.any::after{top:-22px}
   .ways > div:first-child b{font-size:78px}
   .g2,.g3,.big3,.sub3,.sub3.two,.gl,.ways,.warn{grid-template-columns:minmax(0,1fr)}
   .big3 a{display:grid;grid-template-columns:112px 1fr}.big3 i{font-size:14px;padding:12px 4px}.big3 .ic{width:52px;height:52px}.big3 div{padding:14px 16px 16px}.big3 h3{font-size:18px}.sub3{gap:8px}
   .spec{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.spec dd{font-size:18px}
   .fill,.sheet,.warn,.kit{padding:18px 18px 20px}
+  .reco div{grid-template-columns:minmax(0,1fr) 5em;gap:2px 12px}.reco span{grid-column:1/-1}
+  .its > details > summary{min-height:62px;font-size:17px;gap:13px;padding-right:14px}.its summary > i{width:56px}.its summary .ic{width:33px;height:33px}.its summary small{font-size:14px}
+  .flts{padding:14px}.flts > div{grid-template-columns:minmax(0,1fr);gap:4px}.flts .flt button{padding:0 13px}
   .in{padding:18px 16px 22px}
   .kit-row{--k:.66;flex-direction:column;align-items:stretch}.bk{gap:4px}.slot{font-size:14.5px}.slot small{font-size:13px}.kit-row > div:first-child .slot{flex:none;width:110px}
   .combo{grid-template-columns:minmax(0,1fr)}
@@ -557,7 +594,6 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
   .strip{gap:22px}.strip figure{flex:1 1 0}.strip figure + figure::before{left:-16px;top:30%;border-width:7px;border-left-width:10px}
   .strip figcaption{font-size:13.5px}
   .flow{--g:8px}.br{gap:0 8px}.way::before{right:-4px}.way:last-child::before{left:-4px}.flow p{font-size:13.5px}.flow .n{padding:9px 7px}.flow .n strong{font-size:14px}.flow .q{font-size:14.5px;padding:9px 14px}.tag{font-size:13px;padding:2px 8px}.b12{grid-template-columns:minmax(0,1fr) minmax(0,2.3fr)}
-  .flip{grid-template-columns:minmax(0,1fr)}.flip > div + div::before{left:calc(50% - 11px);top:-23px;border:11px solid transparent;border-top:15px solid var(--ink);border-bottom:0}.score span{padding:10px 6px}.score b{font-size:46px}
   .bars li{grid-template-columns:minmax(0,1fr) 44px;gap:2px 10px}.bars li em{grid-column:1/-1}
   .items > div{grid-template-columns:56px minmax(0,1fr);gap:4px 16px}
   .grow > li{grid-template-columns:56px minmax(0,1fr);gap:4px 16px}.grow i{font-size:26px}.spec.four{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -587,6 +623,163 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
   .cta{padding:26px 20px 30px}
   dialog.sheet-dl{margin:auto 0 0;width:100vw;max-width:100vw;max-height:84dvh}
 }
+/* ========== この攻略をつくった人 ========== */
+.au-ic{display:block;flex:none;width:44px;aspect-ratio:1;border-radius:50%;background:#fff url(data:image/png;base64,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) center/100% 100%;border:3px solid #fff;box-shadow:0 0 0 2px #14261c}
+.au-entry{display:inline-flex;align-items:center;gap:12px;min-height:48px;margin-top:4px;font-weight:700;color:#f7e7d2;text-decoration:underline;text-underline-offset:4px}
+.au-entry:hover{color:#fff}
+.au-entry .au-ic{width:36px;border-width:2px;box-shadow:none}
+#dl-author{width:min(1000px,calc(100vw - 32px));max-height:calc(100dvh - 32px);
+  --cut:polygon(0 14px,7px 14px,7px 7px,14px 7px,14px 0,calc(100% - 14px) 0,calc(100% - 14px) 7px,calc(100% - 7px) 7px,calc(100% - 7px) 14px,100% 14px,100% calc(100% - 14px),calc(100% - 7px) calc(100% - 14px),calc(100% - 7px) calc(100% - 7px),calc(100% - 14px) calc(100% - 7px),calc(100% - 14px) 100%,14px 100%,14px calc(100% - 7px),7px calc(100% - 7px),7px calc(100% - 14px),0 calc(100% - 14px))}
+#dl-author .body{padding:0;background:var(--bg)}
+#dl-author h3{font:400 21px/1.45 var(--display);margin:0;padding:0}
+#dl-author h3.au-name{font-size:40px;line-height:1.15}
+.au-years{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;margin:8px 0 6px}
+.au-years i{height:26px;background:var(--brick);border-bottom:5px solid var(--brick-d)}
+.au-years i:nth-child(n+12){background:var(--s-star);border-color:#b98500}
+.au-key{display:flex;flex-wrap:wrap;gap:0 16px;font-size:14px;font-weight:700;line-height:1.7}
+.au-key span::before{content:"";display:inline-block;width:11px;height:11px;margin-right:6px;background:var(--brick)}
+.au-key span + span::before{background:var(--s-star)}
+.au-now{display:grid;gap:12px}
+.au-now li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;font-weight:700;font-size:15px;line-height:1.45}
+.au-now i{display:grid;place-items:center;width:40px;height:40px;background:var(--c);color:var(--oc,#fff)}
+.au-now .ic{width:25px;height:25px}
+.au-now small{font-weight:500;font-size:14px;color:var(--sub)}
+
+/* ---------- カード ---------- */
+.au-a{padding:30px 26px 34px;background:var(--s-deep);
+  background-image:linear-gradient(rgb(255 255 255/.045) 2px,transparent 2px),linear-gradient(90deg,rgb(255 255 255/.045) 2px,transparent 2px),linear-gradient(90deg,rgb(255 255 255/.045) 2px,transparent 2px);background-size:56px 28px,56px 56px,56px 56px;background-position:0 0,0 0,28px 28px}
+.au-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.au-card{perspective:1300px;cursor:pointer;display:grid}
+.au-tilt{display:grid;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.9,.35,1);transform:rotateX(var(--rx,0deg)) rotateY(calc(var(--ry,0deg) + var(--turn,0deg)))}
+.au-card.on .au-tilt{--turn:180deg}
+.au-card.hot .au-tilt{transition-duration:.12s}
+.au-face{grid-area:1/1;display:flex;flex-direction:column;padding:11px;background:var(--c);color:var(--oc,#fff);clip-path:var(--cut);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.au-face.back{transform:rotateY(180deg)}
+.au-cap{display:flex;justify-content:space-between;align-items:center;padding:0 8px 7px 10px;font-weight:900;font-size:14.5px;line-height:1.5}
+.au-pp{flex:1;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.7}
+.au-art{position:relative;overflow:hidden;border-bottom:3px solid var(--ink)}
+.au-art > svg{width:100%;height:auto}
+.au-art .au-ic{position:absolute;left:50%;top:13%;width:50%;transform:translateX(-50%);border-width:5px}
+.au-art::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .2s;background:linear-gradient(115deg,transparent calc(var(--gx,50%) - 26%),rgb(255 255 255/.55) var(--gx,50%),rgb(255 226 114/.35) calc(var(--gx,50%) + 9%),transparent calc(var(--gx,50%) + 28%))}
+.au-card.hot .au-art::after{opacity:1}
+.au-tx{flex:1;padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px}
+.au-tx.mid{justify-content:center;text-align:center}
+#dl-author .mid h3:not(.au-name){font-size:25px}
+.au-tx .say{font-weight:900;font-size:17px;line-height:1.6;word-break:auto-phrase;text-wrap:balance}
+.au-tx h4{font-size:16px;font-weight:900;line-height:1.5}
+.au-flip{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin-bottom:-8px;font-weight:900;font-size:15px}
+.au-flip .ic{width:18px;height:18px}
+.au-why{display:grid;gap:9px;font-size:14.5px;line-height:1.6}
+.au-why b{display:block;font-size:15px}
+.au-sec{margin-top:auto;margin-bottom:auto;display:grid;gap:12px}
+
+.au-medals{display:grid;grid-template-rows:1fr 1fr}
+.au-medals > div{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-content:center;align-items:center;padding:12px 14px 30px}
+.au-medals > div + div{border-top:3px solid var(--ink)}
+.au-medals .gold{background:var(--w-star);--m1:#ffc91a;--m2:#b98500;--m3:#7a5200}.au-medals .silver{background:var(--w-plain);--m1:#d5dde0;--m2:#82929a;--m3:#4d5c63}
+.au-medals span{display:block;font-size:14px;line-height:1.5;color:var(--sub);margin-bottom:4px}
+.au-medals b{display:block;font:400 32px/1.15 var(--display);white-space:nowrap}.au-medals .gold b{font-size:50px}
+.au-medals b small{display:block;font:700 14px/1.4 var(--body)}
+.au-medals em{position:absolute;right:14px;bottom:9px;font-style:normal;font-size:14px;font-weight:500;line-height:1.5;color:var(--sub)}
+.au-tot b{font:400 31px/1 var(--display);margin:0 3px;color:var(--t-grass)}
+.roomy .more{font-size:14px;color:var(--sub)}
+.au-tx.roomy{justify-content:center;gap:18px}.roomy h4{font-size:18px}.roomy .au-why{gap:16px;font-size:15.5px;line-height:1.75}.roomy .au-why b{font-size:16px;border-bottom:3px solid var(--c);margin-bottom:5px}
+.au-self2{display:flex;align-items:center;gap:12px;font-weight:700}.au-self2 strong{font:400 25px/1.3 var(--display);background:var(--w-star);padding:3px 14px}
+.au-tab{display:flex;gap:4px;margin-left:auto;background:#062b18;padding:4px}
+.au-tab button{min-height:40px;padding:0 16px;font-weight:900;font-size:15px;color:#c4e3c9;white-space:nowrap}
+.au-tab button[aria-pressed=true]{background:var(--s-star);color:#2b1d00}
+
+/* ---------- 時系列：ステージ ---------- */
+.au-stage{position:relative;height:286px;overflow:hidden;background:var(--sky-b)}
+.au-stage > svg:first-child{position:absolute;inset:0;width:100%;height:100%}
+.au-stage button{position:absolute;top:64px;left:calc(10% + 20%*var(--i));width:84px;margin-left:-42px;display:grid;justify-items:center;gap:8px}
+.au-stage button span{font-weight:900;font-size:15px;line-height:1.4;padding:1px 9px;background:#14261c;color:#fff;white-space:nowrap}
+.au-q{display:grid;place-items:center;width:56px;height:56px;background:#ffd03a;color:#6b4100;border:4px solid #8a5a00;box-shadow:inset 0 0 0 3px #ffe78f;font:400 30px/1 var(--display)}
+.au-stage button:hover .au-q{background:#ffdf70}
+.au-stage button.used .au-q{background:#a9825a;border-color:#5c3b22;box-shadow:inset 0 0 0 3px #c09a72;color:#ffe272}
+.au-stage button[aria-pressed=true] span{background:var(--s-star);color:#2b1d00}
+.au-q .ic{width:28px;height:28px}
+.au-hero{position:absolute;bottom:50px;left:max(42px,3.6%);width:70px;margin-left:-35px;transition:left .34s cubic-bezier(.4,0,.4,1);pointer-events:none}
+.au-hero .au-ic{width:70px;border-width:4px;transform:scaleX(var(--dir,-1))}
+.au-hero.jump{animation:au-jump .42s ease-out}
+.au-stage .bump .au-q{animation:au-bump .24s ease-out}
+.au-pop{position:absolute;top:40px;left:0;width:34px;height:34px;margin-left:-17px;opacity:0;pointer-events:none}
+.au-pop.go{animation:au-pop .75s ease-out}
+.au-pop svg{width:100%;height:100%}
+/* 過去から現在へ、右に流れる帯 */
+.au-era{position:absolute;left:18px;right:18px;bottom:8px;display:flex;align-items:center;gap:14px;color:#fff;font-weight:900;font-size:15px;line-height:1.5}
+.au-era i{flex:1;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 16'%3E%3Cpath d='M8 2l7 6-7 6' fill='none' stroke='%23ffe272' stroke-width='3.500' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0/28px 16px repeat-x;-webkit-mask-image:linear-gradient(90deg,rgb(0 0 0/.3),#000);mask-image:linear-gradient(90deg,rgb(0 0 0/.3),#000);animation:au-flow 1.4s linear infinite}
+@keyframes au-flow{to{background-position-x:28px}}
+/* ブロックどうしをつなぐ矢印 */
+.au-go{position:absolute;top:109px;left:calc(20% + 20%*var(--i));width:40px;height:28px;margin-left:-20px}
+.au-nx{justify-self:end;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 18px;background:var(--ink);color:var(--bg);font-weight:900;font-size:15px}
+.au-nx .ic{width:17px;height:17px}
+.au-cnt{position:absolute;top:10px;right:14px;display:flex;align-items:center;gap:6px;color:#fff;background:#14261c;font-weight:900;font-size:15px;line-height:1;padding:8px 11px}
+.au-cnt .ic{color:var(--s-star)}
+@keyframes au-jump{0%{transform:none}45%{transform:translateY(-38px)}100%{transform:none}}
+@keyframes au-bump{40%{transform:translateY(-10px)}}
+@keyframes au-pop{0%{opacity:1;transform:none}70%{opacity:1;transform:translateY(-34px) scale(1.15)}100%{opacity:0;transform:translateY(-38px)}}
+.au-deck{padding:22px 26px 28px;display:grid;align-items:start;background:var(--bg)}
+.au-p{display:grid;grid-template-columns:236px minmax(0,1fr);background:var(--c);clip-path:var(--cut);padding:14px}
+.au-p.in{animation:au-in .3s ease-out}
+@keyframes au-in{from{transform:translateY(14px) scale(.98);opacity:.2}}
+.au-big{display:grid;align-content:center;justify-items:center;text-align:center;gap:4px;padding:18px 12px;color:var(--oc,#fff);font-weight:900;font-size:15.5px;line-height:1.5}
+.au-big b{font:400 46px/1.15 var(--display)}
+.au-big b.sm{font-size:34px}
+.au-big .au-ic{width:116px;border-width:5px}
+.au-big > .ic{width:88px;height:88px}
+.au-bd{background:var(--paper);padding:20px 24px 22px;display:grid;gap:12px;align-content:center;min-height:246px}
+.au-bd .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;font-size:15px;line-height:1.65}
+.au-bd .cols.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.au-bd .cols b{display:block;padding-bottom:3px;margin-bottom:5px;border-bottom:3px solid var(--c)}
+
+@media (max-width:860px){
+  #dl-author header{padding-left:14px}#dl-author header h2{font-size:16px;line-height:1.3}.au-tab button{padding:0 10px;font-size:14px}
+  #dl-author{width:100vw;max-width:100vw;height:94dvh;max-height:94dvh;margin:auto 0 0}
+  #dl-author .dl{height:100%}#dl-author .body{flex:1}
+  .au-a{padding:20px 0 24px;min-height:100%}.au-a:not([hidden]){display:grid;align-content:center}
+  .au-cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 9vw 10px;scrollbar-width:none}
+  .au-cards::-webkit-scrollbar{display:none}
+  .au-card{flex:0 0 min(80vw,310px);scroll-snap-align:center}
+  .au-stage{height:248px}
+  .au-stage button{top:54px;width:19vw;margin-left:-9.5vw}
+  .au-stage button span{font-size:13px;padding:1px 6px}
+  .au-q{width:48px;height:48px;font-size:26px}
+  .au-hero{width:58px;margin-left:-29px;bottom:43px}.au-hero .au-ic{width:58px}.au-hero{left:32px}.au-era{bottom:4px;left:10px;right:10px;font-size:14px}.au-go{top:91px;width:24px;height:17px;margin-left:-12px}.au-nx{margin-top:4px}
+  .au-deck{padding:16px 12px 24px;min-height:0}
+  .au-p{grid-template-columns:minmax(0,1fr)}
+  .au-big{padding:10px 12px 14px}.au-big b{font-size:38px}.au-big .au-ic{width:92px}.au-big > .ic{width:56px;height:56px}
+  .au-bd{padding:16px 16px 18px;min-height:0}
+  .au-bd .cols,.au-bd .cols.two{grid-template-columns:minmax(0,1fr);gap:12px}
+}
+
+/* ========== 質問・コメント ========== */
+.ask{background:var(--w-grass);border-top:1px solid var(--line);padding:40px 20px 44px}
+.ask > div{max-width:1200px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 40px;align-items:center}
+.ask h2{font:400 clamp(21px,2.6vw,27px)/1.45 var(--display);margin-bottom:4px}
+.ask p{max-width:44em}
+@media (max-width:760px){.ask > div{grid-template-columns:minmax(0,1fr)}.ask .btn{justify-self:start}}
+/* 実戦の短い動画。画面に入ったときだけ読み込んで再生する */
+.clips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 22px;margin:20px 0 4px}
+.clips.one{grid-template-columns:minmax(0,1fr);max-width:640px}
+.sheet .clips.one,.combo .clips.one{margin-top:16px}
+.clip{position:relative;margin:0;min-width:0}
+.clip .v{position:relative;aspect-ratio:16/9;background:#0c4428;overflow:hidden}
+.clip video{position:relative;z-index:1;pointer-events:none;display:block;width:100%;height:100%;object-fit:cover}
+.clip .hit{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;cursor:pointer}
+.clip .v::after{content:"";display:none;position:absolute;inset:0;margin:auto;z-index:2;pointer-events:none;width:58px;height:58px;border-radius:50%}
+.clip.paused .v::after{display:block;background:rgba(12,68,40,.86) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23fff'/%3E%3C/svg%3E") center/44px}
+.clip .v:has(.hit:focus-visible){outline:3px solid var(--s-star);outline-offset:2px}.clip .hit:focus-visible{outline:none}
+.clip .slow{float:right;margin:0 0 4px 12px;border:2px solid var(--ink);border-radius:4px;padding:0 12px;height:38px;background:none;color:var(--ink);font:900 13.5px/34px var(--body);cursor:pointer}
+.clip .slow[aria-pressed=true]{background:var(--s-star);border-color:var(--s-star);color:#2b1d00}
+.clip figcaption{font-size:14.5px;line-height:1.7;color:var(--sub);margin-top:8px;text-wrap:wrap}
+.clip figcaption b{display:block;color:var(--ink);font-size:15.5px;line-height:1.5}
+details > .clips{margin:0;padding:4px 24px 26px;max-width:none}
+details > .clips.one{max-width:688px}
+.in > .clips{margin-bottom:22px}
+@media (max-width:700px){details > .clips{padding:4px 16px 20px}.clips{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media print{.clips{display:none}}
+.mini > .clips{padding:4px 14px 16px}
 </style>
 </head>
 <body>
@@ -618,10 +811,11 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
 
 <header class="top">
   <div class="top-in">
-    <a class="brand" href="#top"><svg class="ic"><use href="#i-star"/></svg><div>MvLO 攻略ガイド<small>グラスランド編 ver 2.2.1.0</small></div></a>
+    <a class="brand" href="#top"><span class="totop"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2h18v3.500H3zM12 7.500l8.500 8.500-2.600 2.600-4.100-4.100V23h-3.600v-8.500l-4.100 4.100L3.500 16z"/></svg>トップ</span><div>MvLO 攻略ガイド<small>グラスランド編 ver 2.2.1.0</small></div></a>
     <div class="mode" role="tablist" aria-label="表示モード切替">
       <button id="tab-simple" role="tab" aria-selected="true" aria-controls="view-simple" data-mode="simple">簡易版</button>
       <button id="tab-detail" role="tab" aria-selected="false" aria-controls="view-detail" data-mode="detail">詳細版</button>
+      <button id="tab-train" role="tab" aria-selected="false" aria-controls="view-train" data-mode="train">練習<span class="long">メニュー</span></button>
     </div>
     <div class="dicts"><button class="dict" data-open="dl-data" aria-label="データ集を開く"><svg class="ic"><use href="#i-chart"/></svg><span>データ集</span></button>
     <button class="dict" data-open="dl-glossary" aria-label="用語集を開く"><svg class="ic"><use href="#i-book"/></svg><span>用語集</span></button><a class="dict lang" href="https://ymtmyst.github.io/mvlo-guide/en/" hreflang="en" lang="en" data-lang>English</a></div>
@@ -631,7 +825,7 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
 <div class="hero" id="top">
   <div class="hero-copy">
     <h1><span>Mario vs Luigi Online（MvLO）1対1対戦 攻略</span>グラスランド編</h1>
-    <p>最もベーシックなマップ「グラスランド」で勝つための実践ガイド。まず簡易版で最重要ポイントを数分で押さえ、深掘りしたい方は詳細版で全テクニックを確認できます。</p>
+    <p>最もベーシックなマップ「グラスランド」で勝つための実践ガイド。まず簡易版で最重要ポイントを数分で押さえ、深掘りしたい方は詳細版で全テクニックを確認できます。何を練習するかは、練習メニューにまとめています。</p>
     <div class="go"><button class="btn" data-mode="simple" data-jump>簡易版を読む</button><button class="btn alt" data-mode="detail" data-jump>詳細版を読む</button></div>
     <a class="lang-m" href="https://ymtmyst.github.io/mvlo-guide/en/" hreflang="en" lang="en" data-lang>English version</a>
   </div>
@@ -706,7 +900,7 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
     <header class="ch"><b>4</b><h2><span class="k">攻め：</span>近距離戦とコンボ</h2></header>
     <p class="lead">戦闘の肝はファイア起点のコンボです。まずは<strong>2連</strong>を完璧にし、次に<strong>確定GP</strong>（GPはヒップドロップのこと）、余裕が出てから<strong>3連</strong>を練習しましょう。</p>
     <div class="gap" data-combos="simple"></div>
-    <p class="more-link"><a href="#d-combat">体当たりの使い分け、サブ技、アイスのコンボは詳細版3章へ</a></p>
+    <p class="more-link"><a href="#d-combat">体当たりの使い分けやサブ技は詳細版3章へ</a></p>
   </section>
 
   <section id="s-defense" class="c-ice" data-toc="守り：被弾と逃げ方">
@@ -716,6 +910,7 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
       <div class="sheet fig"><h4>追われたら左右へ直線逃げ</h4><div data-fig="chase"></div><p class="gap">ファイアを失って執拗に追われたら、引っかからずに直線逃げ。逃げる側が通った場所ではスター出現が見送られるため、<strong>逃げる側が有利</strong>。</p></div>
     </div>
     <div class="fill c-danger gap"><h4><svg class="ic"><use href="#i-warn"/></svg>はてなブロックの上は危険</h4><p>下からブロックを叩かれ続けると、スターを落としながら穴まで落とされる。相手が下に来たら、すぐに離れる。</p></div>
+    <div class="clips one"><figure class="clip" data-clip="d_block"></figure></div>
     <p class="more-link"><a href="#d-defense">弾の避け方、立て直し、スターマン対策は詳細版4章へ</a></p>
   </section>
 
@@ -727,6 +922,7 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
       <div class="kit-row" data-kit></div>
     </div>
     <div class="sman gap"><div><svg class="ic"><use href="#i-star"/></svg></div><div><h4>スターマンはこのゲーム最強</h4><p>ファイアと両立可能。必須テクは<strong>加速→ニュートラル→ジャンプ→しゃがみジャンプの繰り返し</strong>。接地を減らすほど最高速を保てる。そのまま追いかけ、ファイア→突進で圧倒する。</p></div></div>
+    <div class="clips one"><figure class="clip" data-clip="i_startech"></figure></div>
     <p class="more-link"><a href="#d-items">アイテムごとの使い方は詳細版5章へ</a></p>
   </section>
 
@@ -736,6 +932,7 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
       <div class="sheet fig"><h4>高台側：占拠を維持する</h4><div data-fig="mapHoldS"></div><p class="gap"><strong>左端のレンガ</strong>に立つ。他の場所だと、降りずに取れるスターの出現を自分で消してしまう。取りに降りるときは、ファイアを置くなどして高台を奪われないようにする。</p></div>
       <div class="sheet fig"><h4>高台ではない側：高台を奪う</h4><div data-fig="mapSteal"></div><p class="gap"><strong>「相手が降りた瞬間」に奪う</strong>のが最有力。プロペラで飛び、高台の上空でファイアに切り替えて乗り込む。</p></div>
     </div>
+    <div class="clips one"><figure class="clip" data-clip="h_propsteal"></figure></div>
     <p class="more-link"><a href="#d-highground">高台のテクニックと階段の使い方は詳細版6章へ</a></p>
   </section>
 
@@ -751,8 +948,8 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
 
   <div class="cta">
     <h2>さらに細かいテクニックや全データを見たい方へ</h2>
-    <p>全22項目の優先度ロードマップ、強くなる方法、858試合のデータ集、TOD・逆TODの詳細、各アイテムの応用、高台のレンガ崩し手順などを完全収録しています。</p>
-    <div class="go"><button class="btn" data-mode="detail" data-jump>詳細版に切り替える</button><a class="btn alt" href="#d-growth">強くなる方法を読む</a></div>
+    <p>TOD・逆TODの詳細、各アイテムの使い方、高台のレンガ崩し手順などを収録しています。強くなるためにやることは、練習メニューにまとめました。</p>
+    <div class="go"><button class="btn" data-mode="detail" data-jump>詳細版に切り替える</button><button class="btn alt" data-mode="train" data-jump>練習メニューを見る</button></div>
   </div>
 </div>
 
@@ -760,7 +957,7 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
 <div id="view-detail" role="tabpanel" aria-labelledby="tab-detail" hidden>
   <div class="intro">
     <h2>詳細版：完全攻略</h2>
-    <p class="lead">全テクニックをまとめました。見出しの記号は、その項目の重要度です。点線の付いた用語はタップすると意味が出ます。</p>
+    <p class="lead">全テクニックをまとめました。見出しの記号は、その項目の重要度です。重要度が高いものほどしっかり読み、低いものは流し読みで大丈夫です。</p>
     <ul class="ranks"><li><i data-r="S"></i>特別重要</li><li><i data-r="A"></i>重要</li><li><i data-r="B"></i>そこそこ重要</li><li><i data-r="C"></i>優先度は低め</li></ul>
   </div>
 
@@ -794,13 +991,6 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
       <div><small>③ ごく稀</small><b>TOD</b><h3>時間切れ時の判定勝ち</h3><p>スターの多い方が勝ちです。</p></div>
     </div>
 
-    <h3 data-r="S">一番痛いのは、ライフを失うこと</h3>
-    <div class="g3">
-      <div class="fill c-danger"><h4>時間を失う</h4><p>復活まで約4秒かかり、その間は相手が自由に動けます。</p></div>
-      <div class="fill c-danger"><h4>スターも失う</h4><p>攻撃されて穴に落ちる死に方が多く、最低でも2個、平均で2.7個落とします。ファイア→GP（ヒップドロップ）→落下で5個ほど、体当たりも挟まると最大6個です。</p></div>
-      <div class="fill c-danger"><h4>相手に一石二鳥となる</h4><p>②だけでなく①の勝ちにも近づけてしまいます。逆に言えば、相手はなるべくキルしたいということです。</p></div>
-    </div>
-
     <details>
       <summary data-r="C">時間切れの判定勝ち（TOD）と「逆TOD」の仕組み・成立条件</summary>
       <div class="in">
@@ -810,6 +1000,7 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
           <li><strong>取りにくいスターを残す（最も決まりやすい）</strong><br>代表例は、階段ブロックの間にある穴の真上のビッグスターです。壁キックで穴から出ながら取る必要があり、そこをファイアで撃ち落とされると確定で死亡します。こうしたビッグスターは最低2つ、多く数えて3つあります。</li>
           <li><strong>普通のスターのそばで待つ</strong><br>危険な場所でなくても、スターの真横や少し高い位置で待ち、取りに来た相手を攻撃すれば成立します。キルはできなくてもより多くのスターを奪えるため、相手は近づきにくくなります。成立しない場所もありますが、半分ほどのビッグスターで使えます。<br>例：13個対3個で13個側がスターを残すと、3個側は時間切れで負けるため近づくしかありません。しかし、取りに行けばコンボで多くのスターを落とされます。</li>
         </ul>
+    <div class="clips one"><figure class="clip" data-clip="tod"></figure></div>
         <p>待ち続ける戦法は半分正しく、実際にそのまま勝てることもあります。ただし、次の対策があります。</p>
         <h4>TODが成立しにくい理由：コイン回し</h4>
         <ul class="dots">
@@ -818,6 +1009,7 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
           <li>不利な側ほど、スターマンやメガキノコなど有利なアイテムが出る確率が高く、逆転できます。</li>
         </ul>
         <div class="fill c-star gap"><h4>逆TOD</h4><p>判定負けしそうな不利側が、互いに取りにくいビッグスターを放置し、その時間でコイン回しをして逆転アイテムを狙う戦法です。<strong>このゲームでは、TODより逆TODの方が強力なことが多いです。</strong></p></div>
+    <div class="clips one"><figure class="clip" data-clip="rtod"></figure></div>
         <h4>TODが成立する条件</h4>
         <ul class="dots">
           <li><strong>残り時間が少なく、大差がついている場合</strong><br>13個対3個で残り1分なら、ビッグスターは10秒に1個しか出ないため、逃げ切れば勝てます。</li>
@@ -829,43 +1021,19 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
 
   <section id="d-combat" class="c-fire" data-toc="攻め：近距離戦とコンボ">
     <header class="ch"><b>3</b><h2><span class="k">攻め：</span>近距離戦とコンボ</h2></header>
-    <p class="lead"><strong>戦闘の肝はコンボです。</strong>ファイアを当てるだけでは、落としたスターの約半分しか拾えません。2連にすると、約9割を拾えます。反撃がはっきり減るのは確定GPです。3秒以内に反撃されたのは4%だけで、ファイア単発、2連、3連は21〜26%でした。1回あたりで一番キルにつながるのも確定GPで、24%が落下死になります。</p>
+    <p class="lead"><strong>戦闘の肝はコンボです。</strong>ファイアを当てるだけでは、落としたスターの約半分しか拾えません。2連まで決めると、約9割を拾えます。</p>
+    <div class="reco"><p>落としたスターを拾える割合</p>
+      <div><span>ファイアを当てるだけ</span><i><b style="width:50%"></b></i><em>約5割</em></div>
+      <div class="hi"><span>2連まで決める</span><i><b style="width:90%"></b></i><em>約9割</em></div></div>
+    <p class="gap"><strong>コンボを決めることが、スターの回収で非常に重要です。</strong></p>
     <p class="note">以下は基本的にファイアフラワーが前提です。</p>
 
     <h3 data-r="S">メイン技3種</h3>
     <p>重要度は同じくらいです。全て使う前提で、状況に応じて適切に選びます。</p>
     <div class="gap" data-combos="detail"></div>
     <div class="fill c-fire gap"><p><strong>3連は最初から狙わなくて大丈夫です。</strong>2連の後に相手の背中側へ潜り込んで体当たりする技で、習得に時間がかかります。まず2連を完璧にし、物足りなくなったら練習を始めましょう。</p></div>
-    <details>
-      <summary data-r="B">発展・補足：GP単体、サブ技4種、ファイア以外のコンボ</summary>
-      <div class="in">
-        <h4>GP単体：読みで決める</h4>
-        <p>コンボとは性質が違う技です。起点がないため難度は高いものの、タイミングを読んで決めれば、スターを3枚落とさせ、スタンも長く取れます。</p>
-        <h4>サブ技4種</h4>
-        <ul class="dots">
-          <li><strong>確定GP→空中体当たり</strong><br>基本の締め方です。主に距離を取るために使います。</li>
-          <li><strong>確定GP→接地体当たり</strong><br>上の変形で、穴に落としたいときなどに使います。</li>
-          <li><strong>体当たり3連</strong><br>ファイア→踏みつけ→相手の背中側から接地体当たり。自分にも衝突判定が生じてスターを落としますが、相手のスターと一緒に自分の側で回収できるため、結果的に得をします。通常の3連より簡単ですが、できる条件が揃う場面は少なめです。メイン技ほどは使われず、一部の上級者が好む技です。</li>
-          <li><strong>3連の失敗形</strong><br>最後が空中体当たり（前）になった形です。自分は損をしませんが、相手にも損をさせられません。</li>
-        </ul>
-        <h4>ハンマースーツのコンボ</h4>
-        <p>ハンマーを起点に、2連・3連・確定GPが一応可能です。</p>
-        <h4>アイスフラワーのコンボ</h4>
-        <p>弾を当てるとスターを落とす代わりに相手が凍るため、凍らせてから攻撃します。弾の距離、範囲、転がり方が弱体化されており、汎用性はファイアほど高くありません。</p>
-        <ul class="dots">
-          <li><strong>凍結→GP（最もメジャー）</strong><br>スターを2つ落とさせます。最後に体当たりすると最大3つで、回収できるのは1枚、多くて2枚です。穴の近くなら落とすこともできます。</li>
-          <li><strong>凍った相手をぶつかる場所に投げる</strong><br>スターを1枚落とさせて回収します。コンボというより基本的な攻撃です。</li>
-          <li><strong>凍らせた敵を相手に投げつける</strong><br>ダメージを与え、ファイアと同じコンボにつなげることもできます。</li>
-          <li><strong>凍った相手を持って穴に入り、壁に当てて落とす</strong><br>以前のバージョンでは確定で落とせましたが、現在は確定ではありません。ver 2.2.0以降の記録では、59回中35回（約6割）で落ちています。</li>
-        </ul>
-      </div>
-    </details>
-    <details>
-      <summary data-r="C">落とすスターの数を比べる</summary>
-      <div class="in" data-bars></div>
-    </details>
 
-    <h3 data-r="A">使い分けの傾向</h3>
+    <h3 data-r="B">使い分けの傾向</h3>
     <p>コンボが決まるかどうかは、相手との相対距離と速度の組み合わせで決まります。ファイアが当たった瞬間の状況が目安です。</p>
     <div class="g3 gap">
       <div class="fill c-star"><h4>確定GP</h4><p>相手が<strong>近く</strong>、自分に<strong>勢いがある</strong>とき</p></div>
@@ -876,47 +1044,71 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
 
     <h3 data-r="B">体当たりの使い分け</h3>
     <div class="g2" data-bumps="detail"></div>
+    <div class="clips"><figure class="clip" data-clip="b_air"></figure><figure class="clip" data-clip="b_ground"></figure></div>
     <ul class="dots gap">
       <li>コンボの後やミスをしたときに、いかに相手から距離を取るかも重要です。</li>
       <li>相手が穴に近いときは、接地体当たりで締めることが多いです。相手は一瞬硬直して壁キックができず、そのまま落ちます。GPで直接落とすパターンもあります。</li>
     </ul>
+    <div class="clips one"><figure class="clip" data-clip="b_pit"></figure></div>
+
+    <h3 data-r="B">はてなブロックの上の相手を、下から叩き続けるコンボ</h3>
+    <p>相手がはてなブロックや隣のレンガの上にいるときは、<strong>下からブロックをタイミングよく叩き続ける</strong>と、スターを落とさせながら穴まで運べます。自分が上にいるときは逆に狙われるので、相手が下に来たらすぐに離れます。</p>
+    <details>
+      <summary>詳しく見る：コンボの流れと、無敵で防げない理由</summary>
+      <div class="in">
+    <div class="clips one"><figure class="clip" data-clip="d_block"></figure></div>
+        <figure class="fig"><div class="strip wide" data-bump></div><figcaption>流れを図にすると、こうなります。</figcaption></figure>
+        <ul class="dots gap">
+          <li><strong>スターを大量に落とす</strong><br>叩かれるたびにスターを1個落とし、最後は落下死でも失います。受けた側の被害は非常に大きくなります。</li>
+          <li><strong>無敵で防げない</strong><br>ふつうの攻撃は、被弾直後の無敵で途切れます。下からブロックを叩く攻撃は、この無敵も、アイテム無敵も無視して当たります。</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary data-r="B">発展・補足：GP単体、サブ技4種、ハンマーのコンボ</summary>
+      <div class="in">
+        <h4>GP単体：読みで決める</h4>
+        <p>コンボとは性質が違う技です。起点がないため難度は高いものの、タイミングを読んで決めれば、スターを3枚落とさせ、スタンも長く取れます。</p>
+    <div class="clips one"><figure class="clip" data-clip="c_gp"></figure></div>
+        <h4>サブ技4種</h4>
+        <ul class="dots">
+          <li><strong>確定GP→空中体当たり</strong><br>基本の締め方です。主に距離を取るために使います。</li>
+          <li><strong>確定GP→接地体当たり</strong><br>上の変形で、穴に落としたいときなどに使います。</li>
+          <li><strong>体当たり3連</strong><br>ファイア→踏みつけ→相手の背中側から接地体当たり。自分にも衝突判定が生じてスターを落としますが、相手のスターと一緒に自分の側で回収できるため、結果的に得をします。通常の3連より簡単ですが、できる条件が揃う場面は少なめです。メイン技ほどは使われず、一部の上級者が好む技です。</li>
+          <li><strong>3連の失敗形</strong><br>最後が空中体当たり（前）になった形です。自分は損をしませんが、相手にも損をさせられません。</li>
+        </ul>
+    <div class="clips"><figure class="clip" data-clip="c_kgp_air"></figure><figure class="clip" data-clip="c_kgp_ground"></figure><figure class="clip" data-clip="c_bump3"></figure><figure class="clip" data-clip="c_3fail"></figure></div>
+        <h4>ハンマースーツのコンボ</h4>
+        <p>ハンマーを起点に、2連・3連・確定GPが一応可能です。</p>
+    <div class="clips one"><figure class="clip" data-clip="c_ham"></figure></div>
+        <p>アイスフラワーのコンボは、<a href="#d-items">5章のアイスフラワー</a>にあります。</p>
+      </div>
+    </details>
+    <details>
+      <summary data-r="C">落とすスターの数を比べる</summary>
+      <div class="in" data-bars></div>
+    </details>
 
   </section>
 
   <section id="d-defense" class="c-ice" data-toc="守り：弾の避け方と立て直し">
     <header class="ch"><b>4</b><h2><span class="k">守り：</span>弾の避け方と立て直し</h2></header>
-    <h3 class="first" data-r="A">弾はできるだけ全て避け、デスファイアは絶対に避ける</h3>
-    <div class="g2">
-      <div class="fig"><div data-fig="death"></div></div>
-      <div><p>避けられる弾は、デスファイアでなくても全て避けた方がよいです。当たるとスタンし、移動を阻害されます。</p>
-      <p>ただし、当たってもよい度合いは、デスファイアかどうかで大きく違います。<strong>コンボを決められる、または穴に落ちるファイアが「デスファイア」です。</strong>これには絶対に当たらないようにします。</p>
-      <p>コンボが決まるかどうかは、相手との<strong>相対距離と速度の組み合わせ</strong>で決まります。同じ距離でも、速度しだいでデスファイアになったり、ならなかったりします。図の境目は目安です。<a href="#d-data" data-tl="death">距離と速度ごとの割合を見る</a></p></div>
-    </div>
+    <h3 class="first" data-r="S">死ぬな！</h3>
+    <h4>死ぬとどうなるか</h4>
+    <ol class="nums">
+      <li><strong>時間を失う</strong><br>復活まで約4秒かかり、その間は相手が自由に動けます。</li>
+      <li><strong>スターも失う</strong><br>攻撃されて穴に落ちる死に方が多く、最低でも2個、平均で2.7個落とします。ファイア→GP（ヒップドロップ）→落下で5個ほど、体当たりも挟まると最大6個です。</li>
+      <li><strong>相手に一石二鳥となる</strong><br>相手は、ライフの削り切りだけでなく、スター15枚の勝ちにも近づきます。逆に言えば、相手はなるべくキルしたいということです。</li>
+    </ol>
 
-    <h3 data-r="A">当たるときはスターの落ちる向きを操作する</h3>
-    <p>ビッグスターは<strong>自分の背中側</strong>から出ます。当たる瞬間のマリオの向きで、落ちる方向を調整します。GPで3個落とすときだけは、前後に分かれます（右向きなら後ろ1・前2、左向きなら後ろ2・前1）。</p>
-    <div class="g2 gap">
-      <div class="sheet fig"><h4>基本</h4><div data-fig="dropA"></div><p class="gap">相手と反対側に出し、安全に回収します。</p></div>
-      <div class="sheet fig"><h4>応用</h4><div data-fig="dropB"></div><p class="gap">あえて相手に背中を向けて相手側に出し、被弾直後の無敵時間を利用して回収しながら攻めます。状況に応じて判断します。</p></div>
-    </div>
-
-    <h3 data-r="A">飛び道具と穴への備え</h3>
-    <div class="g2">
-      <div class="fill c-ice"><h4><svg class="ic"><use href="#i-shield"/></svg>アイテム無敵で飛び道具を防ぐ</h4><p>無敵時間中はファイアボールなどの飛び道具を受けません。極論、交換し続ければ飛び道具には当たり続けずに済みます。ただし、踏みつけやGPは通るため、完全な無敵ではありません。</p></div>
-      <div class="fill c-danger"><h4><svg class="ic"><use href="#i-warn"/></svg>穴の近くを警戒する</h4><p>穴の周りでは死亡率が一気に跳ね上がります。穴の真上で当たると48%、2ブロック以内でも28%が落下死です。<a href="#d-data" data-tl="pit">距離ごとの割合を見る</a></p></div>
-    </div>
-
-    <h3 data-r="A">はてなブロックの上は危険：下から叩かれ続けるコンボ</h3>
-    <p>はてなブロックや隣のレンガの上にいると、<strong>下からブロックをタイミングよく叩かれ続け、穴まで落とされるコンボ</strong>があります。叩かれるたびにスターを1個落とし、最後は落下死でも失うため、被害は非常に大きくなります。最大級の注意が必要です。</p>
-    <figure class="fig gap"><div class="strip wide" data-bump></div><figcaption>イメージ図です。実際の動画は、後日追加します。</figcaption></figure>
-    <ul class="dots gap">
-      <li><strong>無敵で防げない</strong><br>ふつうの攻撃は、被弾直後の無敵で途切れます。下からブロックを叩く攻撃は、この無敵も、アイテム無敵も無視して当たります。</li>
-      <li><strong>対策</strong><br>ブロックの上に長居せず、相手が下に来たらすぐに離れます。逆に、相手がブロックの上にいるときは、自分が狙えるチャンスです。</li>
-    </ul>
+    <h4 class="block">死ぬパターンは、だいたい穴</h4>
+    <p><strong>穴に注意しましょう。</strong>穴の周りでは、死亡率が一気に跳ね上がります。穴の真上で当たると48%、2ブロック以内でも28%が落下死です。<a href="#d-data" data-tl="pit">距離ごとの割合を見る</a></p>
 
     <h3 data-r="S">ファイアを失ったときの立て直し方</h3>
     <p>理想は、ストックのアイテムに切り替えて、少しでも良い状態になることです。相手との距離を見て、<strong>なるべく妨害されない行動</strong>を選びます。</p>
-    <div class="flow gap">
+    <details><summary>フローチャートで見る</summary><div class="in">
+    <div class="flow">
       <p class="n st">ファイアを失った</p>
       <p class="q">ストックにアイテムはある？</p>
       <div class="br b12">
@@ -934,23 +1126,38 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
         <div class="way"><b class="tag">追いかけてこない</b><p class="n ok"><strong>表をファイア、裏を強いアイテムにする</strong>ここまで戻せば立て直し完了</p></div>
       </div>
     </div>
+    </div></details>
 
     <h3 data-r="A">執拗に追われるときは、左右どちらかへ直線的に逃げ続ける</h3>
     <div class="g2">
       <div class="fig"><div data-fig="chase"></div></div>
       <div><p>引っかからず、クリボーなどの敵にも当たらずに逃げられるなら、<strong>逃げる側の方が有利</strong>です。</p>
+      <details class="mini"><summary>逃げる側が有利な、3つの理由</summary>
       <ul class="dots">
         <li>逃げる側が通った場所では出現が見送られるため、追う側の前方にはビッグスターが出にくくなります。</li>
         <li>逃げる側は、前方に出たスターをそのまま取れます。追う側の後ろに出ても、距離によってはマップを一周して取れます。</li>
         <li>追う側が後ろのスターを取るには、減速して反転する必要があり、ロスが大きくなります。</li>
-      </ul></div>
+      </ul></details></div>
     </div>
-    <p class="gap">追われ続ける限り、スターの回収では有利を取れるため、焦る必要はありません。相手が諦めて安全になったら、次の順で立て直します。</p>
-    <ol class="nums">
-      <li>ストックを出して、大きく強い状態になる</li>
-      <li>すぐにはてなブロックを叩き、ファイアを回収する</li>
-      <li>表をファイア、裏を強いアイテムにする</li>
-    </ol>
+    <div class="clips one"><figure class="clip" data-clip="d_chase"></figure></div>
+    <p class="gap">追われ続ける限り、スターの回収では有利を取れるため、焦る必要はありません。相手が諦めたら、上の「立て直し方」のとおりに立て直します。</p>
+
+    <h3 data-r="A">弾はできるだけ全て避け、デスファイアは絶対に避ける</h3>
+    <div class="g2">
+      <div data-danger></div>
+      <div><p>避けられる弾は、デスファイアでなくても全て避けた方がよいです。当たるとスタンし、移動を阻害されます。</p>
+      <p>ただし、当たってもよい度合いは、デスファイアかどうかで大きく違います。<strong>コンボを決められる、または穴に落ちるファイアが「デスファイア」です。</strong>これには絶対に当たらないようにします。</p>
+      <p>コンボが決まるかどうかは、相手との<strong>相対距離と速度の組み合わせ</strong>で決まります。<strong>近いほど、速く近づいているほど危険です。</strong>同じ距離でも、速度しだいでデスファイアになったり、ならなかったりします。</p></div>
+    </div>
+    <div class="clips one"><figure class="clip" data-clip="d_death"></figure></div>
+
+    <h3 data-r="A">当たるときはスターの落ちる向きを操作する</h3>
+    <p>ビッグスターは<strong>自分の背中側</strong>から出ます。当たる瞬間のマリオの向きで、落ちる方向を調整します。GPで3個落とすときだけは、前後に分かれます（右向きなら後ろ1・前2、左向きなら後ろ2・前1）。</p>
+    <div class="g2 gap">
+      <div class="sheet fig"><h4>基本</h4><div data-fig="dropA"></div><p class="gap">相手と反対側に出し、安全に回収します。</p></div>
+      <div class="sheet fig"><h4>応用</h4><div data-fig="dropB"></div><p class="gap">あえて相手に背中を向けて相手側に出し、被弾直後の無敵時間を利用して回収しながら攻めます。状況に応じて判断します。</p></div>
+    </div>
+    <div class="clips"><figure class="clip" data-clip="d_dropA"></figure><figure class="clip" data-clip="d_dropB"></figure></div>
 
     <h3 data-r="B">スターマンへの対処（プロペラがない場合）</h3>
     <p>相手の方が速いため、基本的には追いつかれます。確実な対策はなく、次の方法で被害を減らします。</p>
@@ -962,23 +1169,12 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
       <li><strong>クリボーなどの敵にわざと当たる</strong><br>同じように無敵時間を得る方法です。</li>
     </ul>
     </div>
+    <div class="clips one"><figure class="clip" data-clip="d_starbody"></figure></div>
   </section>
 
-  <section id="d-items" class="c-star" data-toc="アイテム：無敵と構成">
-    <header class="ch"><b>5</b><h2><span class="k">アイテム：</span>アイテム無敵と構成</h2></header>
-    <h3 class="first" data-r="S">アイテム無敵：交換した瞬間、無敵になる</h3>
-    <div class="mu">
-      <div class="mu-n"><b>37</b>フレーム（約0.6秒）</div>
-      <div><p><strong>ストックの別のアイテムに切り替えた瞬間</strong>に付きます。狙ったタイミングで無敵になれるので、攻めにも守りにも非常に強力です。</p>
-        <ul class="pass"><li><span>ファイアなどの飛び道具</span><b class="ok">防げる</b></li><li><span>踏みつけ</span><b class="ng">通る</b></li><li><span>GP（ヒップドロップ）</span><b class="ng">通る</b></li></ul></div>
-    </div>
-    <ul class="dots gap">
-      <li><strong>攻め</strong>：無敵のまま近づき、自分の攻撃を通しにいきます。</li>
-      <li><strong>守り</strong>：飛んでくるファイアボールに合わせて切り替え、防ぎます。</li>
-      <li><strong>注意</strong>：ファイアの状態でファイアを取っても、無敵時間は付きません。同じアイテムのストックは、保険にはなります。</li>
-    </ul>
-
-    <h3 data-r="S">アイテム構成：表はファイア、裏は4つが候補</h3>
+  <section id="d-items" class="c-star" data-toc="アイテム：構成とアイテム無敵">
+    <header class="ch"><b>5</b><h2><span class="k">アイテム：</span>構成とアイテム無敵</h2></header>
+    <h3 class="first" data-r="S">アイテム構成：表はファイア、裏は4つが候補</h3>
     <div class="kit">
       <p>裏の最有力はアイスとプロペラです。ハンマーも候補筆頭と言える強さで、2つとの差はわずかです。青コウラはそれらより弱いものの、十分に候補になります。</p>
       <div class="kit-row" data-kit></div>
@@ -986,10 +1182,56 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
     <h4 class="block">ファイアを軸にする理由</h4>
     <ul class="dots">
       <li>汎用性が高く最も安定して強いうえ、マップ上のはてなブロックからも入手できます。</li>
+    </ul>
+    <details class="mini"><summary>詳細</summary><ul class="dots">
       <li>通常マリオ、チビマリオ、マメマリオでいる時間が短い側ほど、勝率が高い傾向があります。<strong>弱い状態からいかに早くファイアへ戻すか</strong>を、まず目標に動くとよいです。</li>
       <li>通常マリオやチビマリオは極めて弱く、戦闘では絶対に勝てないと言ってよいほどの差があります。</li>
       <li>プロペラやハンマーは、相手への圧力ではファイアにやや劣ります。</li>
+    </ul></details>
+
+    <h3 data-r="A">主要アイテムの使い方</h3>
+    <p>アイテムをタップすると、使い方が開きます。</p>
+    <div class="its gap">
+      <details class="c-grass"><summary><i><svg class="ic"><use href="#i-prop"/></svg></i><span>プロペラ<small>高台への急接近と、空への逃げ</small></span></summary><div class="in">
+        <ul class="dots"><li><strong>攻め</strong>：高台に近づき、到着するあたりでファイアに切り替え、アイテム無敵の状態で急接近します。上級者が多用します。</li><li><strong>空からの奇襲</strong>：他にも、地上から急上昇し、空中でファイアに切り替え、空中から相手を襲うような攻撃方法もあります。</li><li><strong>守り</strong>：スターマン中の相手は基本的にファイアなので、空中に逃げれば攻撃が届きにくくなります。マップを縦に使って逃げられる唯一の性能で、スター有利側が持つと強力です。</li></ul><div class="clips"><figure class="clip" data-clip="i_propraid"></figure><figure class="clip" data-clip="i_propescape"></figure></div></div></details>
+      <details class="c-ice"><summary><i><svg class="ic"><use href="#i-ice"/></svg></i><span>アイスフラワー<small>敵を凍らせて持つ。攻守一体で、上級者向け</small></span></summary><div class="in">
+        <p>敵を凍らせて持つ動きが極めて強力です。持っている間はファイアなどが非常に通りにくく、投げて攻撃もできるため、攻守一体です。強い人ほど使いこなしてくる、上級者向けのアイテムです。</p>
+        <ol class="nums"><li>敵を凍らせて、持つ</li><li>ストックのファイアに切り替える（アイスは裏へ）
+          <details class="mini"><summary>コツ：ファイアフラワーは自分から取りに行く</summary><p>タイミングによっては、凍らせた敵の上にファイアフラワーが乗ってしまいます。ストックが落ちてくるのを待つのではなく、<strong>自分からジャンプして、上の方で取る</strong>のがコツです。</p></details></li><li>凍った敵を持ったまま有利な位置へ動き、前のめりに立ち回る</li></ol>
+        <p><strong>氷に乗る移動</strong>：凍らせた敵を投げつけ、その上に乗ると、高速で移動できます。高台を攻めるときの使い方は、<a href="#d-highground">6章の「高台を奪う」</a>にあります。</p>
+    <div class="clips"><figure class="clip" data-clip="i_icehold"></figure><figure class="clip" data-clip="i_iceride"></figure></div>
+        <details class="mini"><summary>アイスフラワーのコンボ</summary>
+        <p>弾を当てるとスターを落とす代わりに相手が凍るため、凍らせてから攻撃します。弾の距離、範囲、転がり方が弱体化されており、汎用性はファイアほど高くありません。</p>
+        <ul class="dots">
+          <li><strong>凍結→GP（最もメジャー）</strong><br>スターを2つ落とさせます。最後に体当たりすると最大3つで、回収できるのは1枚、多くて2枚です。穴の近くなら落とすこともできます。</li>
+          <li><strong>凍った相手をぶつかる場所に投げる</strong><br>スターを1枚落とさせて回収します。コンボというより基本的な攻撃です。</li>
+          <li><strong>凍らせた敵を相手に投げつける</strong><br>ダメージを与え、ファイアと同じコンボにつなげることもできます。</li>
+          <li><strong>凍った相手を持って穴に入り、壁に当てて落とす</strong><br>以前のバージョンでは確定で落とせましたが、現在は確定ではありません。ver 2.2.0以降の記録では、59回中35回（約6割）で落ちています。</li>
+        </ul><div class="clips"><figure class="clip" data-clip="c_icegp"></figure><figure class="clip" data-clip="c_icethrow"></figure><figure class="clip" data-clip="c_icemob"></figure><figure class="clip" data-clip="c_icepit"></figure></div></details></div></details>
+      <details class="c-soil"><summary><i><svg class="ic"><use href="#i-hammer"/></svg></i><span>ハンマースーツ<small>高台にいる相手も狙える</small></span></summary><div class="in">
+        <ul class="dots"><li><strong>上への攻撃</strong>：上方も攻撃できるため、高台にいる相手も狙えます。ファイアにはできない攻撃を実現できるのが強みです。</li><li><strong>切り替え</strong>：高台に近づく際にファイアから切り替えて攻撃を通し、再びファイアに切り替えて攻めます。ハンマーからファイアへ切り替える逆のパターンもあります。</li></ul><div class="clips"><figure class="clip" data-clip="i_hamup"></figure><figure class="clip" data-clip="i_hamswitch"></figure></div></div></details>
+      <details class="c-shell"><summary><i><svg class="ic"><use href="#i-shell"/></svg></i><span>青コウラ<small>殻にこもると、攻撃をほとんど通されない</small></span></summary><div class="in">
+        <ul class="dots"><li><strong>殻にこもって跳び続ける</strong>：しゃがんで殻に入ったまま跳び続けると、同じ高さの相手からは、ほとんど攻撃を通されません。非常に強力な守り方です。</li><li><strong>相手が青コウラのとき</strong>：同じ高さから、無理に踏みに行かないようにします。</li><li><strong>位置取り</strong>：ファイアボールを防ぎながら高台付近に陣取り、位置の有利を取らせず互角に持ち込みます。</li><li><strong>近距離戦</strong>：使いこなせば十分な戦闘力になります。ただし、ファイア、アイス、プロペラ、ハンマーの4つよりは少し下です。</li></ul><div class="clips"><figure class="clip" data-clip="i_shellhop"></figure><figure class="clip" data-clip="i_shellhit"></figure></div></div></details>
+      <details class="c-star"><summary><i><svg class="ic"><use href="#i-star"/></svg></i><span>スターマン<small>ファイアと組み合わせるのが最も強い</small></span></summary><div class="in">
+        <p>他のアイテムと両立でき、ファイアとの組み合わせが最も強いです。</p>
+        <ul class="dots"><li><strong>必須テクニック</strong>：<strong>加速→ニュートラル→ジャンプ</strong>とつなぎ、そのまま<strong>しゃがみジャンプを繰り返して</strong>追いかけます。<br>ニュートラルなら、空中では減速せず、接地している間だけ減速します。そのため、着地したらすぐ跳び、接地時間をできるだけ短くします。空中で方向キーを入れると減速します。<br>しゃがむのは、3段ジャンプを防ぐためでもあります。ニュートラルのまま3段ジャンプで着地すると、その場で止まってしまいます。</li><li>この速度で近づき、ファイアでスタンさせて突進すると、ビッグスターを2つ落とさせつつ、相手を1段階パワーダウンさせられます。</li></ul><div class="clips"><figure class="clip" data-clip="i_startech"></figure><figure class="clip" data-clip="i_starrush"></figure></div></div></details>
+      <details class="c-danger"><summary><i><svg class="ic"><use href="#i-mush"/></svg></i><span>メガキノコ<small>マップ上のスターを回収しやすくする</small></span></summary><div class="in">
+        <p>逆転用のアイテムの中では、スターマンの次に強いアイテムです。足は速くならないため、正確に逃げる相手には追いつけません。通常マリオ扱いで、ファイアなどの攻撃もできません。主に、マップ上のスターを回収しやすくする目的で使います。</p>
+        <ul class="dots"><li><strong>障害物を残して崩す</strong>：パイプや、階段の片側などをあえて残し、相手が避けづらい地形にします。1周してきた相手が引っかかれば、ダメージを与えられるかもしれません。</li><li><strong>追っても当たらなそうなとき</strong>：スターカウントで、次にスターが出やすい場所の近くに移動します。メガキノコのときは、よい立ち位置がふだんと変わることがあります。<br><b class="tbd">要検証</b>定番は、階段の少し右側です。カバー範囲が広いとされていますが、まだ仮説です。</li></ul><div class="clips one"><figure class="clip" data-clip="i_mega"></figure></div></div></details>
+    </div>
+
+    <h3 data-r="A">アイテム無敵：交換した瞬間、無敵になる</h3>
+    <div class="mu">
+      <div class="mu-n"><b><small>約</small>0.6<small>秒</small></b><span>（37フレーム）</span></div>
+      <div><p><strong>ストックの別のアイテムに切り替えた瞬間</strong>に付きます。狙ったタイミングで無敵になれるので、攻めにも守りにも非常に強力です。</p>
+        <ul class="pass"><li><span>ファイア、アイス、ハンマーなどの飛び道具</span><b class="ok">防げる</b></li><li><span>踏みつけ、GP（ヒップドロップ）</span><b class="ng">通る</b></li></ul></div>
+    </div>
+    <ul class="dots gap">
+      <li><strong>攻め</strong>：無敵のまま近づき、自分の攻撃を通しにいきます。</li>
+      <li><strong>守り</strong>：飛んでくるファイアボールに合わせて切り替え、防ぎます。</li>
+      <li><strong>注意</strong>：ファイアの状態でファイアを取っても、無敵時間は付きません。同じアイテムのストックは、保険にはなります。</li>
     </ul>
+    <div class="clips one"><figure class="clip" data-clip="i_muteki"></figure></div>
 
     <h3 data-r="B">コインから出るアイテムは、スター差で変わる</h3>
     <div class="g2">
@@ -997,27 +1239,6 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
       <div class="fill c-grass"><h4>勝っている側</h4><p><strong>プロペラが出やすい</strong>ので、早めに確保します。8枚以上の差なら、コインからファイアはほぼ出ず、はてなブロックが頼りです。</p></div>
     </div>
     <p class="gap"><a href="#d-data" data-tl="items">スター差ごとの割合を見る</a></p>
-
-    <h3 data-r="A">主要アイテムの使い方</h3>
-    <div class="items">
-      <div class="c-grass"><i><svg class="ic"><use href="#i-prop"/></svg></i><div><h4>プロペラ</h4>
-        <ul class="dots"><li><strong>攻め</strong>：高台に近づき、到着するあたりでファイアに切り替え、アイテム無敵の状態で急接近します。上級者が多用します。</li><li><strong>空からの奇襲</strong>：他にも、地上から急上昇し、空中でファイアに切り替え、空中から相手を襲うような攻撃方法もあります。</li><li><strong>守り</strong>：スターマン中の相手は基本的にファイアなので、空中に逃げれば攻撃が届きにくくなります。マップを縦に使って逃げられる唯一の性能で、スター有利側が持つと強力です。</li></ul></div></div>
-      <div class="c-ice"><i><svg class="ic"><use href="#i-ice"/></svg></i><div><h4>アイスフラワー</h4>
-        <p>敵を凍らせて持つ動きが極めて強力です。持っている間はファイアなどが非常に通りにくく、投げて攻撃もできるため、攻守一体です。強い人ほど使いこなしてくる、上級者向けのアイテムです。</p>
-        <ol class="nums"><li>敵を凍らせて、持つ</li><li>ストックのファイアに切り替える（アイスは裏へ）
-          <details class="mini"><summary>コツ：ファイアフラワーは自分から取りに行く</summary><p>タイミングによっては、凍らせた敵の上にファイアフラワーが乗ってしまいます。ストックが落ちてくるのを待つのではなく、<strong>自分からジャンプして、上の方で取る</strong>のがコツです。</p></details></li><li>凍った敵を持ったまま有利な位置へ動き、前のめりに立ち回る</li></ol>
-        <p><strong>氷に乗る移動</strong>：凍らせた敵を投げつけ、その上に乗ると、高速で移動できます。高台を攻めるときの使い方は、<a href="#d-highground">6章の「高台を奪う」</a>にあります。</p></div></div>
-      <div class="c-soil"><i><svg class="ic"><use href="#i-hammer"/></svg></i><div><h4>ハンマースーツ</h4>
-        <ul class="dots"><li><strong>上への攻撃</strong>：上方も攻撃できるため、高台にいる相手も狙えます。ファイアにはできない攻撃を実現できるのが強みです。</li><li><strong>切り替え</strong>：高台に近づく際にファイアから切り替えて攻撃を通し、再びファイアに切り替えて攻めます。ハンマーからファイアへ切り替える逆のパターンもあります。</li></ul></div></div>
-      <div class="c-shell"><i><svg class="ic"><use href="#i-shell"/></svg></i><div><h4>青コウラ</h4>
-        <ul class="dots"><li><strong>殻にこもって跳び続ける</strong>：しゃがんで殻に入ったまま跳び続けると、同じ高さの相手からは、ほとんど攻撃を通されません。非常に強力な守り方です。</li><li><strong>相手が青コウラのとき</strong>：同じ高さから、無理に踏みに行かないようにします。</li><li><strong>位置取り</strong>：ファイアボールを防ぎながら高台付近に陣取り、位置の有利を取らせず互角に持ち込みます。</li><li><strong>近距離戦</strong>：使いこなせば十分な戦闘力になります。ただし、ファイア、アイス、プロペラ、ハンマーの4つよりは少し下です。</li></ul></div></div>
-      <div class="c-star"><i><svg class="ic"><use href="#i-star"/></svg></i><div><h4>スターマン</h4>
-        <p>他のアイテムと両立でき、ファイアとの組み合わせが最も強いです。</p>
-        <ul class="dots"><li><strong>必須テクニック</strong>：<strong>加速→ニュートラル→ジャンプ</strong>とつなぎ、そのまま<strong>しゃがみジャンプを繰り返して</strong>追いかけます。<br>ニュートラルなら、空中では減速せず、接地している間だけ減速します。そのため、着地したらすぐ跳び、接地時間をできるだけ短くします。空中で方向キーを入れると減速します。<br>しゃがむのは、3段ジャンプを防ぐためでもあります。ニュートラルのまま3段ジャンプで着地すると、その場で止まってしまいます。</li><li>この速度で近づき、ファイアでスタンさせて突進すると、ビッグスターを2つ落とさせつつ、相手を1段階パワーダウンさせられます。</li></ul></div></div>
-      <div class="c-danger"><i><svg class="ic"><use href="#i-mush"/></svg></i><div><h4>メガキノコ</h4>
-        <p>逆転用のアイテムの中では、スターマンの次に強いアイテムです。足は速くならないため、正確に逃げる相手には追いつけません。通常マリオ扱いで、ファイアなどの攻撃もできません。主に、マップ上のスターを回収しやすくする目的で使います。</p>
-        <ul class="dots"><li><strong>障害物を残して崩す</strong>：パイプや、階段の片側などをあえて残し、相手が避けづらい地形にします。1周してきた相手が引っかかれば、ダメージを与えられるかもしれません。</li><li><strong>追っても当たらなそうなとき</strong>：スターカウントで、次にスターが出やすい場所の近くに移動します。メガキノコのときは、よい立ち位置がふだんと変わることがあります。<br><b class="tbd">要検証</b>定番は、階段の少し右側です。カバー範囲が広いとされていますが、まだ仮説です。</li></ul></div></div>
-    </div>
 
     <details>
       <summary data-r="C">補足：キノコ、マメキノコ</summary>
@@ -1049,30 +1270,16 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
       <div class="fig"><div data-fig="mapStand"></div></div>
       <div><p>左端以外に立つと、降りずに取れる2個のどちらか、または両方の出現を<strong>自分で消してしまいます</strong>。左端なら、どちらも消さずに待てます。</p><p>次の1個を取れた率も、左端は67%、他の場所は56〜58%でした。<a href="#d-data" data-tl="stand">立ち位置ごとのデータを見る</a></p></div>
     </div>
+    <div class="clips one"><figure class="clip" data-clip="h_left"></figure></div>
     <h4 class="block">高台を奪われずに、取りに降りる</h4>
     <ul class="dots">
       <li>高台にファイアボールを置いてから取りに行く</li>
       <li>凍らせたクリボーなどの敵を投げつける</li>
       <li>高台を降りるふりをして、近づいてきた相手を奇襲する</li>
     </ul>
-    <details>
-      <summary data-r="B">高台側がよく使うテクニック3つ</summary>
-      <div class="in">
-    <div class="g3">
-      <div class="sheet fig"><h4>降りずにレンガを壊す</h4><div data-fig="tkStay"></div><p class="gap">ヒップドロップでレンガブロックを壊し、下に落ちずに高台に残ります。高台の真下のビッグスターを取るときに使う、簡単な技術です。<strong>ビッグスターを取った瞬間に壁キックして、上に上がります。</strong></p></div>
-      <div class="sheet fig"><h4>事前に穴を開けておく</h4><div data-fig="tkHole"></div><p class="gap">真下にビッグスターが出る位置のレンガを先に壊しておきます。次のビッグスターが取られると、穴は元に戻ります。狙いは次の2つです。</p><ul class="dots"><li>真下に出たビッグスターをスムーズに取る</li><li>高台の下に潜り込んだ相手を攻撃できるようにする</li></ul></div>
-      <div class="sheet fig"><h4>壁キックファイア</h4><div data-fig="tkWall"></div><p class="gap">レンガブロックを最低2つ、安定させるなら3つ壊し、レンガで壁キックしながら下の相手にファイアを当てます。高台を降りずに攻撃し、ビッグスターも回収できます。</p></div>
-    </div>
-      </div>
-    </details>
+    <div class="clips one"><figure class="clip" data-clip="h_descend"></figure></div>
 
-    <h3 data-r="B">高台ではない側の待ち場所</h3>
-    <div class="g2">
-      <div class="fig"><div data-fig="mapWait"></div></div>
-      <div><p>待ち場所の筆頭候補は、正確には決まっていません。<strong>左パイプのすぐ右横</strong>にいる人が多いです。</p><p>ここから次の①〜③を使い分けます。</p></div>
-    </div>
-
-    <h3 data-r="S">高台ではない側①：高台を奪う（最も有力）</h3>
+    <h3 data-r="A">高台ではない側①：高台を奪う（最も有力）</h3>
     <div class="g2">
       <div class="fig"><div data-fig="mapSteal"></div></div>
       <div><h4>最も有力な方法：プロペラで飛び込む</h4>
@@ -1083,19 +1290,27 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
         <li>アイテム無敵の間に、上から攻めて高台に乗る</li>
       </ol></div>
     </div>
+    <div class="clips one"><figure class="clip" data-clip="h_propsteal"></figure></div>
     <div class="fill c-fire gap"><p><strong>狙い目は相手が降りた瞬間です。</strong>ただし、そこでスターを奪える確率はそれほど高くないため、その隙に高台へ乗ることも極めて重要です。アイテム無敵を使って穴の上を安全に越えます。乗るときも、相手のファイアボールなどを見てかわします。</p></div>
-    <details>
-      <summary data-r="B">上級者のテクニック：TASジャンプと、氷に乗る奇襲</summary>
-      <div class="in g2">
-        <div class="fig"><h4>TASジャンプ</h4><div data-fig="tas"></div><p class="gap">甲羅を投げ、それを踏みつけて高くジャンプするテクニックです。高台を奪うときや、高度を取って攻撃するときなどに、上級者が使います。</p></div>
-        <div class="fig"><h4>氷に乗る奇襲</h4><div data-fig="mapIce"></div><p class="gap">凍らせた敵を投げつけ、その上に乗ると、高速で移動できます。左パイプから高台に向かって投げ、その上に乗ってジャンプすると、TASジャンプの要領で高台へ攻撃を仕掛けられます。</p></div>
-      </div>
-    </details>
 
     <h3 data-r="A">高台ではない側②：高台の価値を下げる</h3>
     <p>高台を取られたままでも、相手がカバーできるスターを減らせば有利を小さくできます。鍵になるのは右側の階段です。そこに立つか近づくかして、相手が取れるはずのスターの出現を抑えたり、争いに持ち込んだりします。やり方はいくつかありますが、代表的なのは次の2つです。</p>
     <details>
-      <summary>方法1：レンガを崩して階段に立つ</summary>
+      <summary>方法1：出現直前だけ階段に近づく</summary>
+      <div class="in g2">
+        <div class="fig"><div data-fig="mapB"></div></div>
+        <ul class="dots">
+          <li>レンガを崩していないときのやり方です。</li>
+          <li>出現の<strong>1〜2秒前</strong>に階段付近へ行き、相手のカバー範囲を疑似的に減らします。</li>
+          <li>よく使うのは、右側の階段（全4段）の<strong>2段目でしゃがんで待つ</strong>形です。立っていると、頭が真上のビッグスターの出現を消してしまいます。しゃがめば出現し、自分で取れます（3段目より上では、しゃがんでも消えます）。穴の真上と、さらにその上にある2つのビッグスターも争いに持ち込めます。</li>
+          <li>相手が仕掛けてきたら、アイテム無敵を使って応戦します。</li>
+          <li>高い位置にいる側が有利なため、やや不利な状態から戦闘が始まります。それでも、ほぼ確実に取られるはずの1枚を争いに持ち込め、相手を倒せる可能性もあるため強力です。</li>
+        </ul>
+      </div>
+    <div class="clips one"><figure class="clip" data-clip="h_crouch"></figure></div>
+    </details>
+    <details>
+      <summary>方法2：レンガを崩して階段に立つ</summary>
       <div class="in g2">
         <div class="fig"><div data-fig="mapA"></div>
           <ul class="dots gap">
@@ -1109,35 +1324,47 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
           <li><strong>右側の階段の左端（一番上）</strong>に立ちます。ここは最大3つのスターの出現を同時に抑えられる位置です。</li>
         </ol>
       </div>
-    </details>
-    <details>
-      <summary>方法2：出現直前だけ階段に近づく</summary>
-      <div class="in g2">
-        <div class="fig"><div data-fig="mapB"></div></div>
-        <ul class="dots">
-          <li>レンガを崩していないときのやり方です。</li>
-          <li>出現の<strong>1〜2秒前</strong>に階段付近へ行き、相手のカバー範囲を疑似的に減らします。</li>
-          <li>よく使うのは、右側の階段（全4段）の<strong>2段目でしゃがんで待つ</strong>形です。立っていると、頭が真上のビッグスターの出現を消してしまいます。しゃがめば出現し、自分で取れます（3段目より上では、しゃがんでも消えます）。穴の真上と、さらにその上にある2つのビッグスターも争いに持ち込めます。</li>
-          <li>相手が仕掛けてきたら、アイテム無敵を使って応戦します。</li>
-          <li>高い位置にいる側が有利なため、やや不利な状態から戦闘が始まります。それでも、ほぼ確実に取られるはずの1枚を争いに持ち込め、相手を倒せる可能性もあるため強力です。</li>
-        </ul>
-      </div>
+    <div class="clips one"><figure class="clip" data-clip="h_stairs"></figure></div>
     </details>
 
     <h3 data-r="A">高台ではない側③：安全を優先し、次の高台に備える</h3>
     <p>無理に取り返そうとしてコンボをもらうと、高台もスターも失います。攻め込める状態でなければ、一時的なポジショニングの不利を受け入れて、次に高台を取るための準備に回ります。</p>
-    <div class="g2 gap">
-      <div class="fill c-ice"><h4><svg class="ic"><use href="#i-shield"/></svg>この間にやること</h4><ul class="dots">
+    <details><summary>この間にやること</summary><div class="in"><ul class="dots">
         <li>高台側に出た際どいスターは追わず、相手と距離を取る</li>
         <li>高台ではない側の3つを確実に回収する</li>
         <li>コイン回しとはてなブロックで、表にファイア、裏に別の強いアイテムをそろえる</li>
-        <li>スターカウントで、高台側に残っている候補の数を数えておく</li></ul></div>
-      <div class="fill c-grass"><h4><svg class="ic"><use href="#i-hill"/></svg>高台を取りに行く合図</h4><ul class="dots">
+        <li>スターカウントで、高台側に残っている候補の数を数えておく</li></ul></div></details>
+    <details><summary>高台を取りに行く合図</summary><div class="in"><ul class="dots">
         <li>相手がスターを取りに高台から降りた</li>
         <li>裏にアイテムがそろい、アイテム無敵で乗り込める</li>
-        <li>高台側の候補が少なくなり、相手が高台に居続ける価値が下がった</li></ul></div>
-    </div>
+        <li>高台側の候補が少なくなり、相手が高台に居続ける価値が下がった</li></ul></div></details>
     <p class="gap">譲り続けるだけでは差が開いていきます。準備ができたら、①か②に切り替えます。</p>
+
+    <h3 data-r="B">高台ではない側の待ち場所</h3>
+    <div class="g2">
+      <div class="fig"><div data-fig="mapWait"></div></div>
+      <div><p>待ち場所の筆頭候補は、正確には決まっていません。<strong>左パイプのすぐ右横</strong>にいる人が多いです。</p><p>ここから、上の①〜③を使い分けます。</p></div>
+    </div>
+
+    <details>
+      <summary data-r="B">高台側がよく使うテクニック3つ</summary>
+      <div class="in">
+    <div class="g3">
+      <div class="sheet fig"><h4>降りずにレンガを壊す</h4><div data-fig="tkStay"></div><p class="gap">ヒップドロップでレンガブロックを壊し、下に落ちずに高台に残ります。高台の真下のビッグスターを取るときに使う、簡単な技術です。<strong>ビッグスターを取った瞬間に壁キックして、上に上がります。</strong></p></div>
+      <div class="sheet fig"><h4>事前に穴を開けておく</h4><div data-fig="tkHole"></div><p class="gap">真下にビッグスターが出る位置のレンガを先に壊しておきます。次のビッグスターが取られると、穴は元に戻ります。狙いは次の2つです。</p><ul class="dots"><li>真下に出たビッグスターをスムーズに取る</li><li>高台の下に潜り込んだ相手を攻撃できるようにする</li></ul></div>
+      <div class="sheet fig"><h4>壁キックファイア</h4><div data-fig="tkWall"></div><p class="gap">レンガブロックを最低2つ、安定させるなら3つ壊し、レンガで壁キックしながら下の相手にファイアを当てます。高台を降りずに攻撃し、ビッグスターも回収できます。</p></div>
+    </div>
+    <div class="clips"><figure class="clip" data-clip="h_stay"></figure><figure class="clip" data-clip="h_hole"></figure><figure class="clip" data-clip="h_wallfire"></figure></div>
+      </div>
+    </details>
+    <details>
+      <summary data-r="C">上級者のテクニック：TASジャンプと、氷TASジャンプ</summary>
+      <div class="in g2">
+        <div class="fig"><h4>TASジャンプ</h4><div data-fig="tas"></div><p class="gap">甲羅を投げ、それを踏みつけて高くジャンプするテクニックです。高台を奪うときや、高度を取って攻撃するときなどに、上級者が使います。</p></div>
+        <div class="fig"><h4>氷TASジャンプ</h4><div data-fig="mapIce"></div><p class="gap">凍らせた敵を投げつけ、その上に乗ると、高速で移動できます。左パイプから高台に向かって投げ、その上に乗ってジャンプすると、TASジャンプの要領で高台へ攻撃を仕掛けられます。</p></div>
+      </div>
+    <div class="clips"><figure class="clip" data-clip="h_tas"></figure><figure class="clip" data-clip="h_iceraid"></figure></div>
+    </details>
   </section>
 
   <section id="d-starcount" class="c-star" data-toc="ビッグスター：出現とカウント">
@@ -1151,52 +1378,57 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
     <h3 data-r="A">出現の仕組み</h3>
     <ul class="dots">
       <li>ビッグスターは<strong>10秒サイクル</strong>で1個ずつ出現します。次の1個が出るのは、出ているスターが回収されてから10秒後です。放置されている間は次が出ません。</li>
+    </ul>
+    <details>
+      <summary>詳細：巡回とリセット、見送り、ブロックの復活</summary>
+      <div class="in"><ul class="dots">
       <li>出現候補を1つずつ巡回し、全て出現し終わると<strong>リセット</strong>され、再び全候補が対象になります。</li>
       <li>出現の瞬間に、いずれかのプレイヤーが候補地点周辺の特定の円の中にいると、そこでの出現は<strong>見送られます</strong>。</li>
       <li>円の中にいた場合は、「そのせいで見送られた」場合と、「そもそも出現判定が来ておらず無関係」の場合があります。</li>
       <li>出現したビッグスターが取られるたびに、壊したレンガ、叩いたはてなブロック、コインが<strong>全て元に戻ります</strong>。プレイヤーが落としたスターを取っても戻りません。</li>
-    </ul>
+      </ul></div>
+    </details>
 
-    <h3 data-r="B">スターカウントのやり方（筆者の方法）</h3>
-    <p>出現サイクルとリセットを読み、次に出る確率が高い場所を推測して位置を取ります。</p>
+    <h3 data-r="B">スターカウントのやり方</h3>
+    <p><strong>出現サイクルとリセットを読んで、次に出る確率が高い場所を推測し、先に位置を取ります。</strong>この考え方を覚えておきましょう。</p>
+    <details>
+      <summary>筆者の方法</summary>
+      <div class="in">
     <ol class="nums">
       <li><strong>高台ではない側の3つを正確に覚える</strong><br>そちら側にどれだけ価値が残っているかが分かります。</li>
       <li><strong>高台側の5つは大まかに把握する</strong><br>全て覚えるのは大変なので、多く出たかどうかを意識します。</li>
       <li><strong>リセットの有無を意識する</strong><br>リセットは1試合に平均で約2回です。0〜1回の試合は3割弱、3回の試合も2割あります。7〜8枚出現したあたりで起こりやすく、見送りは1巡に1回ほどです。同じ地点に2回出現したかどうかで見分けます。同じ場所に2連続で出現したら、確実にリセットがかかっています。</li>
     </ol>
+      </div>
+    </details>
   </section>
 
   <section id="d-flow" class="c-soil" data-toc="立ち回り：スター差と試合の流れ">
     <header class="ch"><b>8</b><h2><span class="k">立ち回り：</span>スター差と試合の流れ</h2></header>
     <p class="lead">基本は、有利側が安全に、不利側が攻撃的に立ち回ります。ただし、<strong>非常に逆転しやすいゲーム</strong>です。</p>
-    <h3 data-r="B">10対0から、たった1回の攻撃で逆転される例</h3>
-    <div class="sheet">
-      <div data-flip></div>
-      <p class="gap">ファイア→GP→体当たりで5個、穴に落ちてさらに1個の計6個を落とし、全て回収されると4対6になります。6個は極端な例ですが、4割以上の試合で、5枚以上の差をつけられた側が逆転勝ちしています。<a href="#d-data" data-tl="diff">スター差ごとの勝率を見る</a></p></div>
-
-    <h3 data-r="A">有利側と不利側の立ち回り</h3>
-    <div class="g2">
-      <div class="fill c-grass"><h4><svg class="ic"><use href="#i-shield"/></svg>有利側の立ち回り</h4><ul class="dots">
-        <li>同時に到着しそうな際どいスターは譲り、高台に立つことを優先します。</li>
-        <li>相手となるべく距離を取ります。</li>
-        <li><strong>プロペラを確保します。</strong>大きくリードすると、3試合に1試合は相手のスターマンが来ます。</li>
-        <li>強い相手がわざわざ高台に突っ込んでくるときは、スターマンの可能性もあるため、早めに高台から逃げる判断も必要です。</li>
-        <li>残り時間が少なければ、TODを仕掛ける選択もあります。</li>
-        <li><strong>安全にしすぎるのも危険です。</strong>スターを譲り続けると、差を縮められて逆転されます。どこまで安全に動くかが考えどころです。</li></ul></div>
-      <div class="fill c-fire"><h4><svg class="ic"><use href="#i-fire"/></svg>不利側の立ち回り</h4><ul class="dots">
-        <li><strong>コイン回しを続けます。</strong>アイテムをそろえる基本で、スターマンやメガキノコが出れば、強力な後押しになります。<br><b class="tbd">要検討</b>逆転の主な勝ち筋とまで言えるかは、まだ分かりません。5枚差以上からの逆転の約半分は、その後スターマンもメガキノコも使われずに決まっています。</li>
-        <li>強力なコンボやキルも狙います。有利側は警戒しているため決めにくいですが、それでも通すことを考えます。</li>
-        <li>有利側が安全に動くほどスターの争いでは有利になるため、じわじわ回収して差を詰めます。</li></ul></div>
-    </div>
-
     <h3 data-r="A">序盤の動き</h3>
     <ul class="dots">
-        <li><strong>アイテムを手に入れる主力の経路は2つです。</strong>はてなブロックを叩くか、コインを8枚集めて出します。試合全体ではほぼ半々ですが、序盤ははてなブロックが中心で、最初のファイアの約9割はここから出ています。</li>
-        <li>はてなブロックは2つあり、それぞれが別のブロックへ向かってアイテムを取るか、相手の獲得を妨害します。</li>
-        <li>自分が最速でフラワーを取り切ることと、相手のフラワー獲得を阻止することの両方が重要です。</li>
-        <li>上級者相手では、1秒でももたつくと妨害されることがあります。</li>
-        <li>コインの経路は、はてなブロックを妨害されているときにも使えます。フラワーだけでなく、別の強力なアイテムが出ることもあります。</li></ul>
-    <div class="sheet gap"><h4>ビッグスターに近い側のテクニック：先にキノコを出しておく</h4>
+      <li><strong>はてなブロックでファイアになるのが基本です。</strong>叩いてキノコを出し、スーパーマリオになります。ビッグスターが取られるとブロックが元に戻るので、もう一度叩いてファイアフラワーを取ります。</li>
+      <li><strong>妨害されたら、コインを8枚集めてアイテムを出します。</strong></li>
+      <li>自分が最速でフラワーを取り切ることと、相手のフラワー獲得を阻止することの両方が重要です。</li>
+    </ul>
+    <div class="clips"><figure class="clip" data-clip="f_open"></figure><figure class="clip" data-clip="f_coin"></figure></div>
+    <details name="opening"><summary>フローチャートで見る</summary><div class="in">
+    <div class="flow">
+      <p class="n st">試合開始：はてなブロックへ向かい、キノコを出す</p>
+      <p class="q">ビッグスターは近くにある？</p>
+      <div class="br">
+        <div class="way"><b class="tag">近い</b><p class="n out o1"><strong>ビッグスターとキノコを取る</strong>順番はどちらでもよい。スターを取る前に、キノコを出しておくのがコツ</p></div>
+        <div class="way"><b class="tag">遠い</b><p class="n out o3"><strong>キノコを取る</strong>相手のフラワー獲得を妨害するのも有力</p></div>
+      </div>
+      <p class="q join">もう一度、はてなブロックを叩ける？</p>
+      <div class="br">
+        <div class="way"><b class="tag">叩ける</b><p class="n ok"><strong>ファイアフラワーを出して取る</strong>最初のファイアの約9割は、はてなブロックから出ている</p></div>
+        <div class="way"><b class="tag">妨害されている</b><p class="n run"><strong>コインを8枚集めて、アイテムを出す</strong>別の強力なアイテムが出ることもある</p></div>
+      </div>
+    </div>
+    </div></details>
+    <details name="opening"><summary>4ステップで見る（ビッグスターに近い側）</summary><div class="in">
       <ol class="seq">
         <li><i><svg class="ic"><use href="#i-block"/></svg></i>はてなブロックを叩き、キノコを出す</li>
         <li class="any"><ol>
@@ -1205,7 +1437,29 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
         </ol><p>2と3は順不同（どちらが先でもよい）</p></li>
         <li><i><svg class="ic"><use href="#i-fire"/></svg></i>もう一度叩き、ファイアフラワーを出す</li>
       </ol>
-      <p class="gap">ビッグスターを取るとブロックが元に戻るので、同じはてなブロックをもう一度叩けます。すぐにスターを取るより、先にキノコを出しておく方がよい場合があります。<strong>自分と相手が、どんな順番でスーパーマリオになり、ファイアフラワーになるか</strong>を考えながら動きましょう。</p></div>
+      <p class="gap">すぐにスターを取るより、先にキノコを出しておく方がよい場合があります。<strong>自分と相手が、どんな順番でスーパーマリオになり、ファイアフラワーになるか</strong>を考えながら動きましょう。</p>
+    </div></details>
+
+    <h3 data-r="A">有利側と不利側の立ち回り</h3>
+    <div class="g2">
+      <div class="fill c-grass"><h4><svg class="ic"><use href="#i-shield"/></svg>有利側の立ち回り</h4><ul class="dots">
+        <li>同時に到着しそうな際どいスターは譲り、高台に立つことを優先します。</li>
+        <li>相手となるべく距離を取ります。</li>
+        <li><strong>安全にしすぎるのも危険です。</strong>スターを譲り続けると、差を縮められて逆転されます。どこまで安全に動くかが考えどころです。</li></ul>
+        <details class="mini"><summary>詳細</summary><ul class="dots">
+        <li><strong>プロペラを確保します。</strong>大きくリードすると、3試合に1試合は相手のスターマンが来ます。</li>
+        <li>強い相手がわざわざ高台に突っ込んでくるときは、スターマンの可能性もあるため、早めに高台から逃げる判断も必要です。</li>
+        <li>残り時間が少なければ、TODを仕掛ける選択もあります。</li></ul></details></div>
+      <div class="fill c-fire"><h4><svg class="ic"><use href="#i-fire"/></svg>不利側の立ち回り</h4><ul class="dots">
+        <li><strong>多少リスクをとってでも、強力なコンボやキルを狙います。</strong>有利側は警戒しているため決めにくいですが、それでも通すことを考えます。</li>
+        <li><strong>コイン回しを続けます。</strong>アイテムをそろえる基本で、スターマンやメガキノコが出れば、強力な後押しになります。<br><b class="tbd">要検討</b>逆転の主な勝ち筋とまで言えるかは、まだ分かりません。5枚差以上からの逆転の約半分は、その後スターマンもメガキノコも使われずに決まっています。</li>
+        <li>有利側が安全に動くほどスターの争いでは有利になるため、じわじわ回収して差を詰めます。</li></ul></div>
+    </div>
+
+    <h3 data-r="B">逆転のゲーム</h3>
+    <div class="sheet">
+      <div class="clips one"><figure class="clip" data-clip="f_six"></figure></div>
+      <p class="gap"><strong>10対0で勝っていても、たった1回の攻撃で逆転されることがあります。</strong>ファイア→GP→体当たりで5個、穴に落ちてさらに1個の計6個を落とし、全て回収されると4対6になります。6個は極端な例ですが、4割以上の試合で、5枚以上の差をつけられた側が逆転勝ちしています。<a href="#d-data" data-tl="diff">スター差ごとの勝率を見る</a></p></div>
 
     <h3 data-r="B">手が空いたときにやること</h3>
     <p>暇な時間にも、なるべく何かをすることが重要です。</p>
@@ -1214,10 +1468,19 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
         <li>アイテムを回収する</li>
         <li>アイス状態なら、敵を凍らせて持っておく</li>
         <li>アイス、プロペラ、ハンマーがあれば、アイテム無敵を使って高台の相手に近づく</li></ul>
+    <div class="cta"><h2>読み終わったら、練習メニューへ</h2><p>強くなるためにやることと、22項目のチェックリストをまとめています。</p><div class="go"><button class="btn" data-mode="train" data-jump>練習メニューを見る</button></div></div>
   </section>
+</div>
+
+<!-- =============================================================== 練習メニュー -->
+<div id="view-train" role="tabpanel" aria-labelledby="tab-train" hidden>
+  <div class="intro">
+    <h2>練習メニュー：強くなるためにやること</h2>
+    <p class="lead">普段の取り組み方と、身につけたい22項目をまとめました。できるようになったものから、チェックを付けていきましょう。</p>
+  </div>
 
   <section id="d-growth" class="c-ice" data-toc="強くなる方法">
-    <header class="ch"><b>9</b><h2>強くなる方法</h2></header>
+    <header class="ch"><b>1</b><h2>強くなる方法</h2></header>
     <ol class="items grow">
       <li><i>1</i><div><h3>プレイ時間を増やす</h3>
         <p>なるべくタイマンで、なるべく強い人と対戦しましょう！ ルールは、以前のランクマッチと同じ次の設定を推奨します。</p>
@@ -1228,40 +1491,35 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
         <p>国内のトッププレイヤー同士の対戦が大量に見られます！ 2と併せて、上手い人の行動を理解しましょう。</p>
         <p><a href="https://www.youtube.com/@MVLOdojo" target="_blank" rel="noopener">MvLO DojoのYouTubeチャンネルを開く</a></p></div></li>
       <li><i>4</i><div><h3>上手いプレイヤーに質問する</h3>
-        <p>DiscordのMvLO Dojoサーバーには、日本トップクラスの上手いプレイヤーがたくさんいます！ <strong>「廃人」のロール</strong>が付いている人が目安です。わからないことは、彼らにどんどん質問しましょう。</p></div></li>
+        <p>DiscordのMvLO Dojoサーバーには、日本トップクラスの上手いプレイヤーがたくさんいます！ <strong>「廃人」のロール</strong>が付いている人が目安です。わからないことは、彼らにどんどん質問しましょう。</p>
+        <p><a href="https://discord.gg/7XuKgPgwdW" target="_blank" rel="noopener">MvLO DojoのDiscordサーバーを開く</a></p></div></li>
       <li><i>5</i><div><h3>DotModで、DotAIと対戦する</h3>
         <p>戦う相手がいなくても、AIとの対戦で「戦闘」の部分を学べます。最強のAIに勝ち越しているプレイヤーは、世界でも数人しかいません。<strong>「頑張れば勝てる」くらいの難易度のAI</strong>とたくさん戦いましょう！</p></div></li>
     </ol>
   </section>
 
   <section id="d-priority" class="c-grass" data-toc="優先度ロードマップ">
-    <header class="ch"><b>10</b><h2>勝つための優先度ロードマップ</h2></header>
-    <p class="lead">全22項目を、優先度の高い順（仮置き）に並べました。S〜Cは、各章の見出しに付けた重要度と同じ基準です。今のレベルに合わせて絞り込み、できるようになったものにチェックを付けられます。</p>
+    <header class="ch"><b>2</b><h2>勝つための優先度ロードマップ</h2></header>
+    <p class="lead">全22項目を、優先度の高い順（仮置き）に並べました。S〜Cは、詳細版の見出しに付けた重要度と同じ基準です。できるようになったものに、チェックを付けられます。</p>
     <p class="gap"><strong>「効果」は、できるようになると、どれだけ勝ちやすくなるかの目安です（仮置き）。</strong>優先度が低めでも効果が「大」のものは、身につくと大きな武器になります。</p>
-    <div class="flt" id="flt" role="group" aria-label="優先度で絞り込み"></div>
+    <div class="flts" id="flt"></div>
     <div class="prog"><span><i id="prog-bar"></i></span><b id="prog-num">0 / 22</b></div>
     <div id="tiers" class="gap"></div>
     <p class="note">チェックはこのブラウザにだけ保存されます。</p>
-  </section>
-
-  <section id="d-data" class="c-shell" data-toc="データ集：858試合の記録">
-    <header class="ch"><b>11</b><h2><span class="k">データ集：</span>858試合の記録</h2></header>
-    <p class="lead">国内のトッププレイヤーの対戦を中心に、グラスランド1対1の実戦858試合を集計しました。項目をタップすると開きます。</p>
-    <div class="gap" data-data></div>
-  </section>
-
-  <section id="d-glossary" class="c-soil" data-toc="用語集（全19語）">
-    <header class="ch"><b>12</b><h2>用語集（全19語）</h2></header>
-    <div class="find"><svg class="ic"><use href="#i-find"/></svg><input id="inline-glossary-search" type="search" placeholder="用語や意味で検索" aria-label="用語を検索" data-find="gl-inline"></div>
-    <dl class="gl" id="gl-inline"></dl>
   </section>
 </div>
 </main>
 </div>
 
+<section class="ask" aria-labelledby="ask-h"><div>
+  <div><h2 id="ask-h">質問・コメント</h2><p>わからないことや、内容の間違いがあれば、DiscordのMvLO Dojoサーバーで気軽に聞いてください。ほかの上手いプレイヤーからも答えがもらえます。</p></div>
+  <a class="btn" href="https://discord.gg/7XuKgPgwdW" target="_blank" rel="noopener">Discordで質問する</a>
+</div></section>
+
 <footer><div>
   <b>Mario vs Luigi Online（MvLO）1対1対戦 攻略：グラスランド編</b>
   <p>対象：ver 2.2.1.0（2026年12月24日時点の情報）<br>作成：Miyama</p>
+  <p><button class="au-entry" data-open="dl-author"><span class="au-ic"></span>この攻略をつくった人</button></p>
   <p>個人が作成した非公式の攻略ガイドです。任天堂および各権利者とは関係ありません。</p>
   <p><a href="https://ymtmyst.github.io/mvlo-guide/en/" hreflang="en" lang="en" data-lang>English version</a></p>
 </div></footer>
@@ -1279,6 +1537,83 @@ footer b{font:400 19px/1.5 var(--display);display:block;margin-bottom:6px;color:
 <dialog id="dl-glossary" aria-labelledby="dl-gl-h"><div class="dl">
   <header><h2 id="dl-gl-h">用語集（全19語）</h2><button class="x" data-close aria-label="閉じる"><svg class="ic"><use href="#i-x"/></svg></button></header>
   <div class="body"><div class="find"><svg class="ic"><use href="#i-find"/></svg><input id="modal-glossary-search" type="search" placeholder="例：3連、無敵、TOD" aria-label="用語を検索" data-find="gl-modal"></div><dl class="gl" id="gl-modal"></dl></div>
+</div></dialog>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-cup" viewBox="0 0 24 24"><path d="M6 2h12v2h4v4c0 3-2 5-4.6 5.3A6 6 0 0 1 13.500 15.800V18H17v4H7v-4h3.500v-2.200A6 6 0 0 1 6.600 13.300C4 13 2 11 2 8V4h4zm0 4H4v2c0 1.500.8 2.700 2 3.100zm12 0v5.100c1.200-.4 2-1.600 2-3.100V6z"/></symbol>
+<symbol id="i-dojo" viewBox="0 0 24 24"><path d="M1 3c7 1.600 15 1.600 22 0v4H1zM4 9h16v3H4zM5 13h3.500v9H5zM15.500 13H19v9h-3.500z"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><path d="M11 1h2v4h7v13H4V5h7zM1 9h2v6H1zM21 9h2v6h-2zM7 20h4v3H7zM13 20h4v3h-4zM7.500 9v4h3V9zM13.500 9v4h3V9z" fill-rule="evenodd"/></symbol>
+<symbol id="i-flip" viewBox="0 0 24 24"><path d="M12 4a8 8 0 0 1 7.500 5.200L22 8v8l-7-3.500 2.600-1.300A6 6 0 0 0 6.600 9L4 7.800A8 8 0 0 1 12 4zM2 8l7 3.500-2.600 1.300A6 6 0 0 0 17.400 15l2.600 1.200A8 8 0 0 1 4.500 14.800L2 16z"/></symbol>
+</defs></svg>
+<dialog id="dl-author" aria-labelledby="dl-au-h"><div class="dl">
+  <header><h2 id="dl-au-h">この攻略をつくった人</h2><div class="au-tab" role="group" aria-label="表示の切り替え"><button data-au-tab="a" aria-pressed="true">カード</button><button data-au-tab="b" aria-pressed="false">時系列</button></div><button class="x" data-close aria-label="閉じる"><svg class="ic"><use href="#i-x"/></svg></button></header>
+  <div class="body">
+    <div class="au-a" data-au="a">
+      <ul class="au-cards">
+        <li class="au-card c-grass"><div class="au-tilt">
+          <div class="au-face front"><p class="au-cap"><span>プレイヤー</span><span>歴15年</span></p>
+            <div class="au-pp"><div class="au-art"><!--art1--><span class="au-ic" role="img" aria-label="Miyamaのアイコン"></span></div>
+              <div class="au-tx mid"><h3 class="au-name">Miyama</h3><p class="say">MvLOが大好きすぎるおじいちゃん</p></div></div>
+            <button class="au-flip"><svg class="ic"><use href="#i-flip"/></svg>裏を見る</button></div>
+          <div class="au-face back"><p class="au-cap"><span>Miyama</span><span>歴15年</span></p>
+            <div class="au-pp"><div class="au-tx">
+              <div class="au-sec"><h4 class="au-tot">合計歴<b>15</b>年</h4>
+              <div><div class="au-years" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <p class="au-key"><span>原作（DS版MvL）10年〜</span><span>MvLO 4年</span></p></div></div>
+              <div class="au-sec"><h4>現在</h4>
+              <ul class="au-now"><li><i><svg class="ic"><use href="#i-cup"/></svg></i><span>国内トッププレイヤーの1人<small>（自称）</small></span></li><li><i><svg class="ic"><use href="#i-dojo"/></svg></i><span>MvLO Dojo 創設・運営</span></li><li><i><svg class="ic"><use href="#i-bot"/></svg></i><span>DotAI（DotMod）共同開発者</span></li></ul></div>
+            </div></div>
+            <button class="au-flip"><svg class="ic"><use href="#i-flip"/></svg>表に戻す</button></div>
+        </div></li>
+        <li class="au-card c-star"><div class="au-tilt">
+          <div class="au-face front"><p class="au-cap"><span>これまでの戦績</span></p>
+            <div class="au-pp au-medals">
+              <div class="gold"><svg class="au-md g" viewBox="0 0 100 118" aria-hidden="true"><path d="M22 0h22l12 34-16 10zM78 0H56L44 34l16 10z" fill="#ad1538"/><path d="M56 0h22L60 44l-10-6z" fill="#c9390f"/><circle cx="50" cy="74" r="42" fill="var(--m2)"/><circle cx="50" cy="74" r="35" fill="var(--m1)"/><path d="M50 39a35 35 0 0 0-35 35h9a26 26 0 0 1 26-26z" fill="#fff" opacity=".55"/><path d="M50 50l7 15.500 17 1.800-12.700 11.400 3.600 16.700L50 87l-14.900 8.400 3.600-16.700L26 67.300l17-1.800z" fill="var(--m3)"/></svg><div><span>ver 1.7<br>Dojo Rate（廃止）</span><b>1位</b></div><em>自己評価：世界最強</em></div>
+              <div class="silver"><svg class="au-md s" viewBox="0 0 100 118" aria-hidden="true"><path d="M22 0h22l12 34-16 10zM78 0H56L44 34l16 10z" fill="#ad1538"/><path d="M56 0h22L60 44l-10-6z" fill="#c9390f"/><circle cx="50" cy="74" r="42" fill="var(--m2)"/><circle cx="50" cy="74" r="35" fill="var(--m1)"/><path d="M50 39a35 35 0 0 0-35 35h9a26 26 0 0 1 26-26z" fill="#fff" opacity=".55"/><path d="M50 50l7 15.500 17 1.800-12.700 11.400 3.600 16.700L50 87l-14.900 8.400 3.600-16.700L26 67.300l17-1.800z" fill="var(--m3)"/></svg><div><span>ver 2.0<br>MvLO Ranked（廃止）</span><b><small>世界</small>8位以内<small>の常連</small></b></div><em>自己評価：国内トップの1人</em></div></div>
+            <button class="au-flip"><svg class="ic"><use href="#i-flip"/></svg>裏を見る</button></div>
+          <div class="au-face back"><p class="au-cap"><span>これまでの戦績</span></p>
+            <div class="au-pp"><div class="au-tx roomy">
+              <h4>でも、順位はあまりあてになりません</h4>
+              <ul class="au-why"><li><b>レートに問題があった</b>接続の問題で、試合を行う前に敗北になることがありました。</li><li><b>海外勢とはラグが大きい</b>pingが最低でも120msを超え、精密なプレイができず、ゲーム性が変わります。</li></ul>
+            </div></div>
+            <button class="au-flip"><svg class="ic"><use href="#i-flip"/></svg>表に戻す</button></div>
+        </div></li>
+        <li class="au-card c-fire"><div class="au-tilt">
+          <div class="au-face front"><p class="au-cap"><span>この攻略をつくったワケ</span></p>
+            <div class="au-pp"><div class="au-art"><!--art3--></div>
+              <div class="au-tx mid"><h3>みんなに<wbr>強くなって<wbr>ほしいから</h3></div></div>
+            <button class="au-flip"><svg class="ic"><use href="#i-flip"/></svg>裏を見る</button></div>
+          <div class="au-face back"><p class="au-cap"><span>この攻略をつくったワケ</span></p>
+            <div class="au-pp"><div class="au-tx roomy"><h4>みんなに強くなってほしいから</h4><p>このゲームは人が少ないから、攻略情報も全然ない。強くなりたい！ と思っても、どうやったら強くなれるかわからない。そういうプレイヤーの助けになりたいと思ったんだ。</p><p class="more">ほかの理由は「時系列」にあります。</p></div></div>
+            <button class="au-flip"><svg class="ic"><use href="#i-flip"/></svg>表に戻す</button></div>
+        </div></li>
+      </ul>
+    </div>
+    <div data-au="b" hidden>
+      <div class="au-stage"><!--art4-->
+        <button style="--i:0" data-b="1"><span>DS版</span><i class="au-q">?</i></button>
+        <button style="--i:1" data-b="2"><span>ver 1.7</span><i class="au-q">?</i></button>
+        <button style="--i:2" data-b="3"><span>ver 2.0</span><i class="au-q">?</i></button>
+        <button style="--i:3" data-b="4"><span>現在</span><i class="au-q">?</i></button>
+        <button style="--i:4" data-b="5"><span>ワケ</span><i class="au-q">?</i></button>
+        <p class="au-era" aria-hidden="true"><span>過去</span><i></i><span>現在</span></p>
+        <svg class="au-go" style="--i:0" viewBox="0 0 40 28" aria-hidden="true"><path d="M3 9h19V2l15 12-15 12v-7H3z" fill="#fff" stroke="#14261c" stroke-width="3" stroke-linejoin="round"/></svg>
+        <svg class="au-go" style="--i:1" viewBox="0 0 40 28" aria-hidden="true"><path d="M3 9h19V2l15 12-15 12v-7H3z" fill="#fff" stroke="#14261c" stroke-width="3" stroke-linejoin="round"/></svg>
+        <svg class="au-go" style="--i:2" viewBox="0 0 40 28" aria-hidden="true"><path d="M3 9h19V2l15 12-15 12v-7H3z" fill="#fff" stroke="#14261c" stroke-width="3" stroke-linejoin="round"/></svg>
+        <svg class="au-go" style="--i:3" viewBox="0 0 40 28" aria-hidden="true"><path d="M3 9h19V2l15 12-15 12v-7H3z" fill="#fff" stroke="#14261c" stroke-width="3" stroke-linejoin="round"/></svg>
+        <div class="au-pop"><svg class="ic" style="color:#ffc91a;stroke:#6b4100;stroke-width:1.4"><use href="#i-star"/></svg></div>
+        <div class="au-hero"><span class="au-ic" role="img" aria-label="Miyamaのアイコン"></span></div>
+        <p class="au-cnt"><svg class="ic"><use href="#i-star"/></svg><span data-cnt>0 / 5</span></p>
+      </div>
+      <div class="au-deck" aria-live="polite">
+        <article class="au-p c-grass" data-p="0"><div class="au-big"><span class="au-ic" role="img" aria-label="Miyamaのアイコン"></span></div><div class="au-bd"><h3 class="au-name">Miyama</h3><p style="font-weight:900;font-size:18px">MvLOが大好きすぎるおじいちゃん</p><p>左から右へ、時間の流れに沿って進みます。はてなブロックを叩くと、カードが出てきます。</p><button class="au-nx" data-nx="1">次へ：DS版<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l9 9-9 9-3-3 6-6-6-6z"/></svg></button></div></article>
+        <article class="au-p c-soil" data-p="1" hidden><div class="au-big"><span>合計歴</span><b>15年</b></div><div class="au-bd"><h3>原作（DS版MvL）からMvLOへ</h3><div><div class="au-years" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="au-key"><span>原作（DS版MvL）10年〜</span><span>MvLO 4年</span></p></div><button class="au-nx" data-nx="2">次へ：ver 1.7<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l9 9-9 9-3-3 6-6-6-6z"/></svg></button></div></article>
+        <article class="au-p c-star" data-p="2" hidden><div class="au-big"><svg class="ic"><use href="#i-cup"/></svg><b>1位</b></div><div class="au-bd"><h3>Dojo Rate（廃止）</h3><p class="au-self2">自己評価<strong>世界最強</strong></p><button class="au-nx" data-nx="3">次へ：ver 2.0<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l9 9-9 9-3-3 6-6-6-6z"/></svg></button></div></article>
+        <article class="au-p c-ice" data-p="3" hidden><div class="au-big"><span>世界</span><b class="sm">8位以内</b><span>の常連</span></div><div class="au-bd"><h3>MvLO Ranked（廃止）</h3><p class="au-self2">自己評価<strong>国内トップの1人</strong></p><p>ただし、順位はあまりあてになりません。</p><div class="cols two"><p><b>レートに問題</b>接続の問題で、試合を行う前に敗北になることがありました。</p><p><b>海外勢とのラグ</b>pingが最低でも120msを超え、精密なプレイができず、ゲーム性が変わります。</p></div><button class="au-nx" data-nx="4">次へ：現在<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l9 9-9 9-3-3 6-6-6-6z"/></svg></button></div></article>
+        <article class="au-p c-grass" data-p="4" hidden><div class="au-big"><span class="au-ic" role="img" aria-label="Miyamaのアイコン"></span></div><div class="au-bd"><h3>現在のMiyama</h3><ul class="au-now"><li><i><svg class="ic"><use href="#i-cup"/></svg></i><span>国内トッププレイヤーの1人<small>（自称）</small></span></li><li><i><svg class="ic"><use href="#i-dojo"/></svg></i><span>MvLO Dojo 創設・運営</span></li><li><i><svg class="ic"><use href="#i-bot"/></svg></i><span>DotAI（DotMod）共同開発者</span></li></ul><button class="au-nx" data-nx="5">次へ：ワケ<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l9 9-9 9-3-3 6-6-6-6z"/></svg></button></div></article>
+        <article class="au-p c-fire" data-p="5" hidden><div class="au-big"><svg class="ic"><use href="#i-fire"/></svg><span>この攻略を<br>つくったワケ</span></div><div class="au-bd"><h3>みんなに強くなってほしいから</h3><div class="cols two"><p><b>みんなに強くなってほしい</b>このゲームは人が少ないから、攻略情報も全然ない。強くなりたい！ と思っても、どうやったら強くなれるかわからない。そういうプレイヤーの助けになりたいと思ったんだ。</p><p><b>AI開発</b>DotAIの改良につまずいていたんだけれど、突然「俺の知識のすべてを与えてみたら、めっちゃ強いAIを作れるんじゃないか？」と思い立ったんだ。このサイトの知識をAIに理解させて、これから改良していくぞ。</p></div></div></article>
+      </div>
+    </div>
+  </div>
 </div></dialog>
 <div id="tip" role="status" hidden></div>
 
@@ -1365,14 +1700,65 @@ const KIT = [
   ["裏","shell","青コウラ","c-shell",76,"十分に候補"],
 ];
 
+/* ---------- 実戦の動画。[見出し, 説明, ファイル名(省略時は名前と同じ)]。動画の本体は clips/名前.mp4 ---------- */
+const CLIPS={"c_2ren": ["実戦の2連", "ファイアを当てたらすぐに跳び、しっかり踏みます。落とした2個も、その場で拾います。"],
+  "c_kgp": ["実戦の確定GP", "ファイアでスタンした相手に、そのままヒップドロップ。"],
+  "c_3ren": ["実戦の3連", "ファイア→踏みつけ→背中側へ回って空中体当たり。"],
+  "c_gp": ["GP単体", "ファイアの起点なしで、直接ヒップドロップを当てます。"],
+  "c_kgp_air": ["確定GP→空中体当たり", "最後に空中で当たり、距離を取ります。"],
+  "c_kgp_ground": ["確定GP→接地体当たり", "最後は接地したまま当たります。自分もスターを落とします。"],
+  "c_bump3": ["体当たり3連", "最後が接地体当たり。自分のスターも落ちますが、まとめて拾います。"],
+  "c_3fail": ["3連の失敗形", "最後の体当たりが、前から当たっています。スターは相手の背中側に出るため、そのまま相手に拾い直されます。"],
+  "c_ham": ["ハンマー起点のコンボ", "ハンマーを当ててから、ファイアと同じようにつなげます。"],
+  "c_icegp": ["凍結→GP", "凍らせた相手に、ヒップドロップを当てます。"],
+  "c_icethrow": ["凍った相手を投げる", "持ち上げて投げ、ぶつけてスターを落とさせます。"],
+  "c_icemob": ["凍らせた敵を投げつける", "投げた氷が当たった相手に、そのまま追撃します。"],
+  "c_icepit": ["凍った相手を持って穴に入る", "持ち上げた相手を穴の壁にぶつけて落とします。自分は壁キックで戻ります。"],
+  "b_air": ["空中体当たり", "小さく跳んで、空中で当てます。当てた側は、スターを落としません。"],
+  "b_ground": ["接地体当たり", "地上を走ったまま当てます。当てた側も、スターを1個落とします。"],
+  "b_pit": ["穴の近くでGP", "ファイア→GPで、そのまま穴に落とします。"],
+  "d_death": ["デスファイアの例", "ファイアが1発当たっただけで、穴に落ちます。"],
+  "d_dropA": ["基本：相手と反対側に落とす", "スターが背中側（相手と反対側）に出るので、安全に拾えます。"],
+  "d_dropB": ["応用：相手側に落として攻める", "当たる直前に背中を向け、スターをわざと相手側に出します。直後の無敵で攻め返し、相手を穴に落とします。"],
+  "d_block": ["実戦の例", "下から3回続けて叩き、最後は体当たりで穴に落とします。上に乗った側は、最後まで反撃できません。"],
+  "d_chase": ["左右へ直線的に逃げる", "ちびマリオのまま、ファイアに追われながら逃げ続けます。途中で出たビッグスターも、先に取ります。"],
+  "d_starbody": ["スターマンの体に当たってしのぐ", "逃げていた側が急に向きを変え、スターマンに自分から突っ込みます。失うのは1個だけで、直後の無敵で逃げます。"],
+  "i_muteki": ["アイテム無敵で弾をすり抜ける", "プロペラに切り替えた直後の無敵でファイアの中を抜け、攻撃を通します。"],
+  "i_propraid": ["空からの奇襲", "上空でプロペラからファイアに切り替え、上から襲います。"],
+  "i_propescape": ["スターマンから空へ逃げる", "プロペラで上へ逃げ続け、スターマンの時間をしのぎます。"],
+  "i_icehold": ["凍らせて持ち、ファイアに切り替える", "近くの敵を凍らせて持ち上げ、ストックのファイアに切り替えて構えます。"],
+  "i_iceride": ["氷に乗る移動", "凍らせた敵を投げ、その上に乗って跳び、高速で移動します。"],
+  "i_hamup": ["高台の相手をハンマーで狙う", "低い位置から上に投げたハンマーが、高台の上の相手に当たります。"],
+  "i_hamswitch": ["ファイアからハンマーに切り替える", "高台に近づきながら切り替え、攻撃を通します。"],
+  "i_shellhop": ["殻にこもって跳び続ける", "しゃがんだまま跳び続け、相手の攻撃を通しません。"],
+  "i_startech": ["スターマンの追いかけ方", "加速の途中からしゃがみジャンプを挟み、最高速を保ちます。まっすぐ逃げる相手との差が縮まり、追いつきます。左下の入力表示も参考にしてください。"],
+  "i_starrush": ["ファイア→突進", "ファイアで転ばせてから、体当たりします。2発目もダメージになり、相手はスターとファイアの両方を失います。"],
+  "i_mega": ["メガキノコで当てる", "まっすぐ逃げる相手を、後ろから追いかけます。相手は残しておいたパイプに引っかかり、そこに体が当たります。"],
+  "h_left": ["左端で待ち、降りずに取る", "左端で静止して待ちます。下にスターが出た瞬間に取り、高台に戻ります。"],
+  "h_descend": ["ファイアを置いてから取りに降りる", "前半はやる側です。高台からファイアを投げておき、スターを取って、すぐ高台に戻ります。後半はやられる側です。画面の外から来たファイアに当たり、そのまま穴に落ちます。"],
+  "h_stay": ["降りずにレンガを壊す", "真下にスターが出たら、GPでレンガを1つ壊して取ります。壁キックで、すぐに上へ戻ります。"],
+  "h_hole": ["事前に開けた穴から取る", "先に開けておいた穴から、真下に出たスターをすぐに取ります。"],
+  "h_wallfire": ["壁キックファイア", "壁キックをしながらファイアを当て、同じ動きの中でスターも回収します。"],
+  "h_propsteal": ["プロペラで高台に乗り込む", "右のパイプを踏んで跳び、高台の相手より、さらに上空でファイアに切り替えます。確定GPまで決めて、相手を穴に落とします。"],
+  "h_tas": ["TASジャンプ", "投げた甲羅を踏んで高く跳び、高台の相手を上から攻めます。"],
+  "h_iceraid": ["氷TASジャンプ", "凍らせた敵を投げ、それを踏んで高く跳びます。高台にいる相手を凍らせ、GPを決めて穴に落とします。"],
+  "h_stairs": ["レンガを崩して階段に立つ", "高台の右端のレンガが壊れている場面です。階段の左端で待ち、相手も高台で動きません。スターが右寄りに出たので、階段側が先に取ります。"],
+  "h_crouch": ["2段目でしゃがんで待つ", "相手はファイアを持って、高台で待っています。2段目でしゃがんで待ち、真上にスターが出たら取って、すぐに逃げます。"],
+  "f_six": ["1回の攻撃で6個", "ファイア→GP→体当たり、さらに穴へ落下。一気に6個を落とします。"],
+  "f_coin": ["コイン8枚でアイテムを出す", "ちびマリオから、約4秒半でコインを8枚集め、ファイアフラワーを出します。"],
+  "f_open": ["先にキノコを出しておく", "キノコを出す→スターを取る→もう一度叩いてファイアフラワー。"],
+  "i_shellhit": ["踏みに来た相手を吹き飛ばす", "殻の側（この動画では黒い甲羅）は、その場で跳び続けているだけです。踏みに来た相手のほうが吹き飛ばされます。"],
+  "tod": ["TOD：取りにくいスターを残す", "14対6の場面です。スターは右の穴の真上に残っています（上の地図の★）。取りに行くと狙われるので、どちらも取りに行かず、にらみ合います。"],
+  "rtod": ["逆TOD：スターを残してアイテムを狙う", "3対14の不利側です。目の前のスターをすぐには取らず、コインを8枚そろえてスターマンを出します。その後で、スターを取って攻めに出ます。"]};
+const clipBox=k=>CLIPS[k]?`<div class="clips one"><figure class="clip" data-clip="${k}"></figure></div>`:"";
 const COMBOS = [
-  {name:"2連",lv:"簡単",c:"c-grass",when:"少し遠くても届く",steps:[["fire","ファイア"],["stomp","踏みつけ"]],
+  {name:"2連",clip:"c_2ren",lv:"簡単",c:"c-grass",when:"少し遠くても届く",steps:[["fire","ファイア"],["stomp","踏みつけ"]],
    simple:"落とすスターが2倍になり、その約9割を拾える。誰でもできる必須技。",
    detail:"落とすスターが2倍になり、その約9割を拾えます。3連が決まらない場面でも安定します。誰でもできます。"},
-  {name:"確定GP",lv:"中",c:"c-star",when:"相手が近く、自分に勢いがあるとき",steps:[["fire","ファイア"],["gp","ヒップドロップ（GP）"]],
+  {name:"確定GP",clip:"c_kgp",lv:"中",c:"c-star",when:"相手が近く、自分に勢いがあるとき",steps:[["fire","ファイア"],["gp","ヒップドロップ（GP）"]],
    simple:"近くて勢いがあると、GPが確定で決まる瞬間がある。反撃もほとんど受けない。",
    detail:"スタンした相手との位置関係と速度次第で、GPが確定する瞬間があります。反撃もほとんど受けません。できる人が多い技です。"},
-  {name:"3連",lv:"高難度",c:"c-danger",when:"相手が近く、自分が止まり気味のとき",steps:[["fire","ファイア"],["stomp","踏みつけ"],["back","空中体当たり（後ろ）"]],
+  {name:"3連",clip:"c_3ren",lv:"高難度",c:"c-danger",when:"相手が近く、自分が止まり気味のとき",steps:[["fire","ファイア"],["stomp","踏みつけ"],["back","空中体当たり（後ろ）"]],
    simple:"2連の発展形。うまくいけばスター3つを全回収でき、距離も取れる。最初は狙わず2連を完璧にしてから。",
    detail:"2連の発展形です。約3回に2回はスター3つを全て回収でき、距離も取れます。練習が必須です。"},
 ];
@@ -1465,21 +1851,9 @@ const PANEL={
   back:()=>stage(180,124,100,shade(62,100)+shade(130,100,14)+koma(62,80,"相",-1)+koma(130,62,"自",-1)+burst(93,72,15)+arrow("M168 34C160 28 150 26 142 30",134,35,150)+star(92,28,11),"相手の背中側に回り込み、空中から体当たりする"),
   air:()=>stage(320,130,104,shade(110,104,14)+shade(196,104)+koma(196,84,"相",-1)+koma(110,58,"自",1)+burst(154,72,19)+arrow("M42 66C52 48 62 42 74 44",82,47,18)+star(262,54,13)+text(262,30,"相手だけ落とす",13),"空中体当たり。スターを落とすのは相手だけ"),
   ground:()=>stage(320,130,104,shade(116,104)+shade(204,104)+koma(116,84,"自",1)+koma(204,84,"相",-1)+burst(160,80,19)+star(256,42,13)+star(64,42,13)+text(160,30,"両方が落とす",13),"接地体当たり。自分も相手もスターを落とす"),
-  bump1:()=>stage(180,150,122,blocks(66,52,[0,1,0])+shade(110,122)+koma(110,103,"相",-1,15)+burst(103,78,9)+arrow("M146 108V88",146,78,-90)+koma(90,30,"自",1,15)+star(140,26,11),"はてなブロックの上にいる自分が、真下からブロックを叩かれて、スターを1個落とす"),
-  bump2:()=>stage(180,150,122,blocks(66,52,[0,2,0])+shade(86,122)+koma(86,103,"相",-1,15)+burst(79,78,9)+arrow("M122 108V88",122,78,-90)+koma(66,30,"自",1,15)+star(124,34,11)+star(148,20,11),"よろけが終わったところで、隣のレンガも叩かれて、またスターを落とす"),
-  bump3:()=>stage(180,150,122,`<rect x="22" y="121" width="52" height="30" fill="#1f1109"/><rect x="22" y="121" width="52" height="9" fill="#3a2212"/>`+blocks(112,52,[3,2,0])+shade(132,122)+koma(132,103,"相",-1,15)+arrow("M104 46C76 42 52 52 48 74",48,84,92)+koma(48,118,"自",1,14)+star(88,22,11)+star(112,30,11)+star(62,30,11),"ノックバックで運ばれ、穴に落とされる"),
-  death:()=>{
-    const lane=(y,head,Z,fast)=>{
-      const w=(x,t,s)=>text(x,y+56,t,s,{f:"#fff"});
-      let g="";for(let i=0;i<(fast?4:1);i++)g+=`<path d="M${132+i*13} ${y+7}l9 8-9 8" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`;
-      return text(2,y+21,head,17,{f:"var(--ink)",a:"start"})+g
-        +`<rect y="${y+32}" width="${Z}" height="84" fill="#ad1538"/><rect x="${Z}" y="${y+32}" width="${360-Z}" height="84" fill="#17753f"/><path d="M${Z} ${y+32}v84" stroke="#fff" stroke-width="3" stroke-dasharray="7 6"/><rect y="${y+116}" width="360" height="9" fill="var(--turf)"/>`
-        +(fast?w(Z/2,"デスファイア",19)+text((Z+360)/2,y+52,"被害は",13.5,{f:"#fff"})+text((Z+360)/2,y+69,"小さめ",13.5,{f:"#fff"}):w(Z/2,"デスファイア",17)+w((Z+360)/2,"被害は小さめ",19))
-        +(fast?`<path d="M4 ${y+88}h11M1 ${y+98}h13" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`:"")
-        +koma(36,y+94,"相",1,15)+flame(fast?96:94,y+96,28,90)+koma(210,y+94,"自",-1,15);
-    };
-    return `<svg viewBox="0 0 360 324" role="img" aria-label="同じ距離でも、速度が速いとデスファイアになり、遅いと被害は小さめで済む。近いほどデスファイアになりやすい">${lane(0,"速度が速いとき",272,true)}${lane(150,"速度が遅いとき",132,false)}<path d="M210 112V178" stroke="var(--ink)" stroke-width="3" stroke-dasharray="3 5"/>${text(222,146,"同じ距離でも変わる",14,{f:"var(--ink)",a:"start"})}<path d="M8 293H352M18 285L7 293l11 8M342 285l11 8-11 8" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>${text(4,319,"近い",16,{f:"var(--ink)",a:"start"})}${text(180,319,"相手との距離",16,{f:"var(--ink)"})}${text(356,319,"遠い",16,{f:"var(--ink)",a:"end"})}</svg>`;
-  },
+  bump1:()=>stage(180,150,122,blocks(66,52,[0,1,0])+shade(110,122)+koma(110,103,"自",-1,15)+burst(103,78,9)+arrow("M146 108V88",146,78,-90)+koma(90,30,"相",1,15)+star(140,26,11),"はてなブロックの上にいる相手を、真下からブロックを叩いて攻撃し、スターを1個落とさせる"),
+  bump2:()=>stage(180,150,122,blocks(66,52,[0,2,0])+shade(86,122)+koma(86,103,"自",-1,15)+burst(79,78,9)+arrow("M122 108V88",122,78,-90)+koma(66,30,"相",1,15)+star(124,34,11)+star(148,20,11),"よろけが終わったところで、隣のレンガも叩き、またスターを落とさせる"),
+  bump3:()=>stage(180,150,122,`<rect x="22" y="121" width="52" height="30" fill="#1f1109"/><rect x="22" y="121" width="52" height="9" fill="#3a2212"/>`+blocks(112,52,[3,2,0])+shade(132,122)+koma(132,103,"自",-1,15)+arrow("M104 46C76 42 52 52 48 74",48,84,92)+koma(48,118,"相",1,14)+star(88,22,11)+star(112,30,11)+star(62,30,11),"相手がノックバックで運ばれ、穴に落ちる"),
   dropA:()=>stage(360,150,122,shade(170,122)+shade(300,122)+koma(300,102,"相",-1)+flame(236,102,34)+koma(170,102,"自",1)+arrow("M146 76C124 48 98 46 78 60",70,68,138)+star(48,84,16)+text(62,38,"背中側に出る",13)+text(236,38,"相手の方を向いて当たる",13),"相手の方を向いて当たると、スターは相手と反対側に落ちる"),
   dropB:()=>stage(360,150,122,shade(110,122)+shade(316,122)+koma(316,102,"相",-1)+flame(252,102,34)+koma(110,102,"自",-1)+arrow("M132 78C148 54 164 50 178 60",186,68,48)+star(202,86,16)+text(92,38,"背中を向けて当たる",13)+text(252,38,"相手側に出る",13),"相手に背中を向けて当たると、スターは相手側に落ちる"),
   chase:()=>stage(360,150,122,`<rect x="72" y="0" width="120" height="122" fill="#14261c" opacity=".24"/>`+shade(40,122)+shade(212,122)+koma(40,102,"相",1)+koma(212,102,"自",1)+`<path d="M82 112h100" stroke="#fff" stroke-width="4" stroke-dasharray="10 9" stroke-linecap="round"/>`+text(132,40,"通った場所は",13)+text(132,58,"スターが出にくい",13)+star(316,84,16)+arrow("M248 88h20",280,88,0)+text(296,40,"前のスターは",13)+text(296,58,"そのまま取れる",13),"追う側の前にはスターが出にくく、逃げる側は前方のスターをそのまま取れる"),
@@ -1617,22 +1991,21 @@ const DATA=[
    ===================================================================== */
 drawVista();
 $$("[data-fig]").forEach(e=>e.innerHTML=FIG[e.dataset.fig]());
-$$("[data-combos]").forEach(e=>e.innerHTML=COMBOS.map(c=>`<div class="combo"><header><h4>${c.name}</h4><span class="lv ${c.c}">難易度：${c.lv}</span><p class="when">${c.when}</p></header><div><div class="strip">${c.steps.map(([k,t])=>`<figure>${PANEL[k]()}<figcaption>${t}</figcaption></figure>`).join("")}</div><p>${c[e.dataset.combos]}</p></div></div>`).join(""));
+$$("[data-combos]").forEach(e=>e.innerHTML=COMBOS.map(c=>`<div class="combo"><header><h4>${c.name}</h4><span class="lv ${c.c}">難易度：${c.lv}</span><p class="when">${c.when}</p></header><div><div class="strip">${c.steps.map(([k,t])=>`<figure>${PANEL[k]()}<figcaption>${t}</figcaption></figure>`).join("")}</div><p>${c[e.dataset.combos]}</p>${clipBox(c.clip)}</div></div>`).join(""));
 $$("[data-bumps]").forEach(e=>e.innerHTML=[
   ["air","空中体当たり<small>地面から離れている</small>","自分は<strong>スターを落とさない</strong>。コンボの締めや、安全に距離を取る用途に使う。"],
   ["ground","接地体当たり<small>接地している</small>","弱ノックバックを受け、自分も<strong>スターを落とす</strong>。その代わり、自分もダメージを受けるので<strong>無敵時間を獲得できる</strong>。"],
 ].map(([k,h,t])=>`<div class="sheet fig"><h4>${h}</h4>${PANEL[k]()}<p class="gap">${t}</p></div>`).join(""));
 
-$("[data-bump]").innerHTML=[["bump1","真下から叩かれる"],["bump2","よろけが終わると、また叩かれる"],["bump3","穴に落とされる"]].map(([k,t])=>`<figure>${PANEL[k]()}<figcaption>${t}</figcaption></figure>`).join("");
+/* デスファイアの表。続けて攻撃された割合が高いほど濃い赤にする */
+{ const ch=(n,f)=>`<svg viewBox="0 0 ${n*11+3} 16" style="width:${n*11+3}px" aria-hidden="true">${[...Array(n)].map((_,i)=>`<path d="${f<0?`M${i*11+9} 2l-7 6 7 6`:`M${i*11+3} 2l7 6-7 6`}" fill="none" stroke="currentColor" stroke-width="3"/>`).join("")}</svg>`;
+  $("[data-danger]").innerHTML=`<table class="dg"><caption>ファイアが当たったあと、続けて攻撃された割合</caption><thead><tr><th scope="col">相手との距離</th><th scope="col">${ch(1,-1)}離れていく</th><th scope="col">${ch(1,1)}ゆっくり<br>近づく</th><th scope="col">${ch(3,1)}速く<br>近づく</th></tr></thead><tbody>${DEATH.map(([t,...v])=>`<tr><th scope="row">${t}</th>${v.map(n=>`<td class="${n>=25?"hi":n>=10?"mid":""}" style="--a:${n>=25?Math.round(45+n/47*55):Math.round(10+n*2)}%">${n}<small>%</small></td>`).join("")}</tr>`).join("")}</tbody></table><p class="dg-k"><i></i>白い枠は、4回に1回以上つながる特に危険な範囲</p>`; }
+
+$("[data-bump]").innerHTML=[["bump1","真下から叩く"],["bump2","よろけが終わったら、また叩く"],["bump3","穴に落とす"]].map(([k,t])=>`<figure>${PANEL[k]()}<figcaption>${t}</figcaption></figure>`).join("");
 
 $("[data-bars]").innerHTML=`<ul class="bars">${[["ファイア単発","f"],["2連","fs"],["3連","fsk"],["確定GP","fggg"],["確定GP→体当たり","fgggk"],["さらに穴へ落下","fgggkd"]].map(([n,p])=>`<li><em>${n}</em><span>${[...p].map(c=>`<i class="${c}"></i>`).join("")}</span><b>${p.length}個</b></li>`).join("")}</ul>
 <p class="keys"><span><i style="background:var(--s-fire)"></i>ファイア 1</span><span><i style="background:var(--s-star)"></i>踏みつけ 1</span><span><i style="background:var(--s-ice)"></i>体当たり 1</span><span><i style="background:var(--s-grass)"></i>GP 3</span><span><i style="background:var(--ink)"></i>穴に落下 1</span></p>
 <p class="note">相手が落とす数の合計です。実際に回収できる数は状況によって変わります。</p>`;
-
-{ const s=n=>`<span>${`<svg class="ic"><use href="#i-star"/></svg>`.repeat(n)}</span>`, sc=(m,o)=>`<div class="score"><span>自分<b>${m}</b></span><span>相手<b>${o}</b></span></div>`;
-  $("[data-flip]").innerHTML=`<div class="flip"><div><p>1. 大差でリード</p>${sc(10,0)}</div>
-    <div><p>2. 1回の攻撃で6個落とす</p><ul class="loss">${[["ファイア",1],["GP",3],["体当たり",1],["穴に落下",1]].map(([n,k])=>`<li>${n}${s(k)}</li>`).join("")}</ul></div>
-    <div><p>3. 全て拾われて逆転</p>${sc(4,6)}</div></div>`; }
 
 $$("[data-kit]").forEach(e=>e.innerHTML=["表","裏"].map(side=>`<div><p>${side==="表"?"表":"裏（大きいほど有力）"}</p><div class="bk">${KIT.filter(k=>k[0]===side).map(([,ic,n,cl,z,t])=>`<div class="slot ${cl}"><span style="--z:${z}"><svg class="ic"><use href="#i-${ic}"/></svg></span>${n}<small>${t}</small></div>`).join("")}</div></div>`).join(""));
 
@@ -1680,18 +2053,26 @@ $$("[data-find]").forEach(i=>{drawGlossary(i.dataset.find);i.addEventListener("i
 /* ---------- 優先度ロードマップ ---------- */
 {
   const RANK={"最重要":"S","重要":"A","次の段階":"B","発展":"C"}, TIER={"最重要":"c-star","重要":"c-fire","次の段階":"c-ice","発展":"c-plain"}, LV={"易":"c-grass","中":"c-star","難":"c-danger"}, EF={"大":3,"中":2,"小":1};
-  const KEY="mvlo-gl-roadmap"; let done=new Set(), cur="すべて";
+  const KEY="mvlo-gl-roadmap"; let done=new Set();
   try{done=new Set(JSON.parse(localStorage.getItem(KEY)||"[]").map(k=>k.replace("（仮称）","").replace("通常体当たり","接地体当たり").replace("コンボを習得する（まずは2連）","2連を完璧にする")))}catch{}
   const count=t=>PRIORITY.filter(p=>p[0]===t).length;
-  $("#tiers").innerHTML=Object.keys(TIER).map(t=>`<div class="tier ${TIER[t]}" data-tier="${t}"><p><i data-r="${RANK[t]}"></i><b>${t}</b>${count(t)}項目</p><ul>${PRIORITY.map((p,i)=>p[0]!==t?"":`<li><input type="checkbox" id="pr-${i}" data-i="${i}"${done.has(p[1])?" checked":""}><div><label for="pr-${i}">${p[1]}</label><small>${p[4]}（<a href="#${p[5]}">${[...$$("#view-detail section")].findIndex(s=>s.id===p[5])+1}章</a>）</small></div><dl class="ms"><div><dt>効果</dt><dd class="ef e${EF[p[3]]}">${p[3]}<i></i><i></i><i></i></dd></div><div><dt>難易度</dt><dd class="lv ${LV[p[2]]||"c-plain"}">${p[2]}</dd></div></dl></li>`).join("")}</ul></div>`).join("");
-  const flt=$("#flt"); flt.innerHTML=[["すべて","c-plain",PRIORITY.length],...Object.keys(TIER).map(t=>[t,TIER[t],count(t)])].map(([t,c,n])=>`<button type="button" class="${c}" data-f="${t}">${t}（${n}）</button>`).join("");
+  $("#tiers").innerHTML=Object.keys(TIER).map(t=>`<div class="tier ${TIER[t]}" data-tier="${t}"><p><i data-r="${RANK[t]}"></i><b>${t}</b><span data-n>${count(t)}項目</span></p><ul>${PRIORITY.map((p,i)=>p[0]!==t?"":`<li><input type="checkbox" id="pr-${i}" data-i="${i}"${done.has(p[1])?" checked":""}><div><label for="pr-${i}">${p[1]}</label><small>${p[4]}（<a href="#${p[5]}">${[...$$("#view-detail section")].findIndex(s=>s.id===p[5])+1}章</a>）</small></div><dl class="ms"><div><dt>効果</dt><dd class="ef e${EF[p[3]]}">${p[3]}<i></i><i></i><i></i></dd></div><div><dt>難易度</dt><dd class="lv ${LV[p[2]]||"c-plain"}">${p[2]}</dd></div></dl></li>`).join("")}</ul></div>`).join("");
+  /* 絞り込み。同じ段の中は「どれか」、段どうしは「両方」。何も選んでいない段は、すべてを対象にする */
+  const flt=$("#flt"), F={pri:new Set(),ef:new Set(),lv:new Set()};
+  flt.innerHTML=[["pri","重要度",Object.keys(TIER).map(t=>[t,TIER[t],RANK[t]+" "+t])],["ef","効果",[["大","c-fire","大"],["中","c-star","中"],["小","c-plain","小"]]],["lv","難易度",[["易","c-grass","易"],["中","c-star","中"],["難","c-danger","難"]]]]
+    .map(([k,h,o])=>`<div role="group" aria-label="${h}で絞り込み"><b>${h}</b><p class="flt">${o.map(([v,cl,n])=>`<button type="button" class="${cl}" data-k="${k}" data-f="${v}">${n}</button>`).join("")}</p></div>`).join("")+`<p class="hits"><span aria-live="polite"></span><button type="button" data-clear>絞り込みを解除</button></p>`;
+  const hit=p=>(!F.pri.size||F.pri.has(p[0]))&&(!F.ef.size||F.ef.has(p[3]))&&(!F.lv.size||p[2]==="易〜難"||F.lv.has(p[2]));
   const draw=()=>{
-    $$("button",flt).forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===cur));
-    $$(".tier").forEach(e=>e.hidden=cur!=="すべて"&&e.dataset.tier!==cur);
+    $$("[data-k]",flt).forEach(b=>b.setAttribute("aria-pressed",F[b.dataset.k].has(b.dataset.f)));
+    $$(".tier").forEach(e=>{let n=0; $$("li",e).forEach(l=>{const ok=hit(PRIORITY[$("input",l).dataset.i]); l.hidden=!ok; n+=ok}); e.hidden=!n; $("[data-n]",e).textContent=n+"項目"});
+    const all=PRIORITY.filter(hit).length, on=Object.values(F).some(x=>x.size);
+    $(".hits span",flt).textContent=!on?`全${all}項目を表示しています。`:all?`${all}項目が当てはまります。`:"当てはまる項目がありません。条件を減らしてください。"; $("[data-clear]",flt).hidden=!on;
     const n=PRIORITY.filter(p=>done.has(p[1])).length;
     $("#prog-bar").style.width=n/PRIORITY.length*100+"%"; $("#prog-num").textContent=`${n} / ${PRIORITY.length}`;
   };
-  flt.addEventListener("click",e=>{const b=e.target.closest("button"); if(b){cur=b.dataset.f;draw()}});
+  flt.addEventListener("click",e=>{const b=e.target.closest("button"); if(!b) return;
+    if("clear" in b.dataset){ Object.values(F).forEach(x=>x.clear()); $("[data-k]",flt).focus({preventScroll:true}) } else { const x=F[b.dataset.k], v=b.dataset.f; x.has(v)?x.delete(v):x.add(v) }
+    draw()});
   $("#tiers").addEventListener("change",e=>{const k=PRIORITY[e.target.dataset.i][1]; e.target.checked?done.add(k):done.delete(k); try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch{} draw()});
   draw();
 }
@@ -1749,14 +2130,14 @@ $$("[data-find]").forEach(i=>{drawGlossary(i.dataset.find);i.addEventListener("i
 /* =====================================================================
    目次・表示切替・ダイアログ
    ===================================================================== */
+const NAMES={simple:"簡易版",detail:"詳細版",train:"練習メニュー"}, other=()=>mode==="detail"?"simple":"detail";
 let mode="simple", secs=[];
 const reduce=matchMedia("(prefers-reduced-motion:reduce)");
 function setMode(m,target){
   mode=m;
-  for(const k of ["simple","detail"]){ $("#view-"+k).hidden=k!==m; $("#tab-"+k).setAttribute("aria-selected",k===m); $("#tab-"+k).tabIndex=k===m?0:-1 }
-  const name=m==="simple"?"簡易版":"詳細版", other=m==="simple"?"詳細版":"簡易版";
-  $$("[data-mode-name]").forEach(e=>e.textContent=name);
-  $$("[data-toggle]").forEach(e=>e.textContent=other+"に切り替える");
+  for(const k in NAMES){ $("#view-"+k).hidden=k!==m; $("#tab-"+k).setAttribute("aria-selected",k===m); $("#tab-"+k).tabIndex=k===m?0:-1 }
+  $$("[data-mode-name]").forEach(e=>e.textContent=NAMES[m]);
+  $$("[data-toggle]").forEach(e=>e.textContent=NAMES[other()]+"に切り替える");
   secs=$$(`#view-${m} section[id]`);
   $$("nav.toc").forEach(n=>n.innerHTML=secs.map((s,i)=>`<a href="#${s.id}" class="${s.className}"><b>${i+1}</b><span>${s.dataset.toc}</span></a>`).join(""));
   spy();
@@ -1776,7 +2157,7 @@ document.addEventListener("click",e=>{
   if(!b) return;
   if(b.dataset.tl){ e.preventDefault(); openData(b.dataset.tl) }
   else if(b.dataset.mode) go(b.dataset.mode);
-  else if("toggle" in b.dataset) go(mode==="simple"?"detail":"simple");
+  else if("toggle" in b.dataset) go(other());
   else if(b.dataset.open){ const d=$("#"+b.dataset.open); d.showModal(); const i=$("input",d); if(i&&matchMedia("(hover:hover)").matches) i.focus() }
   else closeAll();
 });
@@ -1789,16 +2170,76 @@ function openData(id){
 }
 /* 検索欄の Esc は入力の消去に使われるので、ここで確実に閉じる */
 $$("dialog").forEach(d=>d.addEventListener("keydown",e=>{ if(e.key==="Escape"){e.preventDefault();d.close()} }));
-$(".mode").addEventListener("keydown",e=>{ if(e.key==="ArrowLeft"||e.key==="ArrowRight"){ go(mode==="simple"?"detail":"simple"); $("#tab-"+mode).focus() } });
+$(".mode").addEventListener("keydown",e=>{ const K=Object.keys(NAMES), d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?2:0; if(d){ go(K[(K.indexOf(mode)+d)%3]); $("#tab-"+mode).focus() } });
 
-function route(){
+function route(e){
   const id=decodeURIComponent(location.hash.slice(1));
-  if(id==="simple"||id==="detail"){ if(id!==mode) setMode(id); return }
-  const v=id&&document.getElementById(id)?.closest("#view-simple,#view-detail"); if(!v) return;
+  if(id in NAMES){ if(id!==mode){ setMode(id); if(e) $("#read").scrollIntoView({behavior:"instant"}) } return }
+  if(id==="d-data"||id==="d-glossary") return $("#dl-"+id.slice(2)).showModal(); /* 前の版のリンクから来た人向け */
+  const v=id&&document.getElementById(id)?.closest("[id^=view-]"); if(!v) return;
   const m=v.id.slice(5); if(m!==mode) setMode(m,id);
+}
+
+/* 動画: 枠を作り、画面に入ったら読み込んで再生、出たら止める。タップで停止、「スロー」で半分の速さ */
+{ const still=matchMedia("(prefers-reduced-motion:reduce)").matches, B="clips/";
+  $$("[data-clip]").forEach(f=>{ const k=f.dataset.clip,[h,t,n=k]=CLIPS[k];
+    f.innerHTML=`<div class="v"><video muted loop playsinline preload="none" width="768" height="432" aria-label="${h}"></video><button class="hit" type="button" aria-label="再生・停止"></button></div><figcaption><button class="slow" type="button" aria-pressed="false">スロー</button><b>${h}</b>${t}</figcaption>`;
+    const v=$("video",f), s=$(".slow",f); v.muted=true; f.classList.add("paused");
+    v.addEventListener("play",()=>f.classList.remove("paused")); v.addEventListener("pause",()=>f.classList.add("paused"));
+    v.addEventListener("canplay",()=>{ if(f.vis&&!f.hold&&!still&&v.paused) f.on() });
+    f.on=()=>{ if(!v.src) v.src=B+n+".mp4"; v.play().catch(()=>{}) };
+    $(".hit",f).addEventListener("click",()=>{ f.hold=!v.paused; v.paused?f.on():v.pause() });
+    s.addEventListener("click",()=>{ const z=v.playbackRate===1; v.defaultPlaybackRate=v.playbackRate=z?.5:1; s.setAttribute("aria-pressed",z); f.hold=false; f.on() });
+  });
+  const near=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ $("video",e.target).poster=B+e.target.dataset.clip+".jpg"; near.unobserve(e.target) } }),{rootMargin:"600px"});
+  const seen=new IntersectionObserver(es=>es.forEach(e=>{ const f=e.target; f.vis=e.intersectionRatio>=.5; if(f.vis){ if(!still&&!f.hold) f.on() } else $("video",f).pause() }),{threshold:.5});
+  $$("[data-clip]").forEach(f=>{ near.observe(f); seen.observe(f) });
 }
 setMode("simple"); route();
 addEventListener("hashchange",route);
+/* ---------- この攻略をつくった人 ---------- */
+{
+const D=$("#dl-author"), calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const put=(sel,svg)=>{const e=$(sel,D); if(e) e.insertAdjacentHTML("afterbegin",svg)};
+const cloud=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="var(--cloud)" opacity=".85"><rect x="0" y="12" width="60" height="12"/><rect x="10" y="4" width="36" height="10"/><rect x="20" y="-3" width="18" height="8"/></g>`;
+const cards=$$(".au-card",D);
+if(cards.length){
+  const art=$$(".au-art",D);
+  const tree=(x,g,s=1)=>`<g transform="translate(${x} ${g}) scale(${s})"><rect x="-4" y="-22" width="8" height="24" fill="var(--dirt-d)"/><circle cy="-36" r="19" fill="var(--hill-3)"/><circle cx="-6" cy="-42" r="8" fill="var(--hill-2)"/></g>`;
+  art[0].insertAdjacentHTML("afterbegin",stage(260,232,204,cloud(6,26,.8)+cloud(204,50,.75)+tree(30,204,1.1)+tree(232,204,.9)+blocks(86,158,[0,1,1,0])+star(34,96,16)+star(228,104,16)+shade(130,204,46),"草原のブロックの上に立つ筆者"));
+  const step=(x,h)=>`<rect x="${x}" y="${204-h}" width="56" height="${h}" fill="var(--stone-d)"/><rect x="${x+2}" y="${206-h}" width="52" height="${h-2}" fill="var(--stone)"/>`;
+  const man=(x,y,t,c)=>`<g transform="translate(${x} ${y})"><circle r="19" fill="${c}" stroke="#fff" stroke-width="2.600"/><text y="7" font-size="19" text-anchor="middle" font-weight="900" font-family="var(--body)" fill="#fff">${t}</text></g>`;
+  art[art.length-1].insertAdjacentHTML("afterbegin",stage(260,232,204,cloud(12,30,.9)+cloud(84,74,.6)+step(58,34)+step(114,74)+step(170,114)+man(32,184,"初","#5c3b22")+man(86,150,"中","#0a719f")+man(142,110,"上","#17753f")+star(198,54,32),"階段を上って、スターに近づいていくプレイヤーたち"));
+  const face=c=>{const on=c.classList.contains("on"); $(".front",c).inert=on; $(".back",c).inert=!on};
+  cards.forEach(c=>{ face(c);
+    c.addEventListener("click",e=>{ if(getSelection().toString()) return;
+      const key=e.detail===0; c.classList.toggle("on"); face(c); if(key) $(c.classList.contains("on")?".back .au-flip":".front .au-flip",c).focus() });
+    if(!calm&&matchMedia("(hover:hover)").matches){
+      c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+        c.classList.add("hot"); c.style.setProperty("--ry",x*14+"deg"); c.style.setProperty("--rx",-y*10+"deg"); c.style.setProperty("--gx",50+x*110+"%")});
+      c.addEventListener("pointerleave",()=>{c.classList.remove("hot"); ["--rx","--ry"].forEach(p=>c.style.removeProperty(p))});
+      c.addEventListener("click",()=>c.classList.remove("hot"));
+    }
+  });
+}
+$$("[data-au-tab]",D).forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.auTab;
+  $$("[data-au]",D).forEach(e=>e.hidden=e.dataset.au!==k); $$("[data-au-tab]",D).forEach(x=>x.setAttribute("aria-pressed",x===b)); $(".body",D).scrollTop=0}));
+const S=$(".au-stage",D);
+if(S){
+  S.insertAdjacentHTML("afterbegin",stage(960,286,240,cloud(60,30,1.2)+cloud(500,18,1)+cloud(760,44,1.3)+[[190,1.5],[232,1],[400,1.2],[578,1.6],[766,1.1],[800,1.5]].map(([x,s])=>`<g transform="translate(${x} 240) scale(${s})" opacity=".85"><rect x="-4" y="-22" width="8" height="24" fill="var(--dirt-d)"/><circle cy="-36" r="19" fill="var(--hill-2)"/><circle cx="-6" cy="-42" r="8" fill="var(--hill-1)"/></g>`).join(""),"草原のステージ").replace("<svg ",'<svg preserveAspectRatio="xMidYMax slice" '));
+  const hero=$(".au-hero",S), pop=$(".au-pop",S), btn=$$("button",S), seen=new Set(); let T=[], at=-1;
+  const again=(e,c)=>{e.classList.remove(c); void e.offsetWidth; e.classList.add(c)};
+  const show=i=>{ $$(".au-p",D).forEach(p=>{const on=p.dataset.p===String(i); p.hidden=!on; if(on) again(p,"in")});
+    const b=btn[i-1]; b.classList.add("used"); $(".au-q",b).innerHTML='<svg class="ic"><use href="#i-star"/></svg>';
+    seen.add(i); $("[data-cnt]",D).textContent=`${seen.size} / 5${seen.size===5?" コンプリート！":""}` };
+  $$("[data-nx]",D).forEach(x=>x.addEventListener("click",()=>{ $(".body",D).scrollTo({top:0,behavior:calm?"auto":"smooth"}); const b=btn[x.dataset.nx-1]; b.click(); b.focus({preventScroll:true}) }));
+  btn.forEach((b,n)=>{ b.setAttribute("aria-pressed","false"); b.addEventListener("click",()=>{ const i=n+1, x=10+20*n+"%"; T.forEach(clearTimeout); T=[];
+    btn.forEach(o=>o.setAttribute("aria-pressed",o===b)); hero.style.setProperty("--dir",n>=at?-1:1); at=n; hero.style.left=x; pop.style.left=x;
+    if(calm) return show(i);
+    const first=!seen.has(i);
+    T.push(setTimeout(()=>again(hero,"jump"),330),setTimeout(()=>{again(b,"bump"); if(first) again(pop,"go"); show(i)},500)) }) });
+}
+}
 }
 </script>
 </body>
